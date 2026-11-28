@@ -123,13 +123,13 @@
       align-items: center;
       gap: 12px;
       min-width: 0;
-      max-width: 380px;
+      max-width: 390px;
     }
 
     .brand-logo {
-      height: 56px;
+      height: 58px;
       width: auto;
-      max-width: 150px;
+      max-width: 160px;
       object-fit: contain;
       border-radius: 8px;
       flex-shrink: 0;
@@ -238,7 +238,7 @@
       font-weight: 800;
     }
 
-    /* Открывающееся боковое меню */
+    /* Открывающееся боковое меню со сворачиваемыми подразделами */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -263,7 +263,7 @@
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
       overflow-y: auto;
       transform: translateX(-100%);
       transition: transform 0.25s ease;
@@ -279,18 +279,73 @@
       justify-content: space-between;
       border-bottom: 1px solid var(--wine-border);
       padding-bottom: 12px;
+      margin-bottom: 4px;
       font-weight: 700;
       color: var(--wine-dark);
     }
 
-    .drawer-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .drawer-accordion {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--wine-border);
+      background: var(--surface);
     }
 
-    .drawer-cat {
-      padding: 10px 14px;
+    .drawer-accordion summary {
+      list-style: none;
+      padding: 11px 14px;
+      background: var(--wine);
+      color: var(--on-wine);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .drawer-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .drawer-accordion summary::after {
+      content: "▾";
+      font-size: 0.95rem;
+      transition: transform 0.2s ease;
+    }
+
+    .drawer-accordion[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .drawer-accordion summary:hover {
+      background: var(--wine-dark);
+    }
+
+    .drawer-sublist {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px;
+    }
+
+    .drawer-sub {
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--wine-dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .drawer-sub:hover {
+      background: var(--wine-soft);
+    }
+
+    .drawer-single-link {
+      padding: 11px 14px;
       border-radius: 10px;
       background: var(--wine);
       color: var(--on-wine);
@@ -299,32 +354,8 @@
       display: block;
     }
 
-    .drawer-cat:hover {
+    .drawer-single-link:hover {
       background: var(--wine-dark);
-    }
-
-    .drawer-sublist {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding-left: 12px;
-      border-left: 2px solid var(--wine-border);
-      margin-left: 6px;
-    }
-
-    .drawer-sub {
-      padding: 7px 12px;
-      border-radius: 8px;
-      background: var(--wine-soft);
-      color: var(--wine-dark);
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: block;
-    }
-
-    .drawer-sub:hover {
-      background: var(--wine);
-      color: var(--on-wine);
     }
 
     /* Основной контент */
@@ -332,19 +363,46 @@
       padding: 24px 0 48px;
     }
 
-    /* Шоколадно-бордовый баннер */
+    /* Шоколадно-бордовый баннер с постером на всю ширину */
     .promo-banner {
+      position: relative;
       background: linear-gradient(125deg, #4b1721 0%, #682432 55%, #3d121a 100%);
       color: var(--on-wine);
       border-radius: var(--radius);
-      padding: 24px;
+      overflow: hidden;
       box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      min-height: 220px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .banner-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .banner-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 24px;
+      background: linear-gradient(
+        90deg,
+        rgba(61, 18, 26, 0.92) 0%,
+        rgba(75, 23, 33, 0.82) 58%,
+        rgba(61, 18, 26, 0.72) 100%
+      );
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
     }
 
     .promo-tag {
@@ -361,66 +419,79 @@
 
     .promo-banner h1 {
       margin: 0 0 6px;
-      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      font-size: clamp(1.4rem, 3vw, 2.05rem);
       line-height: 1.2;
     }
 
     .promo-banner p {
       margin: 0;
-      color: rgba(255, 248, 245, 0.88);
-      max-width: 620px;
+      color: rgba(255, 248, 245, 0.9);
+      max-width: 600px;
+    }
+
+    .timer-wrap {
+      background: rgba(43, 12, 18, 0.68);
+      border: 1px solid rgba(255, 248, 245, 0.3);
+      border-radius: 12px;
+      padding: 12px 16px;
+      backdrop-filter: blur(6px);
+      text-align: right;
+    }
+
+    .timer-label {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgba(255, 248, 245, 0.82);
+      margin-bottom: 3px;
     }
 
     .countdown-box {
-      background: rgba(255, 248, 245, 0.12);
-      border: 1px solid rgba(255, 248, 245, 0.25);
-      border-radius: 12px;
-      padding: 12px 18px;
       font-variant-numeric: tabular-nums;
       font-size: 1.15rem;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
     }
 
-    /* Раздел Меню с 3 вкладками */
-    .menu-section {
+    /* Раздел Меню с 3 вкладками строго в ряд */
+    .menu-section,
+    .about-section {
       background: var(--surface);
       border: 1px solid var(--wine-border);
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      scroll-margin-top: 94px;
     }
 
-    .section-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .section-top h2 {
-      margin: 0;
+    .menu-section h2,
+    .about-section h2 {
+      margin: 0 0 16px;
       font-size: 1.5rem;
       color: var(--wine-dark);
     }
 
     .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
     }
 
     .tab-btn {
-      padding: 9px 16px;
+      width: 100%;
+      padding: 11px 10px;
       border-radius: 10px;
       border: 1px solid var(--wine);
       background: var(--surface-solid);
       color: var(--wine-dark);
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
       transition: all 0.2s ease;
     }
 
@@ -511,7 +582,34 @@
       background: var(--wine-dark);
     }
 
-    /* Модалка корзины */
+    /* Блок Про нас */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .about-text {
+      margin: 0;
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+
+    .about-highlights {
+      background: var(--surface-solid);
+      border: 1px solid var(--wine-border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--wine-dark);
+      font-weight: 600;
+    }
+
+    /* Модальное окно корзины */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -593,7 +691,7 @@
       background: var(--footer-bg);
       border-top: 1px solid var(--wine-border);
       padding: 28px 0;
-      margin-top: 40px;
+      margin-top: 32px;
     }
 
     .footer-inner {
@@ -659,11 +757,24 @@
         flex: 1 1 100%;
         max-width: 100%;
       }
+
+      .tab-btn {
+        font-size: 0.8rem;
+        padding: 9px 6px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timer-wrap {
+        text-align: left;
+      }
     }
   </style>
 </head>
 <body id="top">
-  <!-- Открывающееся меню с разделами и подразделами -->
+  <!-- Открывающееся меню со сворачивающимися подразделами -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="navDrawer" aria-label="Меню розділів">
     <div class="drawer-head">
@@ -671,33 +782,36 @@
       <button type="button" class="remove-btn" id="closeDrawerBtn">✕</button>
     </div>
 
-    <!-- 1. Полуфабрикаты и подразделы -->
-    <div class="drawer-group">
-      <a href="#menuSection" class="drawer-cat drawer-jump" data-tab="tab1" data-i18n="catSemi">Напівфабрикати</a>
+    <!-- 1. Полуфабрикаты (сворачиваемый) -->
+    <details class="drawer-accordion" open>
+      <summary data-i18n="catSemi">Напівфабрикати</summary>
       <div class="drawer-sublist">
         <a href="#semi-sub-1" class="drawer-sub drawer-jump" data-tab="tab1" data-i18n="semiSub1">Підрозділ 1</a>
         <a href="#semi-sub-2" class="drawer-sub drawer-jump" data-tab="tab1" data-i18n="semiSub2">Підрозділ 2</a>
       </div>
-    </div>
+    </details>
 
-    <!-- 2. Десерты и подразделы -->
-    <div class="drawer-group">
-      <a href="#menuSection" class="drawer-cat drawer-jump" data-tab="tab2" data-i18n="catDesserts">Десерти</a>
+    <!-- 2. Десерты (сворачиваемый) -->
+    <details class="drawer-accordion">
+      <summary data-i18n="catDesserts">Десерти</summary>
       <div class="drawer-sublist">
         <a href="#dessert-sub-1" class="drawer-sub drawer-jump" data-tab="tab2" data-i18n="dessertSub1">Підрозділ 1</a>
         <a href="#dessert-sub-2" class="drawer-sub drawer-jump" data-tab="tab2" data-i18n="dessertSub2">Підрозділ 2</a>
       </div>
-    </div>
+    </details>
 
-    <!-- 3. Рождественское меню под ключ и три подраздела -->
-    <div class="drawer-group">
-      <a href="#menuSection" class="drawer-cat drawer-jump" data-tab="tab3" data-i18n="catXmas">Різдвяне меню під ключ</a>
+    <!-- 3. Рождественское меню под ключ и три подраздела (сворачиваемый) -->
+    <details class="drawer-accordion">
+      <summary data-i18n="catXmas">Різдвяне меню під ключ</summary>
       <div class="drawer-sublist">
         <a href="#xmas-sub-1" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="xmasSub1">Підрозділ 1</a>
         <a href="#xmas-sub-2" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="xmasSub2">Підрозділ 2</a>
         <a href="#xmas-sub-3" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="xmasSub3">Підрозділ 3</a>
       </div>
-    </div>
+    </details>
+
+    <!-- Переход к блоку О нас -->
+    <a href="#aboutSection" class="drawer-single-link drawer-jump" data-i18n="aboutHeading">Про нас</a>
   </aside>
 
   <!-- Шапка -->
@@ -752,27 +866,38 @@
   </header>
 
   <main class="container">
-    <!-- Шоколадно-бордовий баннер -->
-    <section class="promo-banner" aria-label="Анонс">
-      <div>
-        <span class="promo-tag" data-i18n="bannerTag">Домашня кухня</span>
-        <h1 data-i18n="bannerTitle">Харківська Майстерня в Данії</h1>
-        <p data-i18n="bannerDesc">
-          Домашні страви та заготовки. Обирайте розділи у меню та додавайте позиції у кошик.
-        </p>
+    <!-- Шоколадно-бордовый баннер с постером по всей ширине и таймером 1–20 декабря -->
+    <section class="promo-banner" aria-label="Різдвяний анонс">
+      <!-- Закинь файл poster.jpg в корень репозитория (или замени src на имя своего файла) -->
+      <img
+        src="poster.jpg"
+        alt="Різдвяний постер"
+        class="banner-poster"
+        onerror="this.style.display='none'"
+      />
+      <div class="banner-overlay">
+        <div>
+          <span class="promo-tag" data-i18n="bannerTag">1 грудня — 20 грудня</span>
+          <h1 data-i18n="bannerTitle">Харківська Майстерня в Данії</h1>
+          <p data-i18n="bannerDesc">
+            Приймаємо передзамовлення на напівфабрикати, десерти та різдвяне меню під ключ.
+          </p>
+        </div>
+        <div class="timer-wrap">
+          <span class="timer-label" id="timerLabel" data-i18n="timerUntilEnd">До завершення прийому замовлень:</span>
+          <div class="countdown-box" id="countdownTimer">00d 00:00:00</div>
+        </div>
       </div>
-      <div class="countdown-box" id="countdownTimer">07d 12:00:00</div>
     </section>
 
-    <!-- Раздел Меню с 3 вкладками -->
+    <!-- Раздел Меню с 3 вкладками строго в ряд -->
     <section class="menu-section" id="menuSection">
-      <div class="section-top">
-        <h2 data-i18n="menuHeading">Меню</h2>
-        <div class="tabs" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="tab1" data-i18n="catSemi">Напівфабрикати</button>
-          <button type="button" class="tab-btn" data-tab="tab2" data-i18n="catDesserts">Десерти</button>
-          <button type="button" class="tab-btn" data-tab="tab3" data-i18n="catXmas">Різдвяне меню під ключ</button>
-        </div>
+      <h2 data-i18n="menuHeading">Меню</h2>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab1" data-i18n="catSemi">Напівфабрикати</button>
+        <button type="button" class="tab-btn" data-tab="tab2" data-i18n="catDesserts">Десерти</button>
+        <button type="button" class="tab-btn" data-tab="tab3" data-i18n="catXmas">Різдвяне меню під ключ</button>
       </div>
 
       <!-- ВКЛАДКА 1: Полуфабрикаты -->
@@ -896,6 +1021,21 @@
         </div>
       </div>
     </section>
+
+    <!-- Блок О нас -->
+    <section class="about-section" id="aboutSection">
+      <h2 data-i18n="aboutHeading">Про нас</h2>
+      <div class="about-grid">
+        <p class="about-text" data-i18n="aboutBody">
+          «Харківська Майстерня в Данії» — це домашня кухня, створена з любов’ю до традиційних харківських та українських рецептів. Готуємо зі свіжих продуктів під замовлення: від ситних напівфабрикатів і святкових страв до класичних десертів.
+        </p>
+        <div class="about-highlights">
+          <div data-i18n="aboutPoint1">• Свіже приготування під кожне замовлення</div>
+          <div data-i18n="aboutPoint2">• Перевірені домашні рецепти з Харкова</div>
+          <div data-i18n="aboutPoint3">• Індивідуальне узгодження меню та видачі</div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Модальное окно корзины -->
@@ -916,12 +1056,12 @@
     </div>
   </div>
 
-  <!-- Футер -->
+  <!-- Футер с годом создания и соцсетями -->
   <footer class="site-footer" id="footerSection">
     <div class="container footer-inner">
       <div>
         <div class="footer-brand" data-i18n="brandName">Харківська Майстерня в Данії</div>
-        <div class="footer-copy" data-i18n="footerNote">Данія • Домашні замовлення</div>
+        <div class="footer-copy" data-i18n="footerCopy">© 2026 Харківська Майстерня в Данії • Всі права захищено</div>
       </div>
 
       <div class="socials">
@@ -957,9 +1097,12 @@
         docTitle: "Харківська Майстерня в Данії",
         brandName: "Харківська Майстерня в Данії",
         searchPlaceholder: "Пошук позицій...",
-        bannerTag: "Домашня кухня",
+        bannerTag: "1 грудня — 20 грудня",
         bannerTitle: "Харківська Майстерня в Данії",
-        bannerDesc: "Домашні страви та заготовки. Обирайте розділи у меню та додавайте позиції у кошик.",
+        bannerDesc: "Приймаємо передзамовлення на напівфабрикати, десерти та різдвяне меню під ключ.",
+        timerUntilStart: "До старту прийому замовлень (1 грудня):",
+        timerUntilEnd: "До завершення прийому замовлень (20 грудня):",
+        timerEnded: "Прийом замовлень завершено",
         menuHeading: "Меню",
         catSemi: "Напівфабрикати",
         catDesserts: "Десерти",
@@ -972,20 +1115,28 @@
         xmasSub2: "Підрозділ 2",
         xmasSub3: "Підрозділ 3",
         addBtn: "У кошик",
+        aboutHeading: "Про нас",
+        aboutBody: "«Харківська Майстерня в Данії» — це домашня кухня, створена з любов’ю до традиційних харківських та українських рецептів. Готуємо зі свіжих продуктів під замовлення: від ситних напівфабрикатів і святкових страв до класичних десертів.",
+        aboutPoint1: "• Свіже приготування під кожне замовлення",
+        aboutPoint2: "• Перевірені домашні рецепти з Харкова",
+        aboutPoint3: "• Індивідуальне узгодження меню та видачі",
         cartTitle: "Кошик замовлень",
         cartTotalLabel: "Разом:",
         clearCart: "Очистити кошик",
         cartEmpty: "Кошик порожній",
         removeBtn: "Прибрати",
-        footerNote: "Данія • Домашні замовлення"
+        footerCopy: "© 2026 Харківська Майстерня в Данії • Всі права захищено"
       },
       dk: {
         docTitle: "Kharkiv Værksted i Danmark",
         brandName: "Kharkiv Værksted i Danmark",
         searchPlaceholder: "Søg efter retter...",
-        bannerTag: "Hjemmelavet køkken",
+        bannerTag: "1. december — 20. december",
         bannerTitle: "Kharkiv Værksted i Danmark",
-        bannerDesc: "Hjemmelavede retter og specialiteter. Vælg kategorier i menuen og læg i kurven.",
+        bannerDesc: "Vi tager imod forudbestillinger på halvfabrikata, desserter og komplet julemenu.",
+        timerUntilStart: "Til bestillingen åbner (1. december):",
+        timerUntilEnd: "Til bestillingen lukker (20. december):",
+        timerEnded: "Bestillingsperioden er afsluttet",
         menuHeading: "Menu",
         catSemi: "Halvfabrikata",
         catDesserts: "Desserter",
@@ -998,12 +1149,17 @@
         xmasSub2: "Underkategori 2",
         xmasSub3: "Underkategori 3",
         addBtn: "Læg i kurv",
+        aboutHeading: "Om os",
+        aboutBody: "Kharkiv Værksted i Danmark er et hjemmekøkken skabt med kærlighed til traditionelle ukrainske opskrifter fra Kharkiv. Vi laver alt frisk på bestilling – fra mættende halvfabrikata og festretter til klassiske desserter.",
+        aboutPoint1: "• Frisklavet til hver enkelt bestilling",
+        aboutPoint2: "• Autentiske hjemmeopskrifter fra Kharkiv",
+        aboutPoint3: "• Fleksibel aftale om menu og afhentning",
         cartTitle: "Indkøbskurv",
         cartTotalLabel: "I alt:",
         clearCart: "Tøm kurv",
         cartEmpty: "Kurven er tom",
         removeBtn: "Fjern",
-        footerNote: "Danmark • Hjemmebestillinger"
+        footerCopy: "© 2026 Kharkiv Værksted i Danmark • Alle rettigheder forbeholdes"
       }
     };
 
@@ -1041,6 +1197,7 @@
         btn.classList.toggle("active", btn.dataset.lang === currentLang);
       });
 
+      updateTimer();
       renderCart();
     }
 
@@ -1163,18 +1320,39 @@
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
 
-    const targetDate = Date.now() + 7 * 24 * 60 * 60 * 1000;
-    function updateTimer() {
-      const diff = Math.max(0, targetDate - Date.now());
-      const days = String(Math.floor(diff / 86400000)).padStart(2, "0");
-      const hours = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
-      const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-      const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-      document.getElementById("countdownTimer").textContent = `${days}d ${hours}:${mins}:${secs}`;
+    // Таймер на период с 1 декабря 2026 (00:00:00) по 20 декабря 2026 (23:59:59)
+    const START_DATE = new Date("2026-12-01T00:00:00").getTime();
+    const END_DATE = new Date("2026-12-20T23:59:59").getTime();
+
+    function formatDiff(ms) {
+      const safe = Math.max(0, ms);
+      const days = String(Math.floor(safe / 86400000)).padStart(2, "0");
+      const hours = String(Math.floor((safe % 86400000) / 3600000)).padStart(2, "0");
+      const mins = String(Math.floor((safe % 3600000) / 60000)).padStart(2, "0");
+      const secs = String(Math.floor((safe % 60000) / 1000)).padStart(2, "0");
+      return `${days}d ${hours}:${mins}:${secs}`;
     }
+
+    function updateTimer() {
+      const now = Date.now();
+      const dict = I18N[currentLang];
+      const labelEl = document.getElementById("timerLabel");
+      const boxEl = document.getElementById("countdownTimer");
+
+      if (now < START_DATE) {
+        labelEl.textContent = dict.timerUntilStart;
+        boxEl.textContent = formatDiff(START_DATE - now);
+      } else if (now <= END_DATE) {
+        labelEl.textContent = dict.timerUntilEnd;
+        boxEl.textContent = formatDiff(END_DATE - now);
+      } else {
+        labelEl.textContent = dict.timerEnded;
+        boxEl.textContent = "00d 00:00:00";
+      }
+    }
+
     updateTimer();
     setInterval(updateTimer, 1000);
-
     applyLanguage("ua");
   </script>
 </body>
