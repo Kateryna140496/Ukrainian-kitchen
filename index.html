@@ -29,7 +29,7 @@
       --surface-solid: #fffcf7;
       --on-wine: #fff8f5;
 
-      --header-height: 78px;
+      --header-height: 82px;
       --radius: 14px;
       --shadow: 0 8px 24px rgba(63, 19, 28, 0.08);
     }
@@ -87,7 +87,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       padding: 8px 0;
       flex-wrap: wrap;
     }
@@ -95,8 +95,9 @@
     .header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .icon-btn {
@@ -121,32 +122,51 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       min-width: 0;
-      max-width: 390px;
+    }
+
+    .logo-frame {
+      height: 60px;
+      min-width: 60px;
+      max-width: 130px;
+      padding: 5px 8px;
+      border-radius: 12px;
+      background: var(--surface-solid);
+      border: 1px solid var(--wine-border);
+      box-shadow: 0 3px 10px rgba(63, 19, 28, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .brand-logo {
-      height: 58px;
+      max-height: 100%;
+      max-width: 100%;
       width: auto;
-      max-width: 160px;
+      height: auto;
       object-fit: contain;
-      border-radius: 8px;
-      flex-shrink: 0;
       display: block;
+      border-radius: 6px;
     }
 
     .brand-title {
-      font-size: 1.05rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1rem, 1.55vw, 1.32rem);
       font-weight: 700;
-      line-height: 1.2;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      line-height: 1.15;
       color: var(--wine-dark);
+      white-space: nowrap;
+      transform: scaleX(1.06);
+      transform-origin: left center;
     }
 
     .search-wrap {
       position: relative;
-      flex: 1 1 220px;
-      max-width: 320px;
+      flex: 0 1 240px;
       min-width: 150px;
     }
 
@@ -363,41 +383,18 @@
       padding: 24px 0 48px;
     }
 
-    /* Шоколадно-бордовый баннер с постером по всей ширине */
+    /* Шоколадно-бордовый баннер с акцией и фото под акцией на всю ширину */
     .promo-banner {
-      position: relative;
       background: linear-gradient(125deg, #4b1721 0%, #682432 55%, #3d121a 100%);
       color: var(--on-wine);
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
       margin-bottom: 24px;
-      min-height: 240px;
-      display: flex;
-      align-items: flex-end;
     }
 
-    .banner-poster {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-
-    .banner-overlay {
-      position: relative;
-      z-index: 2;
-      width: 100%;
+    .promo-top {
       padding: 24px;
-      background: linear-gradient(
-        90deg,
-        rgba(61, 18, 26, 0.88) 0%,
-        rgba(75, 23, 33, 0.74) 58%,
-        rgba(61, 18, 26, 0.62) 100%
-      );
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -417,24 +414,23 @@
       margin-bottom: 8px;
     }
 
-    .promo-banner h1 {
+    .promo-top h1 {
       margin: 0 0 6px;
-      font-size: clamp(1.4rem, 3vw, 2.05rem);
+      font-size: clamp(1.35rem, 2.8vw, 1.95rem);
       line-height: 1.2;
     }
 
-    .promo-banner p {
+    .promo-top p {
       margin: 0;
       color: rgba(255, 248, 245, 0.9);
       max-width: 600px;
     }
 
     .timer-wrap {
-      background: rgba(43, 12, 18, 0.72);
+      background: rgba(43, 12, 18, 0.65);
       border: 1px solid rgba(255, 248, 245, 0.3);
       border-radius: 12px;
       padding: 12px 16px;
-      backdrop-filter: blur(6px);
       text-align: right;
     }
 
@@ -454,7 +450,21 @@
       white-space: nowrap;
     }
 
-    /* Раздел Меню с 3 вкладками в ряд (по умолчанию свёрнуты) */
+    .promo-photo-wrap {
+      width: 100%;
+      border-top: 1px solid rgba(255, 248, 245, 0.18);
+      background: #350f16;
+    }
+
+    .promo-photo {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Раздел Меню: 3 вкладки в ряд (по умолчанию свёрнуты) */
     .menu-section,
     .about-section {
       background: var(--surface);
@@ -463,7 +473,7 @@
       padding: 24px;
       box-shadow: var(--shadow);
       margin-bottom: 24px;
-      scroll-margin-top: 94px;
+      scroll-margin-top: 96px;
     }
 
     .menu-section h2,
@@ -516,7 +526,7 @@
 
     .subsection-block {
       margin-top: 22px;
-      scroll-margin-top: 96px;
+      scroll-margin-top: 98px;
     }
 
     .subsection-block:first-child {
@@ -533,7 +543,7 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 16px;
     }
 
@@ -549,7 +559,7 @@
 
     .card-img {
       width: 100%;
-      height: 170px;
+      height: 185px;
       object-fit: cover;
       display: block;
       background: #eadfce;
@@ -715,6 +725,7 @@
       border-top: 1px solid var(--wine-border);
       padding: 28px 0;
       margin-top: 32px;
+      scroll-margin-top: 90px;
     }
 
     .footer-inner {
@@ -761,18 +772,24 @@
       background: var(--wine-dark);
     }
 
-    @media (max-width: 768px) {
-      .brand {
-        max-width: 220px;
+    @media (max-width: 900px) {
+      .brand-title {
+        white-space: normal;
+        transform: none;
+        letter-spacing: 0.04em;
+        font-size: 0.96rem;
       }
+    }
 
-      .brand-logo {
-        height: 46px;
-        max-width: 115px;
+    @media (max-width: 768px) {
+      .logo-frame {
+        height: 48px;
+        min-width: 48px;
+        max-width: 96px;
       }
 
       .brand-title {
-        font-size: 0.92rem;
+        font-size: 0.86rem;
       }
 
       .search-wrap {
@@ -805,7 +822,6 @@
       <button type="button" class="remove-btn" id="closeDrawerBtn">✕</button>
     </div>
 
-    <!-- 1. Полуфабрикаты -->
     <details class="drawer-accordion">
       <summary data-i18n="catSemi">Напівфабрикати</summary>
       <div class="drawer-sublist">
@@ -814,7 +830,6 @@
       </div>
     </details>
 
-    <!-- 2. Десерты -->
     <details class="drawer-accordion">
       <summary data-i18n="catDesserts">Десерти</summary>
       <div class="drawer-sublist">
@@ -823,7 +838,6 @@
       </div>
     </details>
 
-    <!-- 3. Рождественское меню под ключ (3 подраздела) -->
     <details class="drawer-accordion">
       <summary data-i18n="catXmas">Різдвяне меню під ключ</summary>
       <div class="drawer-sublist">
@@ -833,10 +847,7 @@
       </div>
     </details>
 
-    <!-- Про нас -->
     <a href="#aboutSection" class="drawer-single-link drawer-jump" data-i18n="aboutHeading">Про нас</a>
-
-    <!-- Контакти -->
     <a href="#footerSection" class="drawer-single-link drawer-jump" data-i18n="contactsHeading">Контакти</a>
   </aside>
 
@@ -853,7 +864,9 @@
         </button>
 
         <a href="#top" class="brand">
-          <img id="brandLogo" src="Logo.PNG" alt="Харківська Майстерня в Данії" class="brand-logo" />
+          <span class="logo-frame">
+            <img id="brandLogo" src="Logo.PNG" alt="Харківська Майстерня в Данії" class="brand-logo" />
+          </span>
           <span id="brandTitle" class="brand-title">Харківська Майстерня в Данії</span>
         </a>
       </div>
@@ -892,20 +905,14 @@
   </header>
 
   <main class="container">
-    <!-- Шоколадно-бордовый баннер с изображением-заглушкой (замени src="poster.jpg" на свой файл) -->
+    <!-- Шоколадно-бордовый баннер: сверху акция и таймер, снизу фото на всю ширину -->
     <section class="promo-banner" aria-label="Різдвяний анонс">
-      <img
-        src="poster.jpg"
-        alt="Різдвяний постер"
-        class="banner-poster"
-        onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22360%22 viewBox=%220 0 1200 360%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%235a1f2b%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23361018%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%221200%22 height=%22360%22 fill=%22url(%23g)%22/%3E%3Crect x=%2224%22 y=%2224%22 width=%221152%22 height=%22312%22 rx=%2214%22 fill=%22none%22 stroke=%22rgba(255,248,245,0.22)%22 stroke-dasharray=%228 8%22/%3E%3Ctext x=%2250%25%22 y=%2246%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22rgba(255,248,245,0.45)%22 font-family=%22sans-serif%22 font-size=%2222%22%3Eposter.jpg (місце для вашого банера)%3C/text%3E%3C/svg%3E';"
-      />
-      <div class="banner-overlay">
+      <div class="promo-top">
         <div>
           <span class="promo-tag" data-i18n="bannerTag">1 грудня — 20 грудня</span>
-          <h1 data-i18n="bannerTitle">Харківська Майстерня в Данії</h1>
+          <h1 data-i18n="bannerTitle">Святкове передзамовлення</h1>
           <p data-i18n="bannerDesc">
-            Приймаємо передзамовлення на напівфабрикати, десерти та різдвяне меню під ключ.
+            Приймаємо замовлення на домашні напівфабрикати, десерти та різдвяне меню під ключ.
           </p>
         </div>
         <div class="timer-wrap">
@@ -913,9 +920,18 @@
           <div class="countdown-box" id="countdownTimer">00d 00:00:00</div>
         </div>
       </div>
+
+      <div class="promo-photo-wrap">
+        <img
+          src="2026-11-29 00.32.05.jpg"
+          alt="Прайс — Харківське виробництво в Данії"
+          class="promo-photo"
+          data-fallback="price"
+        />
+      </div>
     </section>
 
-    <!-- Раздел Меню: 3 вкладки в ряд, разворачиваются по клику -->
+    <!-- Раздел Меню: 3 вкладки в ряд (по умолчанию свёрнуты, разворачиваются по клику) -->
     <section class="menu-section" id="menuSection">
       <h2 data-i18n="menuHeading">Меню</h2>
 
@@ -925,21 +941,21 @@
         <button type="button" class="tab-btn" data-tab="tab3" aria-expanded="false" data-i18n="catXmas">Різдвяне меню під ключ</button>
       </div>
 
-      <!-- ВКЛАДКА 1: Полуфабрикаты -->
+      <!-- ВКЛАДКА 1: Напівфабрикати (фото vareniki.JPG) -->
       <div class="tab-panel" id="tab1">
         <div class="subsection-block" id="semi-sub-1">
           <h3 class="subsection-title" data-i18n="semiSub1">Підрозділ 1</h3>
           <div class="cards-grid">
-            <article class="card" data-search="позиція 1">
-              <img class="card-img" src="semi-1.jpg" alt="Позиція 1" />
+            <article class="card" data-search="вареники напівфабрикати">
+              <img class="card-img" src="vareniki.JPG" alt="Напівфабрикати" data-fallback="vareniki" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 1</h4>
                   <p>Опис позиції для ручного заповнення.</p>
                 </div>
                 <div class="card-footer">
-                  <span class="price">65 DKK</span>
-                  <button type="button" class="add-btn" data-id="semi-1" data-price="65" data-i18n="addBtn">У кошик</button>
+                  <span class="price">95 DKK</span>
+                  <button type="button" class="add-btn" data-id="semi-1" data-price="95" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
@@ -949,16 +965,16 @@
         <div class="subsection-block" id="semi-sub-2">
           <h3 class="subsection-title" data-i18n="semiSub2">Підрозділ 2</h3>
           <div class="cards-grid">
-            <article class="card" data-search="позиція 2">
-              <img class="card-img" src="semi-2.jpg" alt="Позиція 2" />
+            <article class="card" data-search="позиція 2 напівфабрикати">
+              <img class="card-img" src="vareniki.JPG" alt="Позиція 2" data-fallback="vareniki" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 2</h4>
                   <p>Опис позиції для ручного заповнення.</p>
                 </div>
                 <div class="card-footer">
-                  <span class="price">70 DKK</span>
-                  <button type="button" class="add-btn" data-id="semi-2" data-price="70" data-i18n="addBtn">У кошик</button>
+                  <span class="price">105 DKK</span>
+                  <button type="button" class="add-btn" data-id="semi-2" data-price="105" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
@@ -966,21 +982,21 @@
         </div>
       </div>
 
-      <!-- ВКЛАДКА 2: Десерты -->
+      <!-- ВКЛАДКА 2: Десерти (фото berries.JPG) -->
       <div class="tab-panel" id="tab2">
         <div class="subsection-block" id="dessert-sub-1">
           <h3 class="subsection-title" data-i18n="dessertSub1">Підрозділ 1</h3>
           <div class="cards-grid">
-            <article class="card" data-search="десерт 1">
-              <img class="card-img" src="dessert-1.jpg" alt="Десерт 1" />
+            <article class="card" data-search="десерти ягоди шоколад">
+              <img class="card-img" src="berries.JPG" alt="Десерти" data-fallback="berries" />
               <div class="card-body">
                 <div>
                   <h4>Десерт 1</h4>
                   <p>Опис десерту для ручного заповнення.</p>
                 </div>
                 <div class="card-footer">
-                  <span class="price">55 DKK</span>
-                  <button type="button" class="add-btn" data-id="des-1" data-price="55" data-i18n="addBtn">У кошик</button>
+                  <span class="price">85 DKK</span>
+                  <button type="button" class="add-btn" data-id="des-1" data-price="85" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
@@ -991,15 +1007,15 @@
           <h3 class="subsection-title" data-i18n="dessertSub2">Підрозділ 2</h3>
           <div class="cards-grid">
             <article class="card" data-search="десерт 2">
-              <img class="card-img" src="dessert-2.jpg" alt="Десерт 2" />
+              <img class="card-img" src="berries.JPG" alt="Десерт 2" data-fallback="berries" />
               <div class="card-body">
                 <div>
                   <h4>Десерт 2</h4>
                   <p>Опис десерту для ручного заповнення.</p>
                 </div>
                 <div class="card-footer">
-                  <span class="price">60 DKK</span>
-                  <button type="button" class="add-btn" data-id="des-2" data-price="60" data-i18n="addBtn">У кошик</button>
+                  <span class="price">95 DKK</span>
+                  <button type="button" class="add-btn" data-id="des-2" data-price="95" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
@@ -1007,21 +1023,21 @@
         </div>
       </div>
 
-      <!-- ВКЛАДКА 3: Рождественское меню под ключ (3 подраздела) -->
+      <!-- ВКЛАДКА 3: Різдвяне меню під ключ (фото olivie.JPG) -->
       <div class="tab-panel" id="tab3">
         <div class="subsection-block" id="xmas-sub-1">
           <h3 class="subsection-title" data-i18n="xmasSub1">Підрозділ 1</h3>
           <div class="cards-grid">
-            <article class="card" data-search="різдвяна страва 1">
-              <img class="card-img" src="xmas-1.jpg" alt="Позиція 1" />
+            <article class="card" data-search="різдвяне меню олів'є салати">
+              <img class="card-img" src="olivie.JPG" alt="Різдвяне меню під ключ" data-fallback="olivie" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 1</h4>
                   <p>Опис позиції для ручного заповнення.</p>
                 </div>
                 <div class="card-footer">
-                  <span class="price">95 DKK</span>
-                  <button type="button" class="add-btn" data-id="xmas-1" data-price="95" data-i18n="addBtn">У кошик</button>
+                  <span class="price">120 DKK</span>
+                  <button type="button" class="add-btn" data-id="xmas-1" data-price="120" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
@@ -1031,16 +1047,16 @@
         <div class="subsection-block" id="xmas-sub-2">
           <h3 class="subsection-title" data-i18n="xmasSub2">Підрозділ 2</h3>
           <div class="cards-grid">
-            <article class="card" data-search="різдвяна страва 2">
-              <img class="card-img" src="xmas-2.jpg" alt="Позиція 2" />
+            <article class="card" data-search="різдвяне меню позиція 2">
+              <img class="card-img" src="olivie.JPG" alt="Позиція 2" data-fallback="olivie" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 2</h4>
                   <p>Опис позиції для ручного заповнення.</p>
                 </div>
                 <div class="card-footer">
-                  <span class="price">110 DKK</span>
-                  <button type="button" class="add-btn" data-id="xmas-2" data-price="110" data-i18n="addBtn">У кошик</button>
+                  <span class="price">135 DKK</span>
+                  <button type="button" class="add-btn" data-id="xmas-2" data-price="135" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
@@ -1050,16 +1066,16 @@
         <div class="subsection-block" id="xmas-sub-3">
           <h3 class="subsection-title" data-i18n="xmasSub3">Підрозділ 3</h3>
           <div class="cards-grid">
-            <article class="card" data-search="різдвяна страва 3">
-              <img class="card-img" src="xmas-3.jpg" alt="Позиція 3" />
+            <article class="card" data-search="різдвяне меню позиція 3">
+              <img class="card-img" src="olivie.JPG" alt="Позиція 3" data-fallback="olivie" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 3</h4>
                   <p>Опис позиції для ручного заповнення.</p>
                 </div>
                 <div class="card-footer">
-                  <span class="price">125 DKK</span>
-                  <button type="button" class="add-btn" data-id="xmas-3" data-price="125" data-i18n="addBtn">У кошик</button>
+                  <span class="price">150 DKK</span>
+                  <button type="button" class="add-btn" data-id="xmas-3" data-price="150" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
@@ -1068,7 +1084,7 @@
       </div>
     </section>
 
-    <!-- Блок О нас -->
+    <!-- Блок Про нас -->
     <section class="about-section" id="aboutSection">
       <h2 data-i18n="aboutHeading">Про нас</h2>
       <div class="about-grid">
@@ -1144,8 +1160,8 @@
         brandName: "Харківська Майстерня в Данії",
         searchPlaceholder: "Пошук позицій...",
         bannerTag: "1 грудня — 20 грудня",
-        bannerTitle: "Харківська Майстерня в Данії",
-        bannerDesc: "Приймаємо передзамовлення на напівфабрикати, десерти та різдвяне меню під ключ.",
+        bannerTitle: "Святкове передзамовлення",
+        bannerDesc: "Приймаємо замовлення на домашні напівфабрикати, десерти та різдвяне меню під ключ.",
         timerUntilStart: "До старту прийому замовлень (1 грудня):",
         timerUntilEnd: "До завершення прийому замовлень (20 грудня):",
         timerEnded: "Прийом замовлень завершено",
@@ -1179,8 +1195,8 @@
         brandName: "Kharkiv Værksted i Danmark",
         searchPlaceholder: "Søg efter retter...",
         bannerTag: "1. december — 20. december",
-        bannerTitle: "Kharkiv Værksted i Danmark",
-        bannerDesc: "Vi tager imod forudbestillinger på halvfabrikata, desserter og komplet julemenu.",
+        bannerTitle: "Juleforudbestilling",
+        bannerDesc: "Vi tager imod bestillinger på hjemmelavede halvfabrikata, desserter og komplet julemenu.",
         timerUntilStart: "Til bestillingen åbner (1. december):",
         timerUntilEnd: "Til bestillingen lukker (20. december):",
         timerEnded: "Bestillingsperioden er afsluttet",
@@ -1214,21 +1230,47 @@
     let currentLang = "ua";
     let cart = [];
 
-    // Заглушки для фото карточек, пока файлы не загружены в репозиторий
-    const PLACEHOLDER_SVG =
-      "data:image/svg+xml;utf8," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
-          <rect width="600" height="360" fill="#efe4d4"/>
-          <rect x="16" y="16" width="568" height="328" rx="12" fill="none" stroke="#8a5a64" stroke-opacity="0.35" stroke-dasharray="8 6"/>
-          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">Фото страви (замініть src)</text>
-        </svg>`
-      );
+    const FALLBACKS = {
+      price:
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+            <rect width="1200" height="420" fill="#efe4d4"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5a1f2b" font-family="sans-serif" font-size="22">2026-11-29 00.32.05.jpg — покладіть файл поруч з index.html</text>
+          </svg>`
+        ),
+      vareniki:
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+            <rect width="600" height="360" fill="#efe4d4"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">vareniki.JPG</text>
+          </svg>`
+        ),
+      berries:
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+            <rect width="600" height="360" fill="#f3e6e9"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">berries.JPG</text>
+          </svg>`
+        ),
+      olivie:
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+            <rect width="600" height="360" fill="#e8efe6"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">olivie.JPG</text>
+          </svg>`
+        )
+    };
 
-    document.querySelectorAll(".card-img").forEach((img) => {
+    document.querySelectorAll("img[data-fallback]").forEach((img) => {
       img.addEventListener("error", () => {
-        if (img.src !== PLACEHOLDER_SVG) {
-          img.src = PLACEHOLDER_SVG;
+        const key = img.dataset.fallback;
+        const fb = FALLBACKS[key];
+        if (fb && img.src !== fb) {
+          img.src = fb;
         }
       });
     });
