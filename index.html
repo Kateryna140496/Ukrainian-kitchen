@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Харківська Майстерня в Данії</title>
   <style>
-    /* ============================================================
+    /* ===========================================================
        1. РУЧНЫЕ НАСТРОЙКИ ЦВЕТОВ И РАЗМЕРОВ
        Меняй значения здесь — всё обновится по всему сайту
        ============================================================ */
@@ -80,7 +80,7 @@
     }
 
     /* ==================== ШАПКА ==================== */
-    .site-<style> {
+      .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
@@ -133,8 +133,8 @@
       font-weight: 700;
       line-height: 1.2;
       min-width: 0;
-      overflow-wrap: anywhere;
-      max-width: 240px;
+      white-space: nowrap;
+      max-width: 320px;
     }
 
     .brand img {
@@ -702,8 +702,7 @@
       <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Menu">☰</button>
 
       <a href="#top" class="brand">
-        <img id="brandLogo" src="Logo.png" alt="Logo" class="brand-logo" />
-        <span id="brandTitle"></span>
+        <img id="brandLogo" src="Logo.PNG" alt="Logo" class="brand-logo" />
       </a>
 
       <div class="search-wrap">
