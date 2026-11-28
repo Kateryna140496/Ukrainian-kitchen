@@ -1,238 +1,275 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="uk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Харківська Майстерня в Данії</title>
   <style>
-    /* ===========================================================
-       1. РУЧНЫЕ НАСТРОЙКИ ЦВЕТОВ И РАЗМЕРОВ
-       Меняй значения здесь — всё обновится по всему сайту
-       ============================================================ */
     :root {
-      /* Шапка */
-      : #efe3cf;
-      --header-text: #2b241d;
-      --header-input-bg: rgba(255, 255, 255, 0.14);
-      --header-input-text: #2b241d;
-      --header-input-placeholder: rgba(43, 36, 29, 0.65);
-      --header-height: 76px;
-      --header-pad-y: 10px;
-      --header-logo-height: 44px;
+      --bg-base: #f5efe6;
+      --bg-page:
+        radial-gradient(circle at 12% 14%, rgba(255, 224, 102, 0.28), transparent 46%),
+        radial-gradient(circle at 88% 18%, rgba(116, 175, 240, 0.24), transparent 48%),
+        linear-gradient(180deg, #f7f2ea 0%, #f3ece1 55%, #efe6d8 100%);
 
-      /* Футер */
-      --footer-bg: #0f172a;
-      --footer-text: #e2e8f0;
-      --footer-link: #fbbf24;
+      --header-bg:
+        linear-gradient(135deg, rgba(246, 236, 224, 0.96) 0%, rgba(248, 218, 226, 0.88) 100%),
+        #f4ece2;
+      --footer-bg:
+        linear-gradient(135deg, rgba(244, 232, 220, 0.97) 0%, rgba(246, 212, 222, 0.9) 100%),
+        #f2e8dc;
 
-      /* Фон страницы (градиент), карточки и акценты */
-      --page-bg: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 45%, #fee2e2 100%);
-      --card-bg: rgba(255, 255, 255, 0.94);
-      --promo-bg: rgba(255, 251, 235, 0.96);
-      --promo-border: #f59e0b;
-      --text-color: #1e293b;
-      --muted-color: #475569;
-      --accent-color: #b91c1c;
-      --border-color: rgba(15, 23, 42, 0.12);
+      --wine: #5a1f2b;
+      --wine-dark: #3f131c;
+      --wine-soft: rgba(90, 31, 43, 0.1);
+      --wine-border: rgba(90, 31, 43, 0.24);
+      --ink: #2b1b1e;
+      --ink-muted: #684f54;
+      --surface: rgba(255, 252, 247, 0.88);
+      --surface-solid: #fffcf7;
+      --on-wine: #fff8f5;
 
-      /* Размеры логотипа и текста */
-      --logo-size: 20px;
-      --body-size: 16px;
-      --h1-size: 30px;
-      --card-title-size: 18px;
+      --header-height: 78px;
       --radius: 14px;
+      --shadow: 0 8px 24px rgba(63, 19, 28, 0.08);
     }
 
-    *,
-    *::before,
-    *::after {
+    * {
       box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: var(--body-size);
-      line-height: 1.5;
-      color: var(--text-color);
-      background: var(--page-bg);
-      background-attachment: fixed;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-base);
+      background-image: var(--bg-page);
+      background-attachment: fixed;
+      line-height: 1.5;
     }
 
-    main {
-      flex: 1;
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font-family: inherit;
     }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 16px;
     }
 
-    /* ==================== ШАПКА ==================== */
-      .site-header {
+    /* Шапка */
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background-color: var(--header-bg);
-      color: var(--header-text);
-      border-bottom: 1px solid rgba(43, 36, 29, 0.16);
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+      z-index: 50;
       min-height: var(--header-height);
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--wine-border);
+      box-shadow: 0 4px 18px rgba(90, 31, 43, 0.08);
     }
 
     .header-inner {
+      min-height: var(--header-height);
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: var(--header-pad-y) 0;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
       flex-wrap: wrap;
     }
-    .brand-logo {
-      height: var(--header-logo-height);
-      width: auto;
-      display: block;
-      object-fit: contain;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
+
     .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--wine);
+      background: var(--wine);
+      color: var(--on-wine);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--header-text);
-      font-size: 18px;
       cursor: pointer;
       flex-shrink: 0;
+      transition: background-color 0.2s ease, transform 0.15s ease;
     }
 
     .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
+      background: var(--wine-dark);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      color: var(--header-text);
-      text-decoration: none;
-      font-size: var(--logo-size);
-      font-weight: 700;
-      line-height: 1.2;
+      gap: 12px;
       min-width: 0;
-      white-space: nowrap;
-      max-width: 320px;
+      max-width: 380px;
     }
 
-    .brand img {
-      height: calc(var(--logo-size) * 1.45);
+    .brand-logo {
+      height: 56px;
       width: auto;
-      max-width: 140px;
+      max-width: 150px;
       object-fit: contain;
-      display: block;
+      border-radius: 8px;
       flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--wine-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--on-wine);
+      background: var(--wine);
+      border: 1px solid var(--wine);
+      transition: background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background: var(--wine-dark);
     }
 
     .search-wrap {
-      flex: 1 1 220px;
-      min-width: 160px;
-      order: 3;
+      position: relative;
+      flex: 1 1 210px;
+      max-width: 290px;
+      min-width: 150px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--wine);
+      pointer-events: none;
+      display: flex;
     }
 
     .search-input {
       width: 100%;
-      height: 38px;
-      padding: 0 14px;
+      height: 40px;
+      padding: 0 12px 0 36px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: var(--header-input-bg);
-      color: var(--header-input-text);
-      font-size: 0.95rem;
+      border: 1px solid var(--wine-border);
+      background: var(--surface-solid);
+      color: var(--ink);
+      font-size: 0.92rem;
       outline: none;
     }
 
     .search-input::placeholder {
-      color: var(--header-input-placeholder);
+      color: var(--ink-muted);
     }
 
     .search-input:focus {
-      border-color: rgba(255, 255, 255, 0.55);
+      border-color: var(--wine);
+      box-shadow: 0 0 0 3px var(--wine-soft);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-left: auto;
-      order: 2;
+      gap: 8px;
       flex-shrink: 0;
     }
 
+    .lang-group {
+      display: inline-flex;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--wine);
+    }
+
     .lang-btn {
-      height: 34px;
-      padding: 0 9px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: transparent;
-      color: var(--header-text);
+      padding: 8px 11px;
+      border: 0;
+      background: var(--surface-solid);
+      color: var(--wine-dark);
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .lang-btn.active {
-      background: var(--accent-color);
-      border-color: var(--accent-color);
-      color: #ffffff;
+      background: var(--wine);
+      color: var(--on-wine);
     }
 
     .cart-btn {
-      height: 34px;
-      padding: 0 12px;
-      border-radius: 8px;
-      border: none;
-      background: var(--accent-color);
-      color: #ffffff;
-      font-size: 0.86rem;
+      height: 42px;
+      padding: 0 13px;
+      border-radius: 11px;
+      border: 1px solid var(--wine);
+      background: var(--wine);
+      color: var(--on-wine);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    @media (min-width: 820px) {
-      .header-inner {
-        flex-wrap: nowrap;
-      }
-      .search-wrap {
-        order: 2;
-        max-width: 340px;
-        margin-left: auto;
-      }
-      .header-actions {
-        order: 3;
-        margin-left: 0;
-      }
+    .cart-btn:hover {
+      background: var(--wine-dark);
     }
 
-    /* ==================== ВЫДВИЖНОЕ МЕНЮ (БУРГЕР) ==================== */
+    .cart-count {
+      background: var(--on-wine);
+      color: var(--wine-dark);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* Боковое меню навигации */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.48);
-      z-index: 60;
+      background: rgba(28, 10, 14, 0.45);
+      z-index: 80;
       display: none;
     }
 
@@ -244,18 +281,17 @@
       position: fixed;
       top: 0;
       left: 0;
-      bottom: 0;
-      width: min(300px, 84vw);
-      background: #ffffff;
-      color: var(--text-color);
-      z-index: 70;
+      width: min(320px, 86vw);
+      height: 100vh;
+      background: var(--surface-solid);
+      border-right: 1px solid var(--wine-border);
+      z-index: 90;
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
       transform: translateX(-100%);
-      transition: transform 0.2s ease;
-      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.2);
+      transition: transform 0.25s ease;
     }
 
     .drawer.open {
@@ -266,19 +302,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--wine-border);
+      padding-bottom: 12px;
       font-weight: 700;
-    }
-
-    .drawer-close {
-      border: 1px solid var(--border-color);
-      background: #f8fafc;
-      border-radius: 8px;
-      width: 34px;
-      height: 34px;
-      font-size: 18px;
-      cursor: pointer;
+      color: var(--wine-dark);
     }
 
     .drawer-nav {
@@ -288,327 +315,206 @@
     }
 
     .drawer-nav a {
-      display: block;
-      padding: 10px 12px;
+      padding: 11px 14px;
       border-radius: 10px;
-      text-decoration: none;
-      color: var(--text-color);
-      background: #f8fafc;
+      background: var(--wine);
+      color: var(--on-wine);
       font-weight: 600;
     }
 
     .drawer-nav a:hover {
-      background: #e2e8f0;
+      background: var(--wine-dark);
     }
 
-    /* ==================== ПРОМО-БАННЕР С ЧАСАМИ ==================== */
-    .promo-wrap {
-      padding-top: 18px;
+    /* Основной контент */
+    main {
+      padding: 24px 0 48px;
     }
 
+    /* Шоколадно-бордовый баннер */
     .promo-banner {
-      background: var(--promo-bg);
-      border: 1px solid var(--promo-border);
+      background: linear-gradient(125deg, #4b1721 0%, #682432 55%, #3d121a 100%);
+      color: var(--on-wine);
       border-radius: var(--radius);
-      padding: 14px 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 20px;
       flex-wrap: wrap;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      margin-bottom: 24px;
     }
 
-    .promo-label {
+    .promo-tag {
       display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 248, 245, 0.16);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #b45309;
-      margin-bottom: 2px;
+      margin-bottom: 8px;
     }
 
-    .promo-text {
+    .promo-banner h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      line-height: 1.2;
+    }
+
+    .promo-banner p {
       margin: 0;
-      font-weight: 600;
-      color: var(--text-color);
-      overflow-wrap: anywhere;
+      color: rgba(255, 248, 245, 0.88);
+      max-width: 620px;
     }
 
-    .promo-timer {
+    .countdown-box {
+      background: rgba(255, 248, 245, 0.12);
+      border: 1px solid rgba(255, 248, 245, 0.25);
+      border-radius: 12px;
+      padding: 12px 18px;
       font-variant-numeric: tabular-nums;
-      font-weight: 800;
-      font-size: 1rem;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      color: var(--accent-color);
+      font-size: 1.15rem;
+      font-weight: 700;
       white-space: nowrap;
     }
 
-    /* ==================== HERO-БЛОК ==================== */
-    .hero {
-      padding: 16px 0 18px;
-    }
-
-    .hero-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
+    /* Раздел Меню с 3 вкладками */
+    .menu-section {
+      background: var(--surface);
+      border: 1px solid var(--wine-border);
       border-radius: var(--radius);
       padding: 24px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      box-shadow: var(--shadow);
     }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: var(--h1-size);
-      line-height: 1.22;
-      overflow-wrap: anywhere;
-    }
-
-    .hero p {
-      margin: 0;
-      color: var(--muted-color);
-      max-width: 72ch;
-      overflow-wrap: anywhere;
-    }
-
-    /* ==================== МЕНЮ И ФИЛЬТРЫ ==================== */
-    .section {
-      padding: 8px 0 36px;
-    }
-
-    .menu-head {
+    .section-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
-    .menu-head h2 {
+    .section-top h2 {
       margin: 0;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
+      color: var(--wine-dark);
     }
 
-    .filters {
+    .tabs {
       display: flex;
-      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .filter-btn {
-      border: 1px solid var(--border-color);
-      background: var(--card-bg);
-      color: var(--text-color);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--wine);
+      background: var(--surface-solid);
+      color: var(--wine-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .filter-btn.active {
-      background: var(--accent-color);
-      border-color: var(--accent-color);
-      color: #ffffff;
+    .tab-btn.active {
+      background: var(--wine);
+      color: var(--on-wine);
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+    .tab-panel {
+      display: none;
     }
 
-    @media (min-width: 640px) {
-      .grid {
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      }
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-    }
-
-    .card-img {
-      width: 100%;
-      height: 185px;
-      object-fit: cover;
-      background: #e2e8f0;
+    .tab-panel.active {
       display: block;
     }
 
-    .card-placeholder {
-      width: 100%;
-      height: 150px;
-      background: rgba(15, 23, 42, 0.06);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted-color);
-      font-size: 0.88rem;
-      font-weight: 600;
+    .subsection-block {
+      margin-top: 18px;
     }
 
-    .card-body {
+    .subsection-block:first-child {
+      margin-top: 0;
+    }
+
+    .subsection-title {
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--wine-border);
+      font-size: 1.12rem;
+      color: var(--wine);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface-solid);
+      border: 1px solid var(--wine-border);
+      border-radius: 12px;
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--muted-color);
+      gap: 12px;
     }
 
-    .card-title {
-      margin: 0;
-      font-size: var(--card-title-size);
-      line-height: 1.3;
-      overflow-wrap: anywhere;
+    .card h4 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--ink);
     }
 
-    .card-desc {
+    .card p {
       margin: 0;
-      color: var(--muted-color);
-      font-size: 0.94rem;
-      flex: 1;
-      overflow-wrap: anywhere;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
     }
 
     .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-color);
+      gap: 10px;
     }
 
     .price {
       font-weight: 800;
-      font-size: 1.06rem;
-      white-space: nowrap;
+      color: var(--wine-dark);
+      font-size: 1rem;
     }
 
-    .btn {
-      background: var(--accent-color);
-      color: #ffffff;
-      border: none;
+    .add-btn {
+      padding: 8px 13px;
       border-radius: 9px;
-      padding: 9px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      border: 1px solid var(--wine);
+      background: var(--wine);
+      color: var(--on-wine);
+      font-weight: 700;
+      font-size: 0.86rem;
       cursor: pointer;
     }
 
-    .btn:hover {
-      opacity: 0.92;
+    .add-btn:hover {
+      background: var(--wine-dark);
     }
 
-    .empty-state {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      padding: 20px;
-      color: var(--muted-color);
-    }
-
-    /* ==================== ИНФО-БЛОКИ ==================== */
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-top: 26px;
-    }
-
-    @media (min-width: 680px) {
-      .info-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .info-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .info-box h3 {
-      margin: 0 0 8px;
-      font-size: 1.15rem;
-      overflow-wrap: anywhere;
-    }
-
-    .info-box p {
-      margin: 0;
-      color: var(--muted-color);
-      overflow-wrap: anywhere;
-    }
-
-    /* ==================== ФУТЕР (СТРОГО СТОЛБИКОМ) ==================== */
-    .site-footer {
-      background-color: var(--footer-bg);
-      color: var(--footer-text);
-      padding: 26px 0;
-      margin-top: 16px;
-    }
-
-    .footer-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .footer-brand {
-      font-weight: 700;
-      font-size: 1.08rem;
-      overflow-wrap: anywhere;
-    }
-
-    .footer-line {
-      margin: 0;
-      color: var(--footer-text);
-      overflow-wrap: anywhere;
-      max-width: 100%;
-    }
-
-    .footer-stack a {
-      display: block;
-      color: var(--footer-link);
-      text-decoration: none;
-      overflow-wrap: anywhere;
-      max-width: 100%;
-    }
-
-    .footer-stack a:hover {
-      text-decoration: underline;
-    }
-
-    /* ==================== МОДАЛКА КОРЗИНЫ ==================== */
+    /* Модалка корзины */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      z-index: 80;
+      background: rgba(28, 10, 14, 0.5);
+      z-index: 100;
       display: none;
       align-items: center;
       justify-content: center;
@@ -620,34 +526,32 @@
     }
 
     .modal {
-      background: #ffffff;
-      color: var(--text-color);
-      border-radius: var(--radius);
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
+      background: var(--surface-solid);
+      border-radius: var(--radius);
+      border: 1px solid var(--wine-border);
       padding: 20px;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      box-shadow: var(--shadow);
     }
 
     .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 10px;
+      margin-bottom: 14px;
+      color: var(--wine-dark);
       font-weight: 700;
       font-size: 1.1rem;
     }
 
-    .cart-list {
+    .cart-items {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       max-height: 260px;
       overflow-y: auto;
+      margin-bottom: 14px;
     }
 
     .cart-row {
@@ -655,23 +559,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 10px;
-      background: #f8fafc;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg-base);
+      font-size: 0.92rem;
+    }
+
+    .remove-btn {
+      border: 1px solid var(--wine);
+      background: transparent;
+      color: var(--wine-dark);
       border-radius: 8px;
-    }
-
-    .qty-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      border: 1px solid var(--border-color);
-      background: #ffffff;
+      padding: 4px 8px;
       cursor: pointer;
       font-weight: 700;
     }
@@ -680,519 +579,564 @@
       display: flex;
       justify-content: space-between;
       font-weight: 800;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-color);
+      font-size: 1.05rem;
+      color: var(--wine-dark);
+      padding-top: 10px;
+      border-top: 1px solid var(--wine-border);
+      margin-bottom: 14px;
+    }
+
+    /* Футер */
+    .site-footer {
+      background: var(--footer-bg);
+      border-top: 1px solid var(--wine-border);
+      padding: 28px 0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      color: var(--wine-dark);
+      font-size: 1.05rem;
+    }
+
+    .footer-copy {
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    .socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--wine);
+      color: var(--on-wine);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .social-link:hover {
+      background: var(--wine-dark);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .brand {
+        max-width: 230px;
+      }
+
+      .brand-logo {
+        height: 46px;
+        max-width: 115px;
+      }
+
+      .brand-title {
+        font-size: 0.92rem;
+      }
+
+      .search-wrap {
+        order: 4;
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
     }
   </style>
 </head>
-<body>
-  <!-- Боковое меню (открывается по иконке бургера) -->
+<body id="top">
+  <!-- Боковое меню -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="navDrawer" aria-label="Menu">
+  <aside class="drawer" id="navDrawer" aria-label="Навигация">
     <div class="drawer-head">
-      <span id="drawerTitle">Navigation</span>
-      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close">×</button>
+      <span data-i18n="navTitle">Навігація</span>
+      <button type="button" class="remove-btn" id="closeDrawerBtn">✕</button>
     </div>
-    <nav class="drawer-nav" id="drawerLinks"></nav>
+    <nav class="drawer-nav">
+      <a href="#top" data-i18n="navHome" class="drawer-link">Головна</a>
+      <a href="#menuSection" data-i18n="navMenu" class="drawer-link">Меню</a>
+      <a href="#footerSection" data-i18n="navContacts" class="drawer-link">Контакти та соцмережі</a>
+    </nav>
   </aside>
 
   <!-- Шапка -->
   <header class="site-header">
     <div class="container header-inner">
-      <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Menu">☰</button>
+      <div class="header-left">
+        <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
 
-      <a href="#top" class="brand">
-        <img id="brandLogo" src="Logo.PNG" alt="Logo" class="brand-logo" />
-      </a>
+        <a href="#top" class="brand">
+          <img id="brandLogo" src="Logo.PNG" alt="Харківська Майстерня в Данії" class="brand-logo" />
+          <span id="brandTitle" class="brand-title">Харківська Майстерня в Данії</span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Основна навігація">
+        <a href="#top" class="nav-link" data-i18n="navHome">Головна</a>
+        <a href="#menuSection" class="nav-link" data-i18n="navMenu">Меню</a>
+        <a href="#footerSection" class="nav-link" data-i18n="navContacts">Контакти</a>
+      </nav>
 
       <div class="search-wrap">
-        <input type="search" class="search-input" id="searchInput" placeholder="" />
+        <span class="search-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </span>
+        <input
+          type="search"
+          class="search-input"
+          id="searchInput"
+          placeholder="Пошук позицій..."
+        />
       </div>
 
       <div class="header-actions">
-        <button type="button" class="lang-btn" data-lang="ua">UA</button>
-        <button type="button" class="lang-btn active" data-lang="dk">DK</button>
-        <button type="button" class="cart-btn" id="openCartBtn"></button>
+        <div class="lang-group" role="group" aria-label="Мова">
+          <button type="button" class="lang-btn active" data-lang="ua">UA</button>
+          <button type="button" class="lang-btn" data-lang="dk">DK</button>
+        </div>
+
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Кошик">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Акционный баннер с часами -->
-    <div class="container promo-wrap" id="promoWrap">
-      <div class="promo-banner">
-        <div>
-          <div class="promo-label" id="promoLabel"></div>
-          <p class="promo-text" id="promoText"></p>
-        </div>
-        <div class="promo-timer" id="promoTimer">00d 00:00:00</div>
+  <main class="container">
+    <!-- Шоколадно-бордовий банер -->
+    <section class="promo-banner" aria-label="Анонс">
+      <div>
+        <span class="promo-tag" data-i18n="bannerTag">Домашня кухня</span>
+        <h1 data-i18n="bannerTitle">Харківська Майстерня в Данії</h1>
+        <p data-i18n="bannerDesc">
+          Домашні страви та заготовки з душею. Обирайте позиції у вкладках нижче та формуйте замовлення в кошику.
+        </p>
       </div>
-    </div>
-
-    <!-- Главный блок -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-box">
-          <h1 id="heroTitle"></h1>
-          <p id="heroSubtitle"></p>
-        </div>
-      </div>
+      <div class="countdown-box" id="countdownTimer">07d 12:00:00</div>
     </section>
 
-    <!-- Меню с категориями и карточками -->
-    <section class="section" id="menuSection">
-      <div class="container">
-        <div class="menu-head">
-          <h2 id="menuHeading"></h2>
-          <div class="filters" id="categoryFilters"></div>
+    <!-- Розділ меню з 3 вкладками -->
+    <section class="menu-section" id="menuSection">
+      <div class="section-top">
+        <h2 data-i18n="menuHeading">Меню</h2>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tab1" data-i18n="tab1">Вкладка 1</button>
+          <button type="button" class="tab-btn" data-tab="tab2" data-i18n="tab2">Вкладка 2</button>
+          <button type="button" class="tab-btn" data-tab="tab3" data-i18n="tab3">Вкладка 3</button>
+        </div>
+      </div>
+
+      <!-- ВКЛАДКА 1: тут зручно додавати підрозділи вручну -->
+      <div class="tab-panel active" id="tab1">
+        <div class="subsection-block">
+          <h3 class="subsection-title" data-i18n="sub1_1">Підрозділ 1</h3>
+          <div class="cards-grid">
+            <article class="card" data-search="позиція 1 страва борщ">
+              <div>
+                <h4 data-i18n="item1_title">Позиція 1</h4>
+                <p data-i18n="item1_desc">Короткий опис позиції, який ти зможеш відредагувати вручну.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">65 DKK</span>
+                <button type="button" class="add-btn" data-id="item-1" data-price="65" data-i18n="addBtn">У кошик</button>
+              </div>
+            </article>
+
+            <article class="card" data-search="позиція 2 вареники">
+              <div>
+                <h4 data-i18n="item2_title">Позиція 2</h4>
+                <p data-i18n="item2_desc">Ще одна картка для прикладу — дублюй картки або підрозділи за потреби.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">55 DKK</span>
+                <button type="button" class="add-btn" data-id="item-2" data-price="55" data-i18n="addBtn">У кошик</button>
+              </div>
+            </article>
+          </div>
         </div>
 
-        <div class="grid" id="itemsGrid"></div>
-
-        <div class="info-grid" id="infoSection">
-          <div class="info-box">
-            <h3 id="aboutTitle"></h3>
-            <p id="aboutText"></p>
+        <!-- Приклад ще одного підрозділу всередині 1-ї вкладки -->
+        <div class="subsection-block">
+          <h3 class="subsection-title" data-i18n="sub1_2">Підрозділ 2</h3>
+          <div class="cards-grid">
+            <article class="card" data-search="позиція 3 голубці">
+              <div>
+                <h4 data-i18n="item3_title">Позиція 3</h4>
+                <p data-i18n="item3_desc">Опис позиції у другому підрозділі першої вкладки.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">70 DKK</span>
+                <button type="button" class="add-btn" data-id="item-3" data-price="70" data-i18n="addBtn">У кошик</button>
+              </div>
+            </article>
           </div>
-          <div class="info-box">
-            <h3 id="orderTitle"></h3>
-            <p id="orderText"></p>
+        </div>
+      </div>
+
+      <!-- ВКЛАДКА 2 -->
+      <div class="tab-panel" id="tab2">
+        <div class="subsection-block">
+          <h3 class="subsection-title" data-i18n="sub2_1">Підрозділ вкладки 2</h3>
+          <div class="cards-grid">
+            <article class="card" data-search="позиція 4 напівфабрикати">
+              <div>
+                <h4 data-i18n="item4_title">Позиція 4</h4>
+                <p data-i18n="item4_desc">Картка другої вкладки — додавай сюди свої підрозділи вручну.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">60 DKK</span>
+                <button type="button" class="add-btn" data-id="item-4" data-price="60" data-i18n="addBtn">У кошик</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВКЛАДКА 3 -->
+      <div class="tab-panel" id="tab3">
+        <div class="subsection-block">
+          <h3 class="subsection-title" data-i18n="sub3_1">Підрозділ вкладки 3</h3>
+          <div class="cards-grid">
+            <article class="card" data-search="позиція 5 десерти випічка">
+              <div>
+                <h4 data-i18n="item5_title">Позиція 5</h4>
+                <p data-i18n="item5_desc">Картка третьої вкладки — налаштуй назви та ціни під себе.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">45 DKK</span>
+                <button type="button" class="add-btn" data-id="item-5" data-price="45" data-i18n="addBtn">У кошик</button>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Футер -->
-  <footer class="site-footer" id="footerSection">
-    <div class="container footer-stack" id="footerContainer"></div>
-  </footer>
-
-  <!-- Модальное окно корзины -->
-  <div class="modal-backdrop" id="cartModalBackdrop">
-    <div class="modal" role="dialog" aria-modal="true">
+  <!-- Модальне вікно кошика -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
       <div class="modal-head">
-        <span id="cartModalTitle"></span>
-        <button type="button" class="drawer-close" id="closeCartBtn">×</button>
+        <span id="cartModalTitle" data-i18n="cartTitle">Кошик замовлень</span>
+        <button type="button" class="remove-btn" id="closeCartBtn">✕</button>
       </div>
-      <div class="cart-list" id="cartList"></div>
+      <div class="cart-items" id="cartItems"></div>
       <div class="cart-total">
-        <span id="cartTotalLabel"></span>
-        <span id="cartTotalValue">0 kr.</span>
+        <span data-i18n="cartTotalLabel">Разом:</span>
+        <span id="cartTotal">0 DKK</span>
       </div>
+      <button type="button" class="add-btn" id="clearCartBtn" style="width: 100%;" data-i18n="clearCart">
+        Очистити кошик
+      </button>
     </div>
   </div>
 
+  <!-- Футер -->
+  <footer class="site-footer" id="footerSection">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand" data-i18n="brandName">Харківська Майстерня в Данії</div>
+        <div class="footer-copy" data-i18n="footerNote">Данія • Домашні замовлення</div>
+      </div>
+
+      <div class="socials">
+        <!-- Заміни посилання href на реальні профілі -->
+        <a class="social-link" href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21.9 4.6c-.2-.9-1.1-1.3-1.9-.9L2.8 10.9c-.9.4-.9 1.6 0 2l4.4 1.4 1.7 5.3c.3.8 1.3 1.1 2 .5l2.5-2.1 4.8 3.5c.7.5 1.7.1 1.9-.8l2.6-16.1zM9.6 14.1l8.5-5.3-6.8 6.5-.3 3.1-1.4-4.3z"/>
+          </svg>
+          <span>Telegram</span>
+        </a>
+
+        <a class="social-link" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+          <span>Instagram</span>
+        </a>
+
+        <a class="social-link" href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+          </svg>
+          <span>Facebook</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    /* ============================================================
-       2. РУЧНЫЕ ДАННЫЕ («РЫБА» НА ДВУХ ЯЗЫКАХ: DK И UA)
-       Меняй тексты, цены, фото, таймер акции и контакты прямо здесь
-       ============================================================ */
-    const CONFIG = {
-      logoUrl: "", // Например: "Logo.PNG" (если пусто — показывается только название)
-      currency: "kr.",
-
-      // Таймер обратного отсчёта в баннере (формат: ГГГГ-ММ-ДДTЧЧ:ММ:СС)
-      promo: {
-        enabled: true,
-        deadline: "2026-12-31T23:59:59"
+    const I18N = {
+      ua: {
+        docTitle: "Харківська Майстерня в Данії",
+        brandName: "Харківська Майстерня в Данії",
+        navTitle: "Навігація",
+        navHome: "Головна",
+        navMenu: "Меню",
+        navContacts: "Контакти",
+        searchPlaceholder: "Пошук позицій...",
+        bannerTag: "Домашня кухня",
+        bannerTitle: "Харківська Майстерня в Данії",
+        bannerDesc: "Домашні страви та заготовки з душею. Обирайте позиції у вкладках нижче та формуйте замовлення в кошику.",
+        menuHeading: "Меню",
+        tab1: "Вкладка 1",
+        tab2: "Вкладка 2",
+        tab3: "Вкладка 3",
+        sub1_1: "Підрозділ 1",
+        sub1_2: "Підрозділ 2",
+        sub2_1: "Підрозділ вкладки 2",
+        sub3_1: "Підрозділ вкладки 3",
+        item1_title: "Позиція 1",
+        item1_desc: "Короткий опис позиції, який ти зможеш відредагувати вручну.",
+        item2_title: "Позиція 2",
+        item2_desc: "Ще одна картка для прикладу — дублюй картки або підрозділи за потреби.",
+        item3_title: "Позиція 3",
+        item3_desc: "Опис позиції у другому підрозділі першої вкладки.",
+        item4_title: "Позиція 4",
+        item4_desc: "Картка другої вкладки — додавай сюди свої підрозділи вручну.",
+        item5_title: "Позиція 5",
+        item5_desc: "Картка третьої вкладки — налаштуй назви та ціни під себе.",
+        addBtn: "У кошик",
+        cartTitle: "Кошик замовлень",
+        cartTotalLabel: "Разом:",
+        clearCart: "Очистити кошик",
+        cartEmpty: "Кошик порожній",
+        removeBtn: "Прибрати",
+        footerNote: "Данія • Домашні замовлення"
       },
-
-      // Тексты интерфейса для DK и UA
-      lang: {
-        dk: {
-          brandName: "Test Brand Name",
-          searchPlaceholder: "Søg efter retter...",
-          cartLabel: "Kurv",
-          drawerTitle: "Navigation",
-          nav: [
-            { label: "Menu", href: "#menuSection" },
-            { label: "Om projektet", href: "#infoSection" },
-            { label: "Kontakt", href: "#footerSection" }
-          ],
-          promoLabel: "TILBUD",
-          promoText: "Test tilbudstekst med nedtælling på forsiden.",
-          heroTitle: "Test Brand Name",
-          heroSubtitle: "Kort testbeskrivelse af projektet til tjek af layout på mobil og computer.",
-          menuHeading: "Menu",
-          allCategory: "Alle",
-          addButton: "Læg i kurv",
-          emptySearch: "Ingen retter fundet.",
-          aboutTitle: "Om vores køkken",
-          aboutText: "Separat tekstblok om projektet uden gentagelse af overskriften.",
-          orderTitle: "Sådan bestiller du",
-          orderText: "Vælg retter fra menuen, læg dem i kurven og send bestillingen. Tidspunkt og detaljer aftales individuelt.",
-          cartModalTitle: "Din kurv",
-          cartEmpty: "Kurven er tom.",
-          cartTotalLabel: "I alt:",
-          footer: {
-            brand: "Test Brand Name",
-            lines: [
-              "Test adresse / afhentning i byen",
-              "Telefon: +45 00 00 00 00",
-              "Email: test@example.com"
-            ],
-            links: [
-              { label: "Facebook", url: "https://facebook.com" },
-              { label: "Instagram", url: "https://instagram.com" }
-            ]
-          }
-        },
-        ua: {
-          brandName: "Test Brand Name",
-          searchPlaceholder: "Пошук страв...",
-          cartLabel: "Кошик",
-          drawerTitle: "Навігація",
-          nav: [
-            { label: "Меню", href: "#menuSection" },
-            { label: "Про проєкт", href: "#infoSection" },
-            { label: "Контакти", href: "#footerSection" }
-          ],
-          promoLabel: "АКЦІЯ",
-          promoText: "Тестовий текст акції зі зворотним відліком на головній сторінці.",
-          heroTitle: "Test Brand Name",
-          heroSubtitle: "Короткий тестовий опис проєкту для перевірки верстки на телефоні та комп'ютері.",
-          menuHeading: "Меню",
-          allCategory: "Усі",
-          addButton: "У кошик",
-          emptySearch: "Нічого не знайдено.",
-          aboutTitle: "Про нашу кухню",
-          aboutText: "Окремий текстовий блок про проєкт без повторення верхнього слогану.",
-          orderTitle: "Як замовити",
-          orderText: "Оберіть страви з меню, додайте до кошика та надішліть замовлення. Час і деталі узгоджуємо індивідуально.",
-          cartModalTitle: "Ваш кошик",
-          cartEmpty: "Кошик порожній.",
-          cartTotalLabel: "Разом:",
-          footer: {
-            brand: "Test Brand Name",
-            lines: [
-              "Тестова адреса / самовивіз",
-              "Телефон: +45 00 00 00 00",
-              "Email: test@example.com"
-            ],
-            links: [
-              { label: "Facebook", url: "https://facebook.com" },
-              { label: "Instagram", url: "https://instagram.com" }
-            ]
-          }
-        }
-      },
-
-      // Позиции каталога («рыба» — меняй названия, цены, единицы и фото здесь)
-      items: [
-        {
-          id: "item-1",
-          category: { dk: "Kategori 1", ua: "Категорія 1" },
-          unit: { dk: "æske", ua: "коробка" },
-          title: { dk: "Test ret nr. 1", ua: "Тестова позиція №1" },
-          description: {
-            dk: "Testbeskrivelse af første ret til tjek af kort og linjeskift.",
-            ua: "Тестовий опис першої позиції для перевірки картки та перенесення рядків."
-          },
-          price: 65,
-          image: "" // Например: "zefir.PNG"
-        },
-        {
-          id: "item-2",
-          category: { dk: "Kategori 2", ua: "Категорія 2" },
-          unit: { dk: "æske", ua: "коробка" },
-          title: { dk: "Test ret nr. 2", ua: "Тестова позиція №2" },
-          description: {
-            dk: "Testbeskrivelse af anden ret med en anden tekstlængde.",
-            ua: "Тестовий опис другої позиції з іншою довжиною тексту."
-          },
-          price: 70,
-          image: "" // Например: "kartoshka.JPG"
-        },
-        {
-          id: "item-3",
-          category: { dk: "Kategori 3", ua: "Категорія 3" },
-          unit: { dk: "portion", ua: "порція" },
-          title: { dk: "Test ret nr. 3", ua: "Тестова позиція №3" },
-          description: {
-            dk: "Testbeskrivelse af tredje ret til tjek af filtrering.",
-            ua: "Тестовий опис третьої позиції для перевірки фільтрації за категоріями."
-          },
-          price: 95,
-          image: ""
-        }
-      ]
+      dk: {
+        docTitle: "Kharkiv Værksted i Danmark",
+        brandName: "Kharkiv Værksted i Danmark",
+        navTitle: "Navigation",
+        navHome: "Forside",
+        navMenu: "Menu",
+        navContacts: "Kontakt",
+        searchPlaceholder: "Søg efter retter...",
+        bannerTag: "Hjemmelavet køkken",
+        bannerTitle: "Kharkiv Værksted i Danmark",
+        bannerDesc: "Hjemmelavede retter og specialiteter. Vælg mellem fanerne herunder og saml din bestilling i kurven.",
+        menuHeading: "Menu",
+        tab1: "Fane 1",
+        tab2: "Fane 2",
+        tab3: "Fane 3",
+        sub1_1: "Underkategori 1",
+        sub1_2: "Underkategori 2",
+        sub2_1: "Underkategori fane 2",
+        sub3_1: "Underkategori fane 3",
+        item1_title: "Ret 1",
+        item1_desc: "Kort beskrivelse af retten, som du kan redigere manuelt.",
+        item2_title: "Ret 2",
+        item2_desc: "Eksempelkort — duplikér kort eller underkategorier efter behov.",
+        item3_title: "Ret 3",
+        item3_desc: "Beskrivelse af ret i anden underkategori på første fane.",
+        item4_title: "Ret 4",
+        item4_desc: "Kort på anden fane — tilføj dine underkategorier manuelt.",
+        item5_title: "Ret 5",
+        item5_desc: "Kort på tredje fane — tilpas titler og priser.",
+        addBtn: "Læg i kurv",
+        cartTitle: "Indkøbskurv",
+        cartTotalLabel: "I alt:",
+        clearCart: "Tøm kurv",
+        cartEmpty: "Kurven er tom",
+        removeBtn: "Fjern",
+        footerNote: "Danmark • Hjemmebestillinger"
+      }
     };
 
-    /* ============================================================
-       3. ЛОГИКА ИНТЕРФЕЙСА (ПОИСК, ЯЗЫК, КАТЕГОРИИ, ТАЙМЕР, КОРЗИНА)
-       ============================================================ */
-    let currentLang = "dk";
-    let selectedCategory = "ALL";
-    let searchQuery = "";
-    const cart = {};
+    let currentLang = "ua";
+    let cart = [];
 
-    const logoEl = document.getElementById("brandLogo");
-    if (CONFIG.logoUrl) {
-      logoEl.src = CONFIG.logoUrl;
-      logoEl.style.display = "block";
-    }
-
-    function updateTimer() {
-      const timerEl = document.getElementById("promoTimer");
-      const wrapEl = document.getElementById("promoWrap");
-      if (!CONFIG.promo.enabled) {
-        wrapEl.style.display = "none";
-        return;
-      }
-      wrapEl.style.display = "block";
-      const diff = new Date(CONFIG.promo.deadline).getTime() - Date.now();
-      if (isNaN(diff) || diff <= 0) {
-        timerEl.textContent = "00d 00:00:00";
-        return;
-      }
-      const totalSeconds = Math.floor(diff / 1000);
-      const days = Math.floor(totalSeconds / 86400);
-      const hours = Math.floor((totalSeconds % 86400) / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-      const pad = (n) => String(n).padStart(2, "0");
-      timerEl.textContent = `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-    }
-
-    function getCartCount() {
-      return Object.values(cart).reduce((sum, qty) => sum + qty, 0);
-    }
-
-    function updateCartButton() {
-      const t = CONFIG.lang[currentLang];
-      document.getElementById("openCartBtn").textContent = `${t.cartLabel} (${getCartCount()})`;
-    }
-
-    function renderFilters() {
-      const t = CONFIG.lang[currentLang];
-      const filtersEl = document.getElementById("categoryFilters");
-      const categories = ["ALL", ...new Set(CONFIG.items.map((item) => item.category[currentLang]))];
-
-      if (!categories.includes(selectedCategory)) {
-        selectedCategory = "ALL";
-      }
-
-      filtersEl.innerHTML = categories.map((cat) => {
-        const label = cat === "ALL" ? t.allCategory : cat;
-        const activeClass = selectedCategory === cat ? "active" : "";
-        return `<button type="button" class="filter-btn ${activeClass}" data-cat="${cat}">${label}</button>`;
-      }).join("");
-
-      filtersEl.querySelectorAll(".filter-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectedCategory = btn.dataset.cat;
-          renderFilters();
-          renderCards();
-        });
-      });
-    }
-
-    function renderCards() {
-      const t = CONFIG.lang[currentLang];
-      const gridEl = document.getElementById("itemsGrid");
-      const q = searchQuery.trim().toLowerCase();
-
-      const filtered = CONFIG.items.filter((item) => {
-        const cat = item.category[currentLang];
-        const title = item.title[currentLang].toLowerCase();
-        const desc = item.description[currentLang].toLowerCase();
-        const matchCat = selectedCategory === "ALL" || cat === selectedCategory;
-        const matchQuery = !q || title.includes(q) || desc.includes(q) || cat.toLowerCase().includes(q);
-        return matchCat && matchQuery;
-      });
-
-      if (!filtered.length) {
-        gridEl.innerHTML = `<div class="empty-state">${t.emptySearch}</div>`;
-        return;
-      }
-
-      gridEl.innerHTML = filtered.map((item) => {
-        const title = item.title[currentLang];
-        const desc = item.description[currentLang];
-        const cat = item.category[currentLang];
-        const unit = item.unit[currentLang] || "";
-        const media = item.image
-          ? `<img class="card-img" src="${item.image}" alt="${title}" />`
-          : `<div class="card-placeholder">Foto / Image</div>`;
-
-        return `
-          <article class="card">
-            ${media}
-            <div class="card-body">
-              <div class="card-top">
-                <span>${cat}</span>
-                <span>${unit}</span>
-              </div>
-              <h3 class="card-title">${title}</h3>
-              <p class="card-desc">${desc}</p>
-              <div class="card-footer">
-                <span class="price">${item.price} ${CONFIG.currency}</span>
-                <button type="button" class="btn" data-add="${item.id}">${t.addButton}</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      gridEl.querySelectorAll("[data-add]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.add;
-          cart[id] = (cart[id] || 0) + 1;
-          updateCartButton();
-        });
-      });
-    }
-
-    function renderCartModal() {
-      const t = CONFIG.lang[currentLang];
-      document.getElementById("cartModalTitle").textContent = t.cartModalTitle;
-      document.getElementById("cartTotalLabel").textContent = t.cartTotalLabel;
-
-      const listEl = document.getElementById("cartList");
-      const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
-
-      if (!entries.length) {
-        listEl.innerHTML = `<p style="margin:0;color:var(--muted-color);">${t.cartEmpty}</p>`;
-        document.getElementById("cartTotalValue").textContent = `0 ${CONFIG.currency}`;
-        return;
-      }
-
-      let total = 0;
-      listEl.innerHTML = entries.map(([id, qty]) => {
-        const item = CONFIG.items.find((x) => x.id === id);
-        if (!item) return "";
-        const sum = item.price * qty;
-        total += sum;
-        return `
-          <div class="cart-row">
-            <div>
-              <div style="font-weight:600;">${item.title[currentLang]}</div>
-              <div style="font-size:0.85rem;color:var(--muted-color);">${qty} × ${item.price} ${CONFIG.currency}</div>
-            </div>
-            <div class="qty-controls">
-              <button type="button" class="qty-btn" data-dec="${id}">−</button>
-              <span>${qty}</span>
-              <button type="button" class="qty-btn" data-inc="${id}">+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("cartTotalValue").textContent = `${total} ${CONFIG.currency}`;
-
-      listEl.querySelectorAll("[data-inc]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          cart[btn.dataset.inc] += 1;
-          updateCartButton();
-          renderCartModal();
-        });
-      });
-
-      listEl.querySelectorAll("[data-dec]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.dec;
-          cart[id] = Math.max(0, (cart[id] || 0) - 1);
-          updateCartButton();
-          renderCartModal();
-        });
-      });
-    }
-
-    function renderPage() {
-      const t = CONFIG.lang[currentLang];
+    function applyLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "ua";
+      const dict = I18N[currentLang];
+      document.title = dict.docTitle;
       document.documentElement.lang = currentLang === "ua" ? "uk" : "da";
-      document.title = t.brandName;
 
-      document.getElementById("brandTitle").textContent = t.brandName;
-      logoEl.alt = t.brandName;
-      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
-      document.getElementById("drawerTitle").textContent = t.drawerTitle;
-
-      const drawerLinksEl = document.getElementById("drawerLinks");
-      drawerLinksEl.innerHTML = t.nav.map((link) => `<a href="${link.href}">${link.label}</a>`).join("");
-      drawerLinksEl.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", closeDrawer);
-      });
-
-      document.getElementById("promoLabel").textContent = t.promoLabel;
-      document.getElementById("promoText").textContent = t.promoText;
-      document.getElementById("heroTitle").textContent = t.heroTitle;
-      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
-      document.getElementById("menuHeading").textContent = t.menuHeading;
-      document.getElementById("aboutTitle").textContent = t.aboutTitle;
-      document.getElementById("aboutText").textContent = t.aboutText;
-      document.getElementById("orderTitle").textContent = t.orderTitle;
-      document.getElementById("orderText").textContent = t.orderText;
-
-      const footerEl = document.getElementById("footerContainer");
-      const footerParts = [];
-      if (t.footer.brand) {
-        footerParts.push(`<div class="footer-brand">${t.footer.brand}</div>`);
-      }
-      t.footer.lines.forEach((line) => {
-        if (line) footerParts.push(`<p class="footer-line">${line}</p>`);
-      });
-      t.footer.links.forEach((link) => {
-        if (link && link.url) {
-          footerParts.push(`<a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label || link.url}</a>`);
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
         }
       });
-      footerEl.innerHTML = footerParts.join("");
+
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) {
+        searchInput.placeholder = dict.searchPlaceholder;
+      }
 
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === currentLang);
       });
 
-      updateCartButton();
-      renderFilters();
-      renderCards();
+      renderCart();
     }
 
-    // События шапки, бургера, поиска и корзины
-    const drawerEl = document.getElementById("navDrawer");
-    const drawerBackdropEl = document.getElementById("drawerBackdrop");
-    function openDrawer() {
-      drawerEl.classList.add("open");
-      drawerBackdropEl.classList.add("open");
-    }
-    function closeDrawer() {
-      drawerEl.classList.remove("open");
-      drawerBackdropEl.classList.remove("open");
-    }
-
-    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
-    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-    drawerBackdropEl.addEventListener("click", closeDrawer);
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderCards();
-    });
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
+    // Перемикання вкладок меню (3 вкладки)
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        currentLang = btn.dataset.lang;
-        selectedCategory = "ALL";
-        renderPage();
+        const targetId = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const panel = document.getElementById(targetId);
+        if (panel) panel.classList.add("active");
       });
     });
 
-    const cartModalBackdrop = document.getElementById("cartModalBackdrop");
-    document.getElementById("openCartBtn").addEventListener("click", () => {
-      renderCartModal();
-      cartModalBackdrop.classList.add("open");
-    });
-    document.getElementById("closeCartBtn").addEventListener("click", () => {
-      cartModalBackdrop.classList.remove("open");
-    });
-    cartModalBackdrop.addEventListener("click", (e) => {
-      if (e.target === cartModalBackdrop) cartModalBackdrop.classList.remove("open");
+    // Пошук по картках
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll(".card").forEach((card) => {
+        const hay = (card.dataset.search + " " + card.textContent).toLowerCase();
+        card.style.display = !q || hay.includes(q) ? "" : "none";
+      });
     });
 
-    renderPage();
+    // Бокове меню
+    const drawer = document.getElementById("navDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+
+    function toggleDrawer(open) {
+      drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+    }
+
+    document.getElementById("openDrawerBtn").addEventListener("click", () => toggleDrawer(true));
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => toggleDrawer(false));
+    backdrop.addEventListener("click", () => toggleDrawer(false));
+    document.querySelectorAll(".drawer-link").forEach((a) => {
+      a.addEventListener("click", () => toggleDrawer(false));
+    });
+
+    // Кошик
+    const cartModal = document.getElementById("cartModal");
+
+    function renderCart() {
+      const dict = I18N[currentLang];
+      const countEl = document.getElementById("cartCount");
+      const itemsEl = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = `${totalPrice} DKK`;
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<div class="cart-row">${dict.cartEmpty}</div>`;
+        return;
+      }
+
+      itemsEl.innerHTML = cart
+        .map(
+          (item, idx) => `
+          <div class="cart-row">
+            <div>
+              <strong>${item.title}</strong> × ${item.qty}
+              <div>${item.price * item.qty} DKK</div>
+            </div>
+            <button type="button" class="remove-btn" data-index="${idx}">${dict.removeBtn}</button>
+          </div>`
+        )
+        .join("");
+
+      itemsEl.querySelectorAll(".remove-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          cart.splice(Number(btn.dataset.index), 1);
+          renderCart();
+        });
+      });
+    }
+
+    document.querySelectorAll(".add-btn[data-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".card");
+        const title = card ? card.querySelector("h4").textContent.trim() : btn.dataset.id;
+        const price = Number(btn.dataset.price) || 0;
+        const existing = cart.find((x) => x.id === btn.dataset.id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id: btn.dataset.id, title, price, qty: 1 });
+        }
+        renderCart();
+      });
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCart();
+      cartModal.classList.add("open");
+    });
+
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      cartModal.classList.remove("open");
+    });
+
+    cartModal.addEventListener("click", (e) => {
+      if (e.target === cartModal) cartModal.classList.remove("open");
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      cart = [];
+      renderCart();
+    });
+
+    // Мови
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    // Лічильник (7 днів від поточного моменту)
+    const targetDate = Date.now() + 7 * 24 * 60 * 60 * 1000;
+    function updateTimer() {
+      const diff = Math.max(0, targetDate - Date.now());
+      const days = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      const hours = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      document.getElementById("countdownTimer").textContent = `${days}d ${hours}:${mins}:${secs}`;
+    }
     updateTimer();
     setInterval(updateTimer, 1000);
+
+    applyLanguage("ua");
   </script>
 </body>
 </html>
