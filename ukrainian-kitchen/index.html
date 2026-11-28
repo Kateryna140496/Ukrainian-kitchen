@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Brand</title>
+  <style>
+    /* ============================================================
+       1. РУЧНЫЕ НАСТРОЙКИ ЦВЕТОВ И РАЗМЕРОВ
+       Меняй значения здесь — всё обновится по всему сайту
+       ============================================================ */
+    :root {
+      /* Шапка */
+      --header-bg: #1e293b;
+      --header-text: #ffffff;
+      --header-input-bg: rgba(255, 255, 255, 0.14);
+      --header-input-text: #ffffff;
+      --header-input-placeholder: rgba(255, 255, 255, 0.72);
+
+      /* Футер */
+      --footer-bg: #0f172a;
+      --footer-text: #e2e8f0;
+      --footer-link: #fbbf24;
+
+      /* Фон страницы (градиент), карточки и акценты */
+      --page-bg: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 45%, #fee2e2 100%);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --promo-bg: rgba(255, 251, 235, 0.96);
+      --promo-border: #f59e0b;
+      --text-color: #1e293b;
+      --muted-color: #475569;
+      --accent-color: #b91c1c;
+      --border-color: rgba(15, 23, 42, 0.12);
+
+      /* Размеры логотипа и текста */
+      --logo-size: 20px;
+      --body-size: 16px;
+      --h1-size: 30px;
+      --card-title-size: 18px;
+      --radius: 14px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: var(--body-size);
+      line-height: 1.5;
+      color: var(--text-color);
+      background: var(--page-bg);
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==================== ШАПКА ==================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--header-bg);
+      color: var(--header-text);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--header-text);
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--header-text);
+      text-decoration: none;
+      font-size: var(--logo-size);
+      font-weight: 700;
+      line-height: 1.2;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .brand img {
+      height: calc(var(--logo-size) * 1.45);
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .search-wrap {
+      flex: 1 1 220px;
+      min-width: 160px;
+      order: 3;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--header-input-bg);
+      color: var(--header-input-text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--header-input-placeholder);
+    }
+
+    .search-input:focus {
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      order: 2;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: transparent;
+      color: var(--header-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #ffffff;
+    }
+
+    .cart-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent-color);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 820px) {
+      .header-inner {
+        flex-wrap: nowrap;
+      }
+      .search-wrap {
+        order: 2;
+        max-width: 340px;
+        margin-left: auto;
+      }
+      .header-actions {
+        order: 3;
+        margin-left: 0;
+      }
+    }
+
+    /* ==================== ВЫДВИЖНОЕ МЕНЮ (БУРГЕР) ==================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      z-index: 60;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(300px, 84vw);
+      background: #ffffff;
+      color: var(--text-color);
+      z-index: 70;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.2);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 700;
+    }
+
+    .drawer-close {
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-nav a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-color);
+      background: #f8fafc;
+      font-weight: 600;
+    }
+
+    .drawer-nav a:hover {
+      background: #e2e8f0;
+    }
+
+    /* ==================== ПРОМО-БАННЕР С ЧАСАМИ ==================== */
+    .promo-wrap {
+      padding-top: 18px;
+    }
+
+    .promo-banner {
+      background: var(--promo-bg);
+      border: 1px solid var(--promo-border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .promo-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #b45309;
+      margin-bottom: 2px;
+    }
+
+    .promo-text {
+      margin: 0;
+      font-weight: 600;
+      color: var(--text-color);
+      overflow-wrap: anywhere;
+    }
+
+    .promo-timer {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      color: var(--accent-color);
+      white-space: nowrap;
+    }
+
+    /* ==================== HERO-БЛОК ==================== */
+    .hero {
+      padding: 16px 0 18px;
+    }
+
+    .hero-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: var(--h1-size);
+      line-height: 1.22;
+      overflow-wrap: anywhere;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted-color);
+      max-width: 72ch;
+      overflow-wrap: anywhere;
+    }
+
+    /* ==================== МЕНЮ И ФИЛЬТРЫ ==================== */
+    .section {
+      padding: 8px 0 36px;
+    }
+
+    .menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .menu-head h2 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-color);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #ffffff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      background: #e2e8f0;
+      display: block;
+    }
+
+    .card-placeholder {
+      width: 100%;
+      height: 150px;
+      background: rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted-color);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted-color);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: var(--card-title-size);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .card-desc {
+      margin: 0;
+      color: var(--muted-color);
+      font-size: 0.94rem;
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 1.06rem;
+      white-space: nowrap;
+    }
+
+    .btn {
+      background: var(--accent-color);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .empty-state {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      color: var(--muted-color);
+    }
+
+    /* ==================== ИНФО-БЛОКИ ==================== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    @media (min-width: 680px) {
+      .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .info-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .info-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      overflow-wrap: anywhere;
+    }
+
+    .info-box p {
+      margin: 0;
+      color: var(--muted-color);
+      overflow-wrap: anywhere;
+    }
+
+    /* ==================== ФУТЕР (СТРОГО СТОЛБИКОМ) ==================== */
+    .site-footer {
+      background-color: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 26px 0;
+      margin-top: 16px;
+    }
+
+    .footer-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      font-size: 1.08rem;
+      overflow-wrap: anywhere;
+    }
+
+    .footer-line {
+      margin: 0;
+      color: var(--footer-text);
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+
+    .footer-stack a {
+      display: block;
+      color: var(--footer-link);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+
+    .footer-stack a:hover {
+      text-decoration: underline;
+    }
+
+    /* ==================== МОДАЛКА КОРЗИНЫ ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      color: var(--text-color);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border-radius: 8px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+  <!-- Боковое меню (открывается по иконке бургера) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="navDrawer" aria-label="Menu">
+    <div class="drawer-head">
+      <span id="drawerTitle">Navigation</span>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close">×</button>
+    </div>
+    <nav class="drawer-nav" id="drawerLinks"></nav>
+  </aside>
+
+  <!-- Шапка -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Menu">☰</button>
+
+      <a href="#top" class="brand">
+        <img id="brandLogo" src="" alt="" style="display: none;" />
+        <span id="brandTitle"></span>
+      </a>
+
+      <div class="search-wrap">
+        <input type="search" class="search-input" id="searchInput" placeholder="" />
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="lang-btn" data-lang="ua">UA</button>
+        <button type="button" class="lang-btn active" data-lang="dk">DK</button>
+        <button type="button" class="cart-btn" id="openCartBtn"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Акционный баннер с часами -->
+    <div class="container promo-wrap" id="promoWrap">
+      <div class="promo-banner">
+        <div>
+          <div class="promo-label" id="promoLabel"></div>
+          <p class="promo-text" id="promoText"></p>
+        </div>
+        <div class="promo-timer" id="promoTimer">00d 00:00:00</div>
+      </div>
+    </div>
+
+    <!-- Главный блок -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-box">
+          <h1 id="heroTitle"></h1>
+          <p id="heroSubtitle"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Меню с категориями и карточками -->
+    <section class="section" id="menuSection">
+      <div class="container">
+        <div class="menu-head">
+          <h2 id="menuHeading"></h2>
+          <div class="filters" id="categoryFilters"></div>
+        </div>
+
+        <div class="grid" id="itemsGrid"></div>
+
+        <div class="info-grid" id="infoSection">
+          <div class="info-box">
+            <h3 id="aboutTitle"></h3>
+            <p id="aboutText"></p>
+          </div>
+          <div class="info-box">
+            <h3 id="orderTitle"></h3>
+            <p id="orderText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer class="site-footer" id="footerSection">
+    <div class="container footer-stack" id="footerContainer"></div>
+  </footer>
+
+  <!-- Модальное окно корзины -->
+  <div class="modal-backdrop" id="cartModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <span id="cartModalTitle"></span>
+        <button type="button" class="drawer-close" id="closeCartBtn">×</button>
+      </div>
+      <div class="cart-list" id="cartList"></div>
+      <div class="cart-total">
+        <span id="cartTotalLabel"></span>
+        <span id="cartTotalValue">0 kr.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       2. РУЧНЫЕ ДАННЫЕ («РЫБА» НА ДВУХ ЯЗЫКАХ: DK И UA)
+       Меняй тексты, цены, фото, таймер акции и контакты прямо здесь
+       ============================================================ */
+    const CONFIG = {
+      logoUrl: "", // Например: "Logo.PNG" (если пусто — показывается только название)
+      currency: "kr.",
+
+      // Таймер обратного отсчёта в баннере (формат: ГГГГ-ММ-ДДTЧЧ:ММ:СС)
+      promo: {
+        enabled: true,
+        deadline: "2026-12-31T23:59:59"
+      },
+
+      // Тексты интерфейса для DK и UA
+      lang: {
+        dk: {
+          brandName: "Test Brand Name",
+          searchPlaceholder: "Søg efter retter...",
+          cartLabel: "Kurv",
+          drawerTitle: "Navigation",
+          nav: [
+            { label: "Menu", href: "#menuSection" },
+            { label: "Om projektet", href: "#infoSection" },
+            { label: "Kontakt", href: "#footerSection" }
+          ],
+          promoLabel: "TILBUD",
+          promoText: "Test tilbudstekst med nedtælling på forsiden.",
+          heroTitle: "Test Brand Name",
+          heroSubtitle: "Kort testbeskrivelse af projektet til tjek af layout på mobil og computer.",
+          menuHeading: "Menu",
+          allCategory: "Alle",
+          addButton: "Læg i kurv",
+          emptySearch: "Ingen retter fundet.",
+          aboutTitle: "Om vores køkken",
+          aboutText: "Separat tekstblok om projektet uden gentagelse af overskriften.",
+          orderTitle: "Sådan bestiller du",
+          orderText: "Vælg retter fra menuen, læg dem i kurven og send bestillingen. Tidspunkt og detaljer aftales individuelt.",
+          cartModalTitle: "Din kurv",
+          cartEmpty: "Kurven er tom.",
+          cartTotalLabel: "I alt:",
+          footer: {
+            brand: "Test Brand Name",
+            lines: [
+              "Test adresse / afhentning i byen",
+              "Telefon: +45 00 00 00 00",
+              "Email: test@example.com"
+            ],
+            links: [
+              { label: "Facebook", url: "https://facebook.com" },
+              { label: "Instagram", url: "https://instagram.com" }
+            ]
+          }
+        },
+        ua: {
+          brandName: "Test Brand Name",
+          searchPlaceholder: "Пошук страв...",
+          cartLabel: "Кошик",
+          drawerTitle: "Навігація",
+          nav: [
+            { label: "Меню", href: "#menuSection" },
+            { label: "Про проєкт", href: "#infoSection" },
+            { label: "Контакти", href: "#footerSection" }
+          ],
+          promoLabel: "АКЦІЯ",
+          promoText: "Тестовий текст акції зі зворотним відліком на головній сторінці.",
+          heroTitle: "Test Brand Name",
+          heroSubtitle: "Короткий тестовий опис проєкту для перевірки верстки на телефоні та комп'ютері.",
+          menuHeading: "Меню",
+          allCategory: "Усі",
+          addButton: "У кошик",
+          emptySearch: "Нічого не знайдено.",
+          aboutTitle: "Про нашу кухню",
+          aboutText: "Окремий текстовий блок про проєкт без повторення верхнього слогану.",
+          orderTitle: "Як замовити",
+          orderText: "Оберіть страви з меню, додайте до кошика та надішліть замовлення. Час і деталі узгоджуємо індивідуально.",
+          cartModalTitle: "Ваш кошик",
+          cartEmpty: "Кошик порожній.",
+          cartTotalLabel: "Разом:",
+          footer: {
+            brand: "Test Brand Name",
+            lines: [
+              "Тестова адреса / самовивіз",
+              "Телефон: +45 00 00 00 00",
+              "Email: test@example.com"
+            ],
+            links: [
+              { label: "Facebook", url: "https://facebook.com" },
+              { label: "Instagram", url: "https://instagram.com" }
+            ]
+          }
+        }
+      },
+
+      // Позиции каталога («рыба» — меняй названия, цены, единицы и фото здесь)
+      items: [
+        {
+          id: "item-1",
+          category: { dk: "Kategori 1", ua: "Категорія 1" },
+          unit: { dk: "æske", ua: "коробка" },
+          title: { dk: "Test ret nr. 1", ua: "Тестова позиція №1" },
+          description: {
+            dk: "Testbeskrivelse af første ret til tjek af kort og linjeskift.",
+            ua: "Тестовий опис першої позиції для перевірки картки та перенесення рядків."
+          },
+          price: 65,
+          image: "" // Например: "zefir.PNG"
+        },
+        {
+          id: "item-2",
+          category: { dk: "Kategori 2", ua: "Категорія 2" },
+          unit: { dk: "æske", ua: "коробка" },
+          title: { dk: "Test ret nr. 2", ua: "Тестова позиція №2" },
+          description: {
+            dk: "Testbeskrivelse af anden ret med en anden tekstlængde.",
+            ua: "Тестовий опис другої позиції з іншою довжиною тексту."
+          },
+          price: 70,
+          image: "" // Например: "kartoshka.JPG"
+        },
+        {
+          id: "item-3",
+          category: { dk: "Kategori 3", ua: "Категорія 3" },
+          unit: { dk: "portion", ua: "порція" },
+          title: { dk: "Test ret nr. 3", ua: "Тестова позиція №3" },
+          description: {
+            dk: "Testbeskrivelse af tredje ret til tjek af filtrering.",
+            ua: "Тестовий опис третьої позиції для перевірки фільтрації за категоріями."
+          },
+          price: 95,
+          image: ""
+        }
+      ]
+    };
+
+    /* ============================================================
+       3. ЛОГИКА ИНТЕРФЕЙСА (ПОИСК, ЯЗЫК, КАТЕГОРИИ, ТАЙМЕР, КОРЗИНА)
+       ============================================================ */
+    let currentLang = "dk";
+    let selectedCategory = "ALL";
+    let searchQuery = "";
+    const cart = {};
+
+    const logoEl = document.getElementById("brandLogo");
+    if (CONFIG.logoUrl) {
+      logoEl.src = CONFIG.logoUrl;
+      logoEl.style.display = "block";
+    }
+
+    function updateTimer() {
+      const timerEl = document.getElementById("promoTimer");
+      const wrapEl = document.getElementById("promoWrap");
+      if (!CONFIG.promo.enabled) {
+        wrapEl.style.display = "none";
+        return;
+      }
+      wrapEl.style.display = "block";
+      const diff = new Date(CONFIG.promo.deadline).getTime() - Date.now();
+      if (isNaN(diff) || diff <= 0) {
+        timerEl.textContent = "00d 00:00:00";
+        return;
+      }
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      timerEl.textContent = `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+    }
+
+    function getCartCount() {
+      return Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+    }
+
+    function updateCartButton() {
+      const t = CONFIG.lang[currentLang];
+      document.getElementById("openCartBtn").textContent = `${t.cartLabel} (${getCartCount()})`;
+    }
+
+    function renderFilters() {
+      const t = CONFIG.lang[currentLang];
+      const filtersEl = document.getElementById("categoryFilters");
+      const categories = ["ALL", ...new Set(CONFIG.items.map((item) => item.category[currentLang]))];
+
+      if (!categories.includes(selectedCategory)) {
+        selectedCategory = "ALL";
+      }
+
+      filtersEl.innerHTML = categories.map((cat) => {
+        const label = cat === "ALL" ? t.allCategory : cat;
+        const activeClass = selectedCategory === cat ? "active" : "";
+        return `<button type="button" class="filter-btn ${activeClass}" data-cat="${cat}">${label}</button>`;
+      }).join("");
+
+      filtersEl.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedCategory = btn.dataset.cat;
+          renderFilters();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      const t = CONFIG.lang[currentLang];
+      const gridEl = document.getElementById("itemsGrid");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = CONFIG.items.filter((item) => {
+        const cat = item.category[currentLang];
+        const title = item.title[currentLang].toLowerCase();
+        const desc = item.description[currentLang].toLowerCase();
+        const matchCat = selectedCategory === "ALL" || cat === selectedCategory;
+        const matchQuery = !q || title.includes(q) || desc.includes(q) || cat.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div class="empty-state">${t.emptySearch}</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map((item) => {
+        const title = item.title[currentLang];
+        const desc = item.description[currentLang];
+        const cat = item.category[currentLang];
+        const unit = item.unit[currentLang] || "";
+        const media = item.image
+          ? `<img class="card-img" src="${item.image}" alt="${title}" />`
+          : `<div class="card-placeholder">Foto / Image</div>`;
+
+        return `
+          <article class="card">
+            ${media}
+            <div class="card-body">
+              <div class="card-top">
+                <span>${cat}</span>
+                <span>${unit}</span>
+              </div>
+              <h3 class="card-title">${title}</h3>
+              <p class="card-desc">${desc}</p>
+              <div class="card-footer">
+                <span class="price">${item.price} ${CONFIG.currency}</span>
+                <button type="button" class="btn" data-add="${item.id}">${t.addButton}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll("[data-add]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.add;
+          cart[id] = (cart[id] || 0) + 1;
+          updateCartButton();
+        });
+      });
+    }
+
+    function renderCartModal() {
+      const t = CONFIG.lang[currentLang];
+      document.getElementById("cartModalTitle").textContent = t.cartModalTitle;
+      document.getElementById("cartTotalLabel").textContent = t.cartTotalLabel;
+
+      const listEl = document.getElementById("cartList");
+      const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+
+      if (!entries.length) {
+        listEl.innerHTML = `<p style="margin:0;color:var(--muted-color);">${t.cartEmpty}</p>`;
+        document.getElementById("cartTotalValue").textContent = `0 ${CONFIG.currency}`;
+        return;
+      }
+
+      let total = 0;
+      listEl.innerHTML = entries.map(([id, qty]) => {
+        const item = CONFIG.items.find((x) => x.id === id);
+        if (!item) return "";
+        const sum = item.price * qty;
+        total += sum;
+        return `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:600;">${item.title[currentLang]}</div>
+              <div style="font-size:0.85rem;color:var(--muted-color);">${qty} × ${item.price} ${CONFIG.currency}</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" data-dec="${id}">−</button>
+              <span>${qty}</span>
+              <button type="button" class="qty-btn" data-inc="${id}">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cartTotalValue").textContent = `${total} ${CONFIG.currency}`;
+
+      listEl.querySelectorAll("[data-inc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          cart[btn.dataset.inc] += 1;
+          updateCartButton();
+          renderCartModal();
+        });
+      });
+
+      listEl.querySelectorAll("[data-dec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.dec;
+          cart[id] = Math.max(0, (cart[id] || 0) - 1);
+          updateCartButton();
+          renderCartModal();
+        });
+      });
+    }
+
+    function renderPage() {
+      const t = CONFIG.lang[currentLang];
+      document.documentElement.lang = currentLang === "ua" ? "uk" : "da";
+      document.title = t.brandName;
+
+      document.getElementById("brandTitle").textContent = t.brandName;
+      logoEl.alt = t.brandName;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("drawerTitle").textContent = t.drawerTitle;
+
+      const drawerLinksEl = document.getElementById("drawerLinks");
+      drawerLinksEl.innerHTML = t.nav.map((link) => `<a href="${link.href}">${link.label}</a>`).join("");
+      drawerLinksEl.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", closeDrawer);
+      });
+
+      document.getElementById("promoLabel").textContent = t.promoLabel;
+      document.getElementById("promoText").textContent = t.promoText;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+      document.getElementById("menuHeading").textContent = t.menuHeading;
+      document.getElementById("aboutTitle").textContent = t.aboutTitle;
+      document.getElementById("aboutText").textContent = t.aboutText;
+      document.getElementById("orderTitle").textContent = t.orderTitle;
+      document.getElementById("orderText").textContent = t.orderText;
+
+      const footerEl = document.getElementById("footerContainer");
+      const footerParts = [];
+      if (t.footer.brand) {
+        footerParts.push(`<div class="footer-brand">${t.footer.brand}</div>`);
+      }
+      t.footer.lines.forEach((line) => {
+        if (line) footerParts.push(`<p class="footer-line">${line}</p>`);
+      });
+      t.footer.links.forEach((link) => {
+        if (link && link.url) {
+          footerParts.push(`<a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label || link.url}</a>`);
+        }
+      });
+      footerEl.innerHTML = footerParts.join("");
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+
+      updateCartButton();
+      renderFilters();
+      renderCards();
+    }
+
+    // События шапки, бургера, поиска и корзины
+    const drawerEl = document.getElementById("navDrawer");
+    const drawerBackdropEl = document.getElementById("drawerBackdrop");
+    function openDrawer() {
+      drawerEl.classList.add("open");
+      drawerBackdropEl.classList.add("open");
+    }
+    function closeDrawer() {
+      drawerEl.classList.remove("open");
+      drawerBackdropEl.classList.remove("open");
+    }
+
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    drawerBackdropEl.addEventListener("click", closeDrawer);
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        selectedCategory = "ALL";
+        renderPage();
+      });
+    });
+
+    const cartModalBackdrop = document.getElementById("cartModalBackdrop");
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCartModal();
+      cartModalBackdrop.classList.add("open");
+    });
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      cartModalBackdrop.classList.remove("open");
+    });
+    cartModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === cartModalBackdrop) cartModalBackdrop.classList.remove("open");
+    });
+
+    renderPage();
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
