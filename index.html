@@ -59,7 +59,8 @@
     }
 
     button,
-    input {
+    input,
+    select {
       font-family: inherit;
     }
 
@@ -127,7 +128,6 @@
       min-width: 0;
     }
 
-    /* Крупный логотип без тяжёлой рамки */
     .logo-slot {
       width: 112px;
       height: 112px;
@@ -591,13 +591,12 @@
       background: #eadfce;
     }
 
-    /* Сетка подразделов с одинаковой высотой блоков в ряду */
+    /* Сетка подразделов */
     .subsections-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: 1fr;
       gap: 20px;
-      align-items: stretch;
+      align-items: start;
     }
 
     .subsection-block {
@@ -607,7 +606,6 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      height: 100%;
       scroll-margin-top: 145px;
     }
 
@@ -623,14 +621,15 @@
       color: var(--wine);
     }
 
-    /* Карточки внутри подраздела одного размера */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: 1fr;
       gap: 14px;
-      flex: 1;
       align-items: stretch;
+    }
+
+    .cards-grid.cards-grid-single {
+      grid-template-columns: 1fr;
     }
 
     .cards-grid.cards-grid-3 {
@@ -675,17 +674,82 @@
     }
 
     .card h4 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-      color: var(--ink);
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--wine-dark);
     }
 
     .card p {
       margin: 0;
-      min-height: 68px;
       font-size: 0.86rem;
       color: var(--ink-muted);
-      overflow: hidden;
+    }
+
+    .item-lines {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.87rem;
+      color: var(--ink);
+    }
+
+    .item-lines li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px dashed rgba(90, 31, 43, 0.14);
+      padding-bottom: 4px;
+    }
+
+    .item-lines li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .item-subprice {
+      font-weight: 700;
+      color: var(--wine-dark);
+      white-space: nowrap;
+      font-size: 0.84rem;
+    }
+
+    .xmas-dishes {
+      list-style: none;
+      margin: 0 0 10px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .xmas-dishes li::before {
+      content: "• ";
+      color: var(--wine);
+      font-weight: 700;
+    }
+
+    .variant-select {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--wine-border);
+      background: var(--bg-base);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .variant-select:focus {
+      border-color: var(--wine);
+      box-shadow: 0 0 0 3px var(--wine-soft);
     }
 
     .card-footer {
@@ -942,7 +1006,6 @@
       .subsections-grid,
       .cards-grid.cards-grid-3 {
         grid-template-columns: 1fr;
-        grid-auto-rows: auto;
       }
     }
 
@@ -979,11 +1042,6 @@
       .cards-grid.cards-grid-3,
       .about-grid {
         grid-template-columns: 1fr;
-        grid-auto-rows: auto;
-      }
-
-      .card p {
-        min-height: 0;
       }
 
       .timer-wrap {
@@ -993,7 +1051,7 @@
   </style>
 </head>
 <body id="top">
-  <!-- Боковое меню с открывающимися подразделами -->
+  <!-- Боковое меню -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="navDrawer" aria-label="Меню розділів">
     <div class="drawer-head">
@@ -1018,9 +1076,10 @@
     <details class="drawer-accordion">
       <summary data-i18n="catDesserts">Десерти</summary>
       <div class="drawer-sublist">
+        <a href="#des-zefir-pechyvo" class="drawer-sub drawer-jump" data-tab="tab2" data-i18n="desZefirPeachyvo">Зефір та печиво</a>
+        <a href="#des-korpusni" class="drawer-sub drawer-jump" data-tab="tab2" data-i18n="desKorpusni">Корпусні десерти</a>
         <a href="#des-torty" class="drawer-sub drawer-jump" data-tab="tab2" data-i18n="desTorty">Торти</a>
         <a href="#des-tistechka" class="drawer-sub drawer-jump" data-tab="tab2" data-i18n="desTistechka">Тістечка</a>
-        <a href="#des-korpusni" class="drawer-sub drawer-jump" data-tab="tab2" data-i18n="desKorpusni">Корпусні десерти</a>
         <a href="#des-eksklyuzyv" class="drawer-sub drawer-jump" data-tab="tab2" data-i18n="desEksklyuzyv">Ексклюзив</a>
       </div>
     </details>
@@ -1028,9 +1087,9 @@
     <details class="drawer-accordion">
       <summary data-i18n="catXmas">Різдвяне меню</summary>
       <div class="drawer-sublist">
-        <a href="#xmas-4" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="xmas4">Меню на 4 персони</a>
-        <a href="#xmas-6" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="xmas6">Меню на 6 персон</a>
-        <a href="#xmas-8" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="xmas8">Меню на 8 персон</a>
+        <a href="#menu-s" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="menuS">Меню-S</a>
+        <a href="#menu-m" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="menuM">Меню-M</a>
+        <a href="#menu-l" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="menuL">Меню-L</a>
       </div>
     </details>
 
@@ -1122,7 +1181,7 @@
       </div>
     </section>
 
-    <!-- 3 вкладки в ряд (по умолчанию свёрнуты, разворачиваются по клику) -->
+    <!-- 3 вкладки в ряд -->
     <section class="menu-section" id="menuSection">
       <h2 data-i18n="menuHeading">Меню</h2>
 
@@ -1139,7 +1198,7 @@
         <div class="subsections-grid">
           <div class="subsection-block" id="semi-pelmeni">
             <h3 class="subsection-title" data-i18n="semiPelmeni">Пельмені</h3>
-            <div class="cards-grid">
+            <div class="cards-grid cards-grid-single">
               <article class="card" data-search="напівфабрикати пельмені">
                 <img class="card-img" src="mlyntsi.JPG" alt="Пельмені" data-fallback="semi" />
                 <div class="card-body">
@@ -1149,20 +1208,7 @@
                   </div>
                   <div class="card-footer">
                     <span class="price">95 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-pelmeni-1" data-price="95" data-i18n="addBtn">У кошик</button>
-                  </div>
-                </div>
-              </article>
-              <article class="card" data-search="напівфабрикати пельмені">
-                <img class="card-img" src="mlyntsi.JPG" alt="Пельмені" data-fallback="semi" />
-                <div class="card-body">
-                  <div>
-                    <h4 data-i18n="semiPelmeni">Пельмені</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="price">105 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-pelmeni-2" data-price="105" data-i18n="addBtn">У кошик</button>
+                    <button type="button" class="add-btn" data-id="semi-pelmeni-1" data-title-key="semiPelmeni" data-price="95" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
@@ -1171,7 +1217,7 @@
 
           <div class="subsection-block" id="semi-varenyky">
             <h3 class="subsection-title" data-i18n="semiVarenyky">Вареники</h3>
-            <div class="cards-grid">
+            <div class="cards-grid cards-grid-single">
               <article class="card" data-search="напівфабрикати вареники">
                 <img class="card-img" src="mlyntsi.JPG" alt="Вареники" data-fallback="semi" />
                 <div class="card-body">
@@ -1181,20 +1227,7 @@
                   </div>
                   <div class="card-footer">
                     <span class="price">95 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-varenyky-1" data-price="95" data-i18n="addBtn">У кошик</button>
-                  </div>
-                </div>
-              </article>
-              <article class="card" data-search="напівфабрикати вареники">
-                <img class="card-img" src="mlyntsi.JPG" alt="Вареники" data-fallback="semi" />
-                <div class="card-body">
-                  <div>
-                    <h4 data-i18n="semiVarenyky">Вареники</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="price">100 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-varenyky-2" data-price="100" data-i18n="addBtn">У кошик</button>
+                    <button type="button" class="add-btn" data-id="semi-varenyky-1" data-title-key="semiVarenyky" data-price="95" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
@@ -1203,7 +1236,7 @@
 
           <div class="subsection-block" id="semi-kotlety">
             <h3 class="subsection-title" data-i18n="semiKotlety">Котлети</h3>
-            <div class="cards-grid">
+            <div class="cards-grid cards-grid-single">
               <article class="card" data-search="напівфабрикати котлети">
                 <img class="card-img" src="mlyntsi.JPG" alt="Котлети" data-fallback="semi" />
                 <div class="card-body">
@@ -1213,20 +1246,7 @@
                   </div>
                   <div class="card-footer">
                     <span class="price">110 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-kotlety-1" data-price="110" data-i18n="addBtn">У кошик</button>
-                  </div>
-                </div>
-              </article>
-              <article class="card" data-search="напівфабрикати котлети">
-                <img class="card-img" src="mlyntsi.JPG" alt="Котлети" data-fallback="semi" />
-                <div class="card-body">
-                  <div>
-                    <h4 data-i18n="semiKotlety">Котлети</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="price">115 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-kotlety-2" data-price="115" data-i18n="addBtn">У кошик</button>
+                    <button type="button" class="add-btn" data-id="semi-kotlety-1" data-title-key="semiKotlety" data-price="110" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
@@ -1235,7 +1255,7 @@
 
           <div class="subsection-block" id="semi-syrnyky">
             <h3 class="subsection-title" data-i18n="semiSyrnyky">Сирники</h3>
-            <div class="cards-grid">
+            <div class="cards-grid cards-grid-single">
               <article class="card" data-search="напівфабрикати сирники">
                 <img class="card-img" src="mlyntsi.JPG" alt="Сирники" data-fallback="semi" />
                 <div class="card-body">
@@ -1245,20 +1265,7 @@
                   </div>
                   <div class="card-footer">
                     <span class="price">95 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-syrnyky-1" data-price="95" data-i18n="addBtn">У кошик</button>
-                  </div>
-                </div>
-              </article>
-              <article class="card" data-search="напівфабрикати сирники">
-                <img class="card-img" src="mlyntsi.JPG" alt="Сирники" data-fallback="semi" />
-                <div class="card-body">
-                  <div>
-                    <h4 data-i18n="semiSyrnyky">Сирники</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="price">100 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-syrnyky-2" data-price="100" data-i18n="addBtn">У кошик</button>
+                    <button type="button" class="add-btn" data-id="semi-syrnyky-1" data-title-key="semiSyrnyky" data-price="95" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
@@ -1267,7 +1274,7 @@
 
           <div class="subsection-block" id="semi-mlyntsi">
             <h3 class="subsection-title" data-i18n="semiMlyntsi">Млинці</h3>
-            <div class="cards-grid">
+            <div class="cards-grid cards-grid-single">
               <article class="card" data-search="напівфабрикати млинці">
                 <img class="card-img" src="mlyntsi.JPG" alt="Млинці" data-fallback="semi" />
                 <div class="card-body">
@@ -1277,20 +1284,7 @@
                   </div>
                   <div class="card-footer">
                     <span class="price">95 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-mlyntsi-1" data-price="95" data-i18n="addBtn">У кошик</button>
-                  </div>
-                </div>
-              </article>
-              <article class="card" data-search="напівфабрикати млинці">
-                <img class="card-img" src="mlyntsi.JPG" alt="Млинці" data-fallback="semi" />
-                <div class="card-body">
-                  <div>
-                    <h4 data-i18n="semiMlyntsi">Млинці</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="price">105 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-mlyntsi-2" data-price="105" data-i18n="addBtn">У кошик</button>
+                    <button type="button" class="add-btn" data-id="semi-mlyntsi-1" data-title-key="semiMlyntsi" data-price="95" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
@@ -1299,7 +1293,7 @@
 
           <div class="subsection-block" id="semi-pertci">
             <h3 class="subsection-title" data-i18n="semiPertci">Фаршировані перці лодочки</h3>
-            <div class="cards-grid">
+            <div class="cards-grid cards-grid-single">
               <article class="card" data-search="напівфабрикати фаршировані перці лодочки">
                 <img class="card-img" src="mlyntsi.JPG" alt="Фаршировані перці лодочки" data-fallback="semi" />
                 <div class="card-body">
@@ -1309,20 +1303,7 @@
                   </div>
                   <div class="card-footer">
                     <span class="price">115 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-pertci-1" data-price="115" data-i18n="addBtn">У кошик</button>
-                  </div>
-                </div>
-              </article>
-              <article class="card" data-search="напівфабрикати фаршировані перці лодочки">
-                <img class="card-img" src="mlyntsi.JPG" alt="Фаршировані перці лодочки" data-fallback="semi" />
-                <div class="card-body">
-                  <div>
-                    <h4 data-i18n="semiPertci">Фаршировані перці лодочки</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="price">120 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-pertci-2" data-price="120" data-i18n="addBtn">У кошик</button>
+                    <button type="button" class="add-btn" data-id="semi-pertci-1" data-title-key="semiPertci" data-price="115" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
@@ -1331,7 +1312,7 @@
 
           <div class="subsection-block" id="semi-nagetsy">
             <h3 class="subsection-title" data-i18n="semiNagetsy">Нагетси</h3>
-            <div class="cards-grid">
+            <div class="cards-grid cards-grid-single">
               <article class="card" data-search="напівфабрикати нагетси">
                 <img class="card-img" src="mlyntsi.JPG" alt="Нагетси" data-fallback="semi" />
                 <div class="card-body">
@@ -1341,20 +1322,7 @@
                   </div>
                   <div class="card-footer">
                     <span class="price">95 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-nagetsy-1" data-price="95" data-i18n="addBtn">У кошик</button>
-                  </div>
-                </div>
-              </article>
-              <article class="card" data-search="напівфабрикати нагетси">
-                <img class="card-img" src="mlyntsi.JPG" alt="Нагетси" data-fallback="semi" />
-                <div class="card-body">
-                  <div>
-                    <h4 data-i18n="semiNagetsy">Нагетси</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="price">100 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-nagetsy-2" data-price="100" data-i18n="addBtn">У кошик</button>
+                    <button type="button" class="add-btn" data-id="semi-nagetsy-1" data-title-key="semiNagetsy" data-price="95" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
@@ -1363,7 +1331,7 @@
 
           <div class="subsection-block" id="semi-holubtsi">
             <h3 class="subsection-title" data-i18n="semiHolubtsi">Голубці</h3>
-            <div class="cards-grid">
+            <div class="cards-grid cards-grid-single">
               <article class="card" data-search="напівфабрикати голубці">
                 <img class="card-img" src="mlyntsi.JPG" alt="Голубці" data-fallback="semi" />
                 <div class="card-body">
@@ -1373,20 +1341,7 @@
                   </div>
                   <div class="card-footer">
                     <span class="price">110 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-holubtsi-1" data-price="110" data-i18n="addBtn">У кошик</button>
-                  </div>
-                </div>
-              </article>
-              <article class="card" data-search="напівфабрикати голубці">
-                <img class="card-img" src="mlyntsi.JPG" alt="Голубці" data-fallback="semi" />
-                <div class="card-body">
-                  <div>
-                    <h4 data-i18n="semiHolubtsi">Голубці</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="price">115 DKK</span>
-                    <button type="button" class="add-btn" data-id="semi-holubtsi-2" data-price="115" data-i18n="addBtn">У кошик</button>
+                    <button type="button" class="add-btn" data-id="semi-holubtsi-1" data-title-key="semiHolubtsi" data-price="110" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
@@ -1400,9 +1355,89 @@
         <img class="category-hero" src="coupletea.JPG" alt="Десерти" data-fallback="desserts" />
 
         <div class="subsections-grid">
+          <!-- Зефір та печиво -->
+          <div class="subsection-block" id="des-zefir-pechyvo">
+            <h3 class="subsection-title" data-i18n="desZefirPeachyvo">Зефір та печиво</h3>
+            <div class="cards-grid cards-grid-single">
+              <article class="card" data-search="десерти зефір та печиво шоколадне печиво з журавлиною імбирне печиво безе">
+                <img class="card-img" src="coupletea.JPG" alt="Зефір та печиво" data-fallback="desserts" />
+                <div class="card-body">
+                  <div>
+                    <h4 data-i18n="desZefirPeachyvo">Зефір та печиво</h4>
+                    <ul class="item-lines">
+                      <li>
+                        <span data-i18n="itemZefir">Зефір</span>
+                        <span class="item-subprice">—</span>
+                      </li>
+                      <li>
+                        <span data-i18n="itemChocoCranberry">Шоколадне печиво з журавлиною (6 шт.)</span>
+                        <span class="item-subprice">90 кр/коробка</span>
+                      </li>
+                      <li>
+                        <span data-i18n="itemGingerCookie">Імбирне печиво (8–10 шт.)</span>
+                        <span class="item-subprice">100 кр/коробка</span>
+                      </li>
+                      <li>
+                        <span data-i18n="itemMeringue">Безе (100 гр)</span>
+                        <span class="item-subprice">40 кр/100 гр</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="card-footer">
+                    <select class="variant-select" id="zefirVariantSelect" aria-label="Вибір позиції">
+                      <option value="zefir|0|itemZefir">Зефір — уточнюється</option>
+                      <option value="choco|90|itemChocoCranberry">Шоколадне печиво з журавлиною (6 шт.) — 90 DKK</option>
+                      <option value="ginger|100|itemGingerCookie">Імбирне печиво (8–10 шт.) — 100 DKK</option>
+                      <option value="meringue|40|itemMeringue">Безе (100 гр) — 40 DKK</option>
+                    </select>
+                    <button type="button" class="add-btn" data-select-id="zefirVariantSelect" data-i18n="addBtn">У кошик</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Корпусні десерти -->
+          <div class="subsection-block" id="des-korpusni">
+            <h3 class="subsection-title" data-i18n="desKorpusni">Корпусні десерти</h3>
+            <div class="cards-grid cards-grid-single">
+              <article class="card" data-search="десерти корпусні десерти корпусна малина корпусна ожина корпусний лимон">
+                <img class="card-img" src="coupletea.JPG" alt="Корпусні десерти" data-fallback="desserts" />
+                <div class="card-body">
+                  <div>
+                    <h4 data-i18n="desKorpusni">Корпусні десерти</h4>
+                    <ul class="item-lines">
+                      <li>
+                        <span data-i18n="itemKorpusMalina">Корпусна малина</span>
+                        <span class="item-subprice">50 кр/шт.</span>
+                      </li>
+                      <li>
+                        <span data-i18n="itemKorpusOzhyna">Корпусна ожина</span>
+                        <span class="item-subprice">50 кр/шт.</span>
+                      </li>
+                      <li>
+                        <span data-i18n="itemKorpusLymon">Корпусний лимон</span>
+                        <span class="item-subprice">15 кр/шт.</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="card-footer">
+                    <select class="variant-select" id="korpusVariantSelect" aria-label="Вибір корпусного десерту">
+                      <option value="malina|50|itemKorpusMalina">Корпусна малина — 50 DKK</option>
+                      <option value="ozhyna|50|itemKorpusOzhyna">Корпусна ожина — 50 DKK</option>
+                      <option value="lymon|15|itemKorpusLymon">Корпусний лимон — 15 DKK</option>
+                    </select>
+                    <button type="button" class="add-btn" data-select-id="korpusVariantSelect" data-i18n="addBtn">У кошик</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Торти -->
           <div class="subsection-block" id="des-torty">
             <h3 class="subsection-title" data-i18n="desTorty">Торти</h3>
-            <div class="cards-grid">
+            <div class="cards-grid cards-grid-single">
               <article class="card" data-search="десерти торти">
                 <img class="card-img" src="coupletea.JPG" alt="Торти" data-fallback="desserts" />
                 <div class="card-body">
@@ -1412,29 +1447,17 @@
                   </div>
                   <div class="card-footer">
                     <span class="price">240 DKK</span>
-                    <button type="button" class="add-btn" data-id="des-torty-1" data-price="240" data-i18n="addBtn">У кошик</button>
-                  </div>
-                </div>
-              </article>
-              <article class="card" data-search="десерти торти">
-                <img class="card-img" src="coupletea.JPG" alt="Торти" data-fallback="desserts" />
-                <div class="card-body">
-                  <div>
-                    <h4 data-i18n="desTorty">Торти</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="price">260 DKK</span>
-                    <button type="button" class="add-btn" data-id="des-torty-2" data-price="260" data-i18n="addBtn">У кошик</button>
+                    <button type="button" class="add-btn" data-id="des-torty-1" data-title-key="desTorty" data-price="240" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
             </div>
           </div>
 
+          <!-- Тістечка -->
           <div class="subsection-block" id="des-tistechka">
             <h3 class="subsection-title" data-i18n="desTistechka">Тістечка</h3>
-            <div class="cards-grid">
+            <div class="cards-grid cards-grid-single">
               <article class="card" data-search="десерти тістечка">
                 <img class="card-img" src="coupletea.JPG" alt="Тістечка" data-fallback="desserts" />
                 <div class="card-body">
@@ -1444,59 +1467,15 @@
                   </div>
                   <div class="card-footer">
                     <span class="price">95 DKK</span>
-                    <button type="button" class="add-btn" data-id="des-tistechka-1" data-price="95" data-i18n="addBtn">У кошик</button>
-                  </div>
-                </div>
-              </article>
-              <article class="card" data-search="десерти тістечка">
-                <img class="card-img" src="coupletea.JPG" alt="Тістечка" data-fallback="desserts" />
-                <div class="card-body">
-                  <div>
-                    <h4 data-i18n="desTistechka">Тістечка</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="price">105 DKK</span>
-                    <button type="button" class="add-btn" data-id="des-tistechka-2" data-price="105" data-i18n="addBtn">У кошик</button>
+                    <button type="button" class="add-btn" data-id="des-tistechka-1" data-title-key="desTistechka" data-price="95" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
             </div>
           </div>
 
-          <div class="subsection-block" id="des-korpusni">
-            <h3 class="subsection-title" data-i18n="desKorpusni">Корпусні десерти</h3>
-            <div class="cards-grid">
-              <article class="card" data-search="десерти корпусні десерти">
-                <img class="card-img" src="coupletea.JPG" alt="Корпусні десерти" data-fallback="desserts" />
-                <div class="card-body">
-                  <div>
-                    <h4 data-i18n="desKorpusni">Корпусні десерти</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="price">115 DKK</span>
-                    <button type="button" class="add-btn" data-id="des-korpusni-1" data-price="115" data-i18n="addBtn">У кошик</button>
-                  </div>
-                </div>
-              </article>
-              <article class="card" data-search="десерти корпусні десерти">
-                <img class="card-img" src="coupletea.JPG" alt="Корпусні десерти" data-fallback="desserts" />
-                <div class="card-body">
-                  <div>
-                    <h4 data-i18n="desKorpusni">Корпусні десерти</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
-                  </div>
-                  <div class="card-footer">
-                    <span class="price">125 DKK</span>
-                    <button type="button" class="add-btn" data-id="des-korpusni-2" data-price="125" data-i18n="addBtn">У кошик</button>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="subsection-block" id="des-eksklyuzyv">
+          <!-- Ексклюзив -->
+          <div class="subsection-block span-full" id="des-eksklyuzyv">
             <h3 class="subsection-title" data-i18n="desEksklyuzyv">Ексклюзив</h3>
             <div class="cards-grid">
               <article class="card" data-search="десерти ексклюзив">
@@ -1508,7 +1487,7 @@
                   </div>
                   <div class="card-footer">
                     <span class="price">150 DKK</span>
-                    <button type="button" class="add-btn" data-id="des-eksklyuzyv-1" data-price="150" data-i18n="addBtn">У кошик</button>
+                    <button type="button" class="add-btn" data-id="des-eksklyuzyv-1" data-title-key="desEksklyuzyv" data-price="150" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
@@ -1521,7 +1500,7 @@
                   </div>
                   <div class="card-footer">
                     <span class="price">175 DKK</span>
-                    <button type="button" class="add-btn" data-id="des-eksklyuzyv-2" data-price="175" data-i18n="addBtn">У кошик</button>
+                    <button type="button" class="add-btn" data-id="des-eksklyuzyv-2" data-title-key="desEksklyuzyv" data-price="175" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
@@ -1535,47 +1514,87 @@
         <img class="category-hero" src="kholodetsp.JPG" alt="Різдвяне меню" data-fallback="xmas" />
 
         <div class="subsections-grid">
-          <div class="subsection-block span-full" id="events-sub-2">
+          <div class="subsection-block span-full" id="xmas-grid-block">
             <h3 class="subsection-title" data-i18n="catXmas">Різдвяне меню</h3>
             <div class="cards-grid cards-grid-3">
-              <article class="card" id="xmas-4" data-search="різдвяне меню на 4 персони">
-                <img class="card-img" src="kholodetsp.JPG" alt="Меню на 4 персони" data-fallback="xmas" />
+              <!-- Картка Меню-S -->
+              <article class="card" id="menu-s" data-search="різдвяне меню-s s-4 s-6 s-8 брускета крабовий салат олівʼє голубці курячі стегна профітролі">
+                <img class="card-img" src="kholodetsp.JPG" alt="Меню-S" data-fallback="xmas" />
                 <div class="card-body">
                   <div>
-                    <h4 data-i18n="xmas4">Меню на 4 персони</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
+                    <h4 data-i18n="menuS">Меню-S</h4>
+                    <ul class="xmas-dishes">
+                      <li data-i18n="dishBruschetta">Брускета з печеним перцем</li>
+                      <li data-i18n="dishCrabSalad">Крабовий салат</li>
+                      <li data-i18n="dishOlivier">Салат Олівʼє</li>
+                      <li data-i18n="dishHolubtsi">Голубці</li>
+                      <li data-i18n="dishChickenThighs">Печені курячі стегна</li>
+                      <li data-i18n="dishProfiteroles">Міні профітролі (порожні)</li>
+                    </ul>
                   </div>
                   <div class="card-footer">
-                    <span class="price">490 DKK</span>
-                    <button type="button" class="add-btn" data-id="xmas-4" data-price="490" data-i18n="addBtn">У кошик</button>
+                    <select class="variant-select" id="menuSSelect" aria-label="Варіант Меню-S">
+                      <option value="s-4|1000|varS4">S-4 (4 персони) — 1000 DKK</option>
+                      <option value="s-6|1500|varS6">S-6 (6 персон) — 1500 DKK</option>
+                      <option value="s-8|2000|varS8">S-8 (8 персон) — 2000 DKK</option>
+                    </select>
+                    <button type="button" class="add-btn" data-select-id="menuSSelect" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
 
-              <article class="card" id="xmas-6" data-search="різдвяне меню на 6 персон">
-                <img class="card-img" src="kholodetsp.JPG" alt="Меню на 6 персон" data-fallback="xmas" />
+              <!-- Картка Меню-M -->
+              <article class="card" id="menu-m" data-search="різдвяне меню-m m-4 m-6 m-8 брускета крабовий салат олівʼє вінегрет голубці курячі стегна холодець">
+                <img class="card-img" src="kholodetsp.JPG" alt="Меню-M" data-fallback="xmas" />
                 <div class="card-body">
                   <div>
-                    <h4 data-i18n="xmas6">Меню на 6 персон</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
+                    <h4 data-i18n="menuM">Меню-M</h4>
+                    <ul class="xmas-dishes">
+                      <li data-i18n="dishBruschetta">Брускета з печеним перцем</li>
+                      <li data-i18n="dishCrabSalad">Крабовий салат</li>
+                      <li data-i18n="dishOlivier">Салат Олівʼє</li>
+                      <li data-i18n="dishVinaigrette">Салат Вінегрет</li>
+                      <li data-i18n="dishHolubtsi">Голубці</li>
+                      <li data-i18n="dishChickenThighs">Печені курячі стегна</li>
+                      <li data-i18n="dishKholodets">Холодець</li>
+                    </ul>
                   </div>
                   <div class="card-footer">
-                    <span class="price">690 DKK</span>
-                    <button type="button" class="add-btn" data-id="xmas-6" data-price="690" data-i18n="addBtn">У кошик</button>
+                    <select class="variant-select" id="menuMSelect" aria-label="Варіант Меню-M">
+                      <option value="m-4|1200|varM4">M-4 (4 персони) — 1200 DKK</option>
+                      <option value="m-6|1800|varM6">M-6 (6 персон) — 1800 DKK</option>
+                      <option value="m-8|2400|varM8">M-8 (8 персон) — 2400 DKK</option>
+                    </select>
+                    <button type="button" class="add-btn" data-select-id="menuMSelect" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
 
-              <article class="card" id="xmas-8" data-search="різдвяне меню на 8 персон">
-                <img class="card-img" src="kholodetsp.JPG" alt="Меню на 8 персон" data-fallback="xmas" />
+              <!-- Картка Меню-L -->
+              <article class="card" id="menu-l" data-search="різдвяне меню-l l-6 l-8 брускета крабовий салат олівʼє вінегрет шуба голубці курячі стегна перці човники холодець профітролі">
+                <img class="card-img" src="kholodetsp.JPG" alt="Меню-L" data-fallback="xmas" />
                 <div class="card-body">
                   <div>
-                    <h4 data-i18n="xmas8">Меню на 8 персон</h4>
-                    <p data-i18n="itemDescPlaceholder">Опис позиції для ручного заповнення.</p>
+                    <h4 data-i18n="menuL">Меню-L</h4>
+                    <ul class="xmas-dishes">
+                      <li data-i18n="dishBruschetta">Брускета з печеним перцем</li>
+                      <li data-i18n="dishCrabSalad">Крабовий салат</li>
+                      <li data-i18n="dishOlivier">Салат Олівʼє</li>
+                      <li data-i18n="dishVinaigrette">Салат Вінегрет</li>
+                      <li data-i18n="dishShuba">Салат оселедець під шубою</li>
+                      <li data-i18n="dishHolubtsi">Голубці</li>
+                      <li data-i18n="dishChickenThighs">Печені курячі стегна</li>
+                      <li data-i18n="dishPeppers">Печені перці «Човники»</li>
+                      <li data-i18n="dishKholodets">Холодець</li>
+                      <li data-i18n="dishProfiteroles">Міні профітролі (порожні)</li>
+                    </ul>
                   </div>
                   <div class="card-footer">
-                    <span class="price">890 DKK</span>
-                    <button type="button" class="add-btn" data-id="xmas-8" data-price="890" data-i18n="addBtn">У кошик</button>
+                    <select class="variant-select" id="menuLSelect" aria-label="Варіант Меню-L">
+                      <option value="l-6|2400|varL6">L-6 (6 персон) — 2400 DKK</option>
+                      <option value="l-8|3300|varL8">L-8 (8 персон) — 3300 DKK</option>
+                    </select>
+                    <button type="button" class="add-btn" data-select-id="menuLSelect" data-i18n="addBtn">У кошик</button>
                   </div>
                 </div>
               </article>
@@ -1595,7 +1614,7 @@
         <div class="about-highlights">
           <div data-i18n="aboutPoint1">• Напівфабрикати — свіжа домашня їжа у холодильнику</div>
           <div data-i18n="aboutPoint2">• Десерти — до святкового столу та затишного чаювання</div>
-          <div data-i18n="aboutPoint3">• Різдвяне меню — готові набори на 4, 6 та 8 персон</div>
+          <div data-i18n="aboutPoint3">• Різдвяне меню — готові набори Меню-S, Меню-M та Меню-L</div>
         </div>
       </div>
     </section>
@@ -1631,7 +1650,7 @@
     </div>
   </div>
 
-  <!-- Футер (без Telegram) -->
+  <!-- Футер -->
   <footer class="site-footer" id="footerSection">
     <div class="container footer-inner">
       <div>
@@ -1640,7 +1659,7 @@
       </div>
 
       <div class="socials">
-        <a class="social-link" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <a class="social-link" href="https://www.instagram.com/kharkiv_danmark?cnvx=aW81ZjE5Ymt0aTUw&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
@@ -1649,7 +1668,7 @@
           <span>Instagram</span>
         </a>
 
-        <a class="social-link" href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <a class="social-link" href="https://www.facebook.com/share/1E3oAoqz6Q/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
           </svg>
@@ -1683,13 +1702,39 @@
         semiPertci: "Фаршировані перці лодочки",
         semiNagetsy: "Нагетси",
         semiHolubtsi: "Голубці",
+        desZefirPeachyvo: "Зефір та печиво",
+        desKorpusni: "Корпусні десерти",
         desTorty: "Торти",
         desTistechka: "Тістечка",
-        desKorpusni: "Корпусні десерти",
         desEksklyuzyv: "Ексклюзив",
-        xmas4: "Меню на 4 персони",
-        xmas6: "Меню на 6 персон",
-        xmas8: "Меню на 8 персон",
+        itemZefir: "Зефір",
+        itemChocoCranberry: "Шоколадне печиво з журавлиною (6 шт.)",
+        itemGingerCookie: "Імбирне печиво (8–10 шт.)",
+        itemMeringue: "Безе (100 гр)",
+        itemKorpusMalina: "Корпусна малина",
+        itemKorpusOzhyna: "Корпусна ожина",
+        itemKorpusLymon: "Корпусний лимон",
+        menuS: "Меню-S",
+        menuM: "Меню-M",
+        menuL: "Меню-L",
+        dishBruschetta: "Брускета з печеним перцем",
+        dishCrabSalad: "Крабовий салат",
+        dishOlivier: "Салат Олівʼє",
+        dishVinaigrette: "Салат Вінегрет",
+        dishShuba: "Салат оселедець під шубою",
+        dishHolubtsi: "Голубці",
+        dishChickenThighs: "Печені курячі стегна",
+        dishPeppers: "Печені перці «Човники»",
+        dishKholodets: "Холодець",
+        dishProfiteroles: "Міні профітролі (порожні)",
+        varS4: "S-4 (4 персони) — 1000 DKK",
+        varS6: "S-6 (6 персон) — 1500 DKK",
+        varS8: "S-8 (8 персон) — 2000 DKK",
+        varM4: "M-4 (4 персони) — 1200 DKK",
+        varM6: "M-6 (6 персон) — 1800 DKK",
+        varM8: "M-8 (8 персон) — 2400 DKK",
+        varL6: "L-6 (6 персон) — 2400 DKK",
+        varL8: "L-8 (8 персон) — 3300 DKK",
         itemDescPlaceholder: "Опис позиції для ручного заповнення.",
         addBtn: "У кошик",
         aboutHeading: "Про кухню та традиції",
@@ -1697,7 +1742,7 @@
         aboutBody: "Українська кухня — це ціла культура зі своєю історією та тисячами рецептів. Ми зберігаємо основу давніх традиційних страв, дбайливо допрацьовуючи деталі, щоб ви могли не лише смачно поїсти, а й відчути характер справжньої домашньої кухні в Данії.",
         aboutPoint1: "• Напівфабрикати — свіжа домашня їжа у холодильнику",
         aboutPoint2: "• Десерти — до святкового столу та затишного чаювання",
-        aboutPoint3: "• Різдвяне меню — готові набори на 4, 6 та 8 персон",
+        aboutPoint3: "• Різдвяне меню — готові набори Меню-S, Меню-M та Меню-L",
         cartTitle: "Кошик замовлень",
         cartTotalLabel: "Разом:",
         checkoutBtn: "Оформити замовлення",
@@ -1733,13 +1778,39 @@
         semiPertci: "Fyldte peberfrugter (både)",
         semiNagetsy: "Nuggets",
         semiHolubtsi: "Fyldte kålruller",
+        desZefirPeachyvo: "Skumfiduser (zefir) & småkager",
+        desKorpusni: "Skal-desserter",
         desTorty: "Kager",
         desTistechka: "Småkager & kager",
-        desKorpusni: "Skal-desserter",
         desEksklyuzyv: "Eksklusiv",
-        xmas4: "Menu til 4 personer",
-        xmas6: "Menu til 6 personer",
-        xmas8: "Menu til 8 personer",
+        itemZefir: "Zefir",
+        itemChocoCranberry: "Chokoladesmåkager med tranebær (6 stk.)",
+        itemGingerCookie: "Ingefærsmåkager (8–10 stk.)",
+        itemMeringue: "Marengs (100 g)",
+        itemKorpusMalina: "Hindbær skal-dessert",
+        itemKorpusOzhyna: "Brombær skal-dessert",
+        itemKorpusLymon: "Citron skal-dessert",
+        menuS: "Menu-S",
+        menuM: "Menu-M",
+        menuL: "Menu-L",
+        dishBruschetta: "Bruschetta med bagt peberfrugt",
+        dishCrabSalad: "Krabbesalat",
+        dishOlivier: "Oliviersalat",
+        dishVinaigrette: "Vinaigrettesalat",
+        dishShuba: "Sild i pels (Shuba-salat)",
+        dishHolubtsi: "Fyldte kålruller",
+        dishChickenThighs: "Bagte kyllingelår",
+        dishPeppers: "Bagte peberfrugter (både)",
+        dishKholodets: "Kødsylte (Kholodets)",
+        dishProfiteroles: "Mini-profiteroler (tomme)",
+        varS4: "S-4 (4 personer) — 1000 DKK",
+        varS6: "S-6 (6 personer) — 1500 DKK",
+        varS8: "S-8 (8 personer) — 2000 DKK",
+        varM4: "M-4 (4 personer) — 1200 DKK",
+        varM6: "M-6 (6 personer) — 1800 DKK",
+        varM8: "M-8 (8 personer) — 2400 DKK",
+        varL6: "L-6 (6 personer) — 2400 DKK",
+        varL8: "L-8 (8 personer) — 3300 DKK",
         itemDescPlaceholder: "Beskrivelse af varen til manuel udfyldning.",
         addBtn: "Læg i kurv",
         aboutHeading: "Om køkkenet & traditioner",
@@ -1747,7 +1818,7 @@
         aboutBody: "Ukrainsk mad er en hel kultur med sin egen gamle historie og tusindvis af opskrifter. Vi holder fast i strukturen i de ældre traditionsbundne opskrifter, samtidig med at vi forbedrer dem, så du både får god mad og føler ånden i det ukrainske køkken.",
         aboutPoint1: "• Halvfabrikata — frisk og hjemmelavet i køleskabet",
         aboutPoint2: "• Desserter — til festbordet og hyggelige stunder",
-        aboutPoint3: "• Julemenu — sammensatte menuer til 4, 6 og 8 personer",
+        aboutPoint3: "• Julemenu — sammensatte menuer Menu-S, Menu-M og Menu-L",
         cartTitle: "Indkøbskurv",
         cartTotalLabel: "I alt:",
         checkoutBtn: "Send bestilling",
@@ -1841,6 +1912,16 @@
       }
     }
 
+    function updateSelectLabels(dict) {
+      document.querySelectorAll("select.variant-select option").forEach((opt) => {
+        const parts = opt.value.split("|");
+        const labelKey = parts[2];
+        if (labelKey && dict[labelKey]) {
+          opt.textContent = dict[labelKey];
+        }
+      });
+    }
+
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : "ua";
       const dict = I18N[currentLang];
@@ -1853,6 +1934,8 @@
           el.textContent = dict[key];
         }
       });
+
+      updateSelectLabels(dict);
 
       const searchInput = document.getElementById("searchInput");
       if (searchInput) searchInput.placeholder = dict.searchPlaceholder;
@@ -1965,19 +2048,35 @@
       });
     }
 
+    function addToCart(id, title, price) {
+      orderStatus.textContent = "";
+      const existing = cart.find((x) => x.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, title, price, qty: 1 });
+      }
+      renderCart();
+    }
+
     document.querySelectorAll(".add-btn[data-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        orderStatus.textContent = "";
-        const card = btn.closest(".card");
-        const title = card ? card.querySelector("h4").textContent.trim() : btn.dataset.id;
+        const dict = I18N[currentLang];
+        const title = dict[btn.dataset.titleKey] || btn.dataset.id;
         const price = Number(btn.dataset.price) || 0;
-        const existing = cart.find((x) => x.id === btn.dataset.id);
-        if (existing) {
-          existing.qty += 1;
-        } else {
-          cart.push({ id: btn.dataset.id, title, price, qty: 1 });
-        }
-        renderCart();
+        addToCart(btn.dataset.id, title, price);
+      });
+    });
+
+    document.querySelectorAll(".add-btn[data-select-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selectEl = document.getElementById(btn.dataset.selectId);
+        if (!selectEl) return;
+        const [variantId, rawPrice, labelKey] = selectEl.value.split("|");
+        const dict = I18N[currentLang];
+        const title = dict[labelKey] || selectEl.options[selectEl.selectedIndex].text;
+        const price = Number(rawPrice) || 0;
+        addToCart(`${btn.dataset.selectId}-${variantId}`, title, price);
       });
     });
 
