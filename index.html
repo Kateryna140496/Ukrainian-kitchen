@@ -127,7 +127,7 @@
       min-width: 0;
     }
 
-    /* Крупный логотип без тяжёлой рамки */
+    /* Крупный логотип без рамки */
     .logo-slot {
       width: 112px;
       height: 112px;
@@ -421,7 +421,7 @@
       padding-bottom: 52px;
     }
 
-    /* Баннер с явным отступом от шапки */
+    /* Баннер */
     .promo-banner {
       margin-top: 28px;
       background: linear-gradient(125deg, #4b1721 0%, #682432 55%, #3d121a 100%);
@@ -511,7 +511,7 @@
       display: block;
     }
 
-    /* Блоки в body с выделением при наведении */
+    /* Блоки в body */
     .menu-section,
     .about-section {
       background: var(--surface);
@@ -586,32 +586,40 @@
       object-fit: cover;
       border-radius: 12px;
       border: 1px solid var(--wine-border);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       display: block;
       background: #eadfce;
     }
 
+    /* Сетка подразделов в несколько столбцов */
+    .subsections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
     .subsection-block {
-      margin-top: 22px;
+      background: rgba(255, 252, 247, 0.65);
+      border: 1px solid var(--wine-border);
+      border-radius: 12px;
+      padding: 16px;
       scroll-margin-top: 145px;
     }
 
-    .subsection-block:first-of-type {
-      margin-top: 0;
-    }
-
     .subsection-title {
-      margin: 0 0 12px;
-      padding-bottom: 6px;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--wine-border);
       font-size: 1.12rem;
       color: var(--wine);
     }
 
+    /* Карточки внутри подраздела в несколько столбцов */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .card {
@@ -633,7 +641,7 @@
 
     .card-img {
       width: 100%;
-      height: 185px;
+      height: 155px;
       object-fit: cover;
       display: block;
       background: #eadfce;
@@ -641,23 +649,23 @@
     }
 
     .card-body {
-      padding: 14px 16px 16px;
+      padding: 12px 14px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       flex: 1;
-      gap: 12px;
+      gap: 10px;
     }
 
     .card h4 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
+      margin: 0 0 4px;
+      font-size: 1rem;
       color: var(--ink);
     }
 
     .card p {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: var(--ink-muted);
     }
 
@@ -665,23 +673,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .price {
       font-weight: 800;
       color: var(--wine-dark);
-      font-size: 1rem;
+      font-size: 0.96rem;
     }
 
     .add-btn {
-      padding: 8px 13px;
+      padding: 7px 11px;
       border-radius: 9px;
       border: 1px solid var(--wine);
       background: var(--wine);
       color: var(--on-wine);
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
@@ -907,6 +916,10 @@
         width: 96px;
         height: 96px;
       }
+
+      .subsections-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 768px) {
@@ -938,6 +951,7 @@
         padding: 10px 6px;
       }
 
+      .cards-grid,
       .about-grid {
         grid-template-columns: 1fr;
       }
@@ -1044,7 +1058,7 @@
   </header>
 
   <main class="container main-wrap">
-    <!-- Баннер с явным отступом от шапки -->
+    <!-- Баннер -->
     <section class="promo-banner" aria-label="Святковий анонс">
       <div class="promo-top">
         <div>
@@ -1084,41 +1098,71 @@
       <div class="tab-panel" id="tab1">
         <img class="category-hero" src="mlyntsi.JPG" alt="На щодень" data-fallback="semi" />
 
-        <div class="subsection-block" id="everyday-sub-1">
-          <h3 class="subsection-title" data-i18n="everydaySub1">Швидка вечеря</h3>
-          <div class="cards-grid">
-            <article class="card" data-search="на щодень швидка вечеря млинці">
-              <img class="card-img" src="mlyntsi.JPG" alt="Позиція 1" data-fallback="semi" />
-              <div class="card-body">
-                <div>
-                  <h4 data-i18n="item1Title">Позиція 1</h4>
-                  <p data-i18n="item1Desc">Опис страви на щодень для ручного заповнення.</p>
+        <div class="subsections-grid">
+          <div class="subsection-block" id="everyday-sub-1">
+            <h3 class="subsection-title" data-i18n="everydaySub1">Швидка вечеря</h3>
+            <div class="cards-grid">
+              <article class="card" data-search="на щодень швидка вечеря млинці">
+                <img class="card-img" src="mlyntsi.JPG" alt="Позиція 1" data-fallback="semi" />
+                <div class="card-body">
+                  <div>
+                    <h4 data-i18n="item1Title">Позиція 1</h4>
+                    <p data-i18n="item1Desc">Опис страви на щодень для ручного заповнення.</p>
+                  </div>
+                  <div class="card-footer">
+                    <span class="price">95 DKK</span>
+                    <button type="button" class="add-btn" data-id="ev-1" data-price="95" data-i18n="addBtn">У кошик</button>
+                  </div>
                 </div>
-                <div class="card-footer">
-                  <span class="price">95 DKK</span>
-                  <button type="button" class="add-btn" data-id="ev-1" data-price="95" data-i18n="addBtn">У кошик</button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
+              </article>
 
-        <div class="subsection-block" id="everyday-sub-2">
-          <h3 class="subsection-title" data-i18n="everydaySub2">У холодильник на тиждень</h3>
-          <div class="cards-grid">
-            <article class="card" data-search="на щодень холодильник">
-              <img class="card-img" src="mlyntsi.JPG" alt="Позиція 2" data-fallback="semi" />
-              <div class="card-body">
-                <div>
-                  <h4 data-i18n="item2Title">Позиція 2</h4>
-                  <p data-i18n="item2Desc">Зручні домашні страви, щоб у холодильнику завжди було свіже частування.</p>
+              <article class="card" data-search="на щодень швидка вечеря млинці">
+                <img class="card-img" src="mlyntsi.JPG" alt="Позиція 1" data-fallback="semi" />
+                <div class="card-body">
+                  <div>
+                    <h4 data-i18n="item1Title">Позиція 1</h4>
+                    <p data-i18n="item1Desc">Опис страви на щодень для ручного заповнення.</p>
+                  </div>
+                  <div class="card-footer">
+                    <span class="price">95 DKK</span>
+                    <button type="button" class="add-btn" data-id="ev-1b" data-price="95" data-i18n="addBtn">У кошик</button>
+                  </div>
                 </div>
-                <div class="card-footer">
-                  <span class="price">105 DKK</span>
-                  <button type="button" class="add-btn" data-id="ev-2" data-price="105" data-i18n="addBtn">У кошик</button>
+              </article>
+            </div>
+          </div>
+
+          <div class="subsection-block" id="everyday-sub-2">
+            <h3 class="subsection-title" data-i18n="everydaySub2">У холодильник на тиждень</h3>
+            <div class="cards-grid">
+              <article class="card" data-search="на щодень холодильник">
+                <img class="card-img" src="mlyntsi.JPG" alt="Позиція 2" data-fallback="semi" />
+                <div class="card-body">
+                  <div>
+                    <h4 data-i18n="item2Title">Позиція 2</h4>
+                    <p data-i18n="item2Desc">Зручні домашні страви, щоб у холодильнику завжди було свіже частування.</p>
+                  </div>
+                  <div class="card-footer">
+                    <span class="price">105 DKK</span>
+                    <button type="button" class="add-btn" data-id="ev-2" data-price="105" data-i18n="addBtn">У кошик</button>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+
+              <article class="card" data-search="на щодень холодильник">
+                <img class="card-img" src="mlyntsi.JPG" alt="Позиція 2" data-fallback="semi" />
+                <div class="card-body">
+                  <div>
+                    <h4 data-i18n="item2Title">Позиція 2</h4>
+                    <p data-i18n="item2Desc">Зручні домашні страви, щоб у холодильнику завжди було свіже частування.</p>
+                  </div>
+                  <div class="card-footer">
+                    <span class="price">105 DKK</span>
+                    <button type="button" class="add-btn" data-id="ev-2b" data-price="105" data-i18n="addBtn">У кошик</button>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </div>
@@ -1127,41 +1171,71 @@
       <div class="tab-panel" id="tab2">
         <img class="category-hero" src="coupletea.JPG" alt="Для родини" data-fallback="desserts" />
 
-        <div class="subsection-block" id="family-sub-1">
-          <h3 class="subsection-title" data-i18n="familySub1">Домашні страви</h3>
-          <div class="cards-grid">
-            <article class="card" data-search="для родини домашні страви">
-              <img class="card-img" src="coupletea.JPG" alt="Позиція 1" data-fallback="desserts" />
-              <div class="card-body">
-                <div>
-                  <h4 data-i18n="item3Title">Позиція 1</h4>
-                  <p data-i18n="item3Desc">Сімейна подача — більше часу для близьких замість стояння біля плити.</p>
+        <div class="subsections-grid">
+          <div class="subsection-block" id="family-sub-1">
+            <h3 class="subsection-title" data-i18n="familySub1">Домашні страви</h3>
+            <div class="cards-grid">
+              <article class="card" data-search="для родини домашні страви">
+                <img class="card-img" src="coupletea.JPG" alt="Позиція 1" data-fallback="desserts" />
+                <div class="card-body">
+                  <div>
+                    <h4 data-i18n="item3Title">Позиція 1</h4>
+                    <p data-i18n="item3Desc">Сімейна подача — більше часу для близьких замість стояння біля плити.</p>
+                  </div>
+                  <div class="card-footer">
+                    <span class="price">85 DKK</span>
+                    <button type="button" class="add-btn" data-id="fam-1" data-price="85" data-i18n="addBtn">У кошик</button>
+                  </div>
                 </div>
-                <div class="card-footer">
-                  <span class="price">85 DKK</span>
-                  <button type="button" class="add-btn" data-id="fam-1" data-price="85" data-i18n="addBtn">У кошик</button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
+              </article>
 
-        <div class="subsection-block" id="family-sub-2">
-          <h3 class="subsection-title" data-i18n="familySub2">Солодке до чаю</h3>
-          <div class="cards-grid">
-            <article class="card" data-search="для родини солодке десерти">
-              <img class="card-img" src="coupletea.JPG" alt="Позиція 2" data-fallback="desserts" />
-              <div class="card-body">
-                <div>
-                  <h4 data-i18n="item4Title">Позиція 2</h4>
-                  <p data-i18n="item4Desc">Домашні десерти для затишного сімейного вечора.</p>
+              <article class="card" data-search="для родини домашні страви">
+                <img class="card-img" src="coupletea.JPG" alt="Позиція 1" data-fallback="desserts" />
+                <div class="card-body">
+                  <div>
+                    <h4 data-i18n="item3Title">Позиція 1</h4>
+                    <p data-i18n="item3Desc">Сімейна подача — більше часу для близьких замість стояння біля плити.</p>
+                  </div>
+                  <div class="card-footer">
+                    <span class="price">85 DKK</span>
+                    <button type="button" class="add-btn" data-id="fam-1b" data-price="85" data-i18n="addBtn">У кошик</button>
+                  </div>
                 </div>
-                <div class="card-footer">
-                  <span class="price">95 DKK</span>
-                  <button type="button" class="add-btn" data-id="fam-2" data-price="95" data-i18n="addBtn">У кошик</button>
+              </article>
+            </div>
+          </div>
+
+          <div class="subsection-block" id="family-sub-2">
+            <h3 class="subsection-title" data-i18n="familySub2">Солодке до чаю</h3>
+            <div class="cards-grid">
+              <article class="card" data-search="для родини солодке десерти">
+                <img class="card-img" src="coupletea.JPG" alt="Позиція 2" data-fallback="desserts" />
+                <div class="card-body">
+                  <div>
+                    <h4 data-i18n="item4Title">Позиція 2</h4>
+                    <p data-i18n="item4Desc">Домашні десерти для затишного сімейного вечора.</p>
+                  </div>
+                  <div class="card-footer">
+                    <span class="price">95 DKK</span>
+                    <button type="button" class="add-btn" data-id="fam-2" data-price="95" data-i18n="addBtn">У кошик</button>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+
+              <article class="card" data-search="для родини солодке десерти">
+                <img class="card-img" src="coupletea.JPG" alt="Позиція 2" data-fallback="desserts" />
+                <div class="card-body">
+                  <div>
+                    <h4 data-i18n="item4Title">Позиція 2</h4>
+                    <p data-i18n="item4Desc">Домашні десерти для затишного сімейного вечора.</p>
+                  </div>
+                  <div class="card-footer">
+                    <span class="price">95 DKK</span>
+                    <button type="button" class="add-btn" data-id="fam-2b" data-price="95" data-i18n="addBtn">У кошик</button>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </div>
@@ -1170,60 +1244,62 @@
       <div class="tab-panel" id="tab3">
         <img class="category-hero" src="kholodetsp.JPG" alt="Події та свята" data-fallback="xmas" />
 
-        <div class="subsection-block" id="events-sub-1">
-          <h3 class="subsection-title" data-i18n="eventsSub1">Святковий стіл</h3>
-          <div class="cards-grid">
-            <article class="card" data-search="події свята святковий стіл">
-              <img class="card-img" src="kholodetsp.JPG" alt="Позиція 1" data-fallback="xmas" />
-              <div class="card-body">
-                <div>
-                  <h4 data-i18n="item5Title">Позиція 1</h4>
-                  <p data-i18n="item5Desc">Страви для днів народжень, зустрічей гостей та сімейних дат.</p>
+        <div class="subsections-grid">
+          <div class="subsection-block" id="events-sub-1">
+            <h3 class="subsection-title" data-i18n="eventsSub1">Святковий стіл</h3>
+            <div class="cards-grid">
+              <article class="card" data-search="події свята святковий стіл">
+                <img class="card-img" src="kholodetsp.JPG" alt="Позиція 1" data-fallback="xmas" />
+                <div class="card-body">
+                  <div>
+                    <h4 data-i18n="item5Title">Позиція 1</h4>
+                    <p data-i18n="item5Desc">Страви для днів народжень, зустрічей гостей та сімейних дат.</p>
+                  </div>
+                  <div class="card-footer">
+                    <span class="price">120 DKK</span>
+                    <button type="button" class="add-btn" data-id="evn-1" data-price="120" data-i18n="addBtn">У кошик</button>
+                  </div>
                 </div>
-                <div class="card-footer">
-                  <span class="price">120 DKK</span>
-                  <button type="button" class="add-btn" data-id="evn-1" data-price="120" data-i18n="addBtn">У кошик</button>
-                </div>
-              </div>
-            </article>
+              </article>
+            </div>
           </div>
-        </div>
 
-        <div class="subsection-block" id="events-sub-2">
-          <h3 class="subsection-title" data-i18n="eventsSub2">Різдвяне меню</h3>
-          <div class="cards-grid">
-            <article class="card" data-search="різдвяне меню свята">
-              <img class="card-img" src="kholodetsp.JPG" alt="Позиція 2" data-fallback="xmas" />
-              <div class="card-body">
-                <div>
-                  <h4 data-i18n="item6Title">Позиція 2</h4>
-                  <p data-i18n="item6Desc">Святкові страви з повагою до давніх рецептів.</p>
+          <div class="subsection-block" id="events-sub-2">
+            <h3 class="subsection-title" data-i18n="eventsSub2">Різдвяне меню</h3>
+            <div class="cards-grid">
+              <article class="card" data-search="різдвяне меню свята">
+                <img class="card-img" src="kholodetsp.JPG" alt="Позиція 2" data-fallback="xmas" />
+                <div class="card-body">
+                  <div>
+                    <h4 data-i18n="item6Title">Позиція 2</h4>
+                    <p data-i18n="item6Desc">Святкові страви з повагою до давніх рецептів.</p>
+                  </div>
+                  <div class="card-footer">
+                    <span class="price">135 DKK</span>
+                    <button type="button" class="add-btn" data-id="evn-2" data-price="135" data-i18n="addBtn">У кошик</button>
+                  </div>
                 </div>
-                <div class="card-footer">
-                  <span class="price">135 DKK</span>
-                  <button type="button" class="add-btn" data-id="evn-2" data-price="135" data-i18n="addBtn">У кошик</button>
-                </div>
-              </div>
-            </article>
+              </article>
+            </div>
           </div>
-        </div>
 
-        <div class="subsection-block" id="events-sub-3">
-          <h3 class="subsection-title" data-i18n="eventsSub3">Кейтеринг під ключ</h3>
-          <div class="cards-grid">
-            <article class="card" data-search="кейтеринг під ключ свята">
-              <img class="card-img" src="kholodetsp.JPG" alt="Позиція 3" data-fallback="xmas" />
-              <div class="card-body">
-                <div>
-                  <h4 data-i18n="item7Title">Позиція 3</h4>
-                  <p data-i18n="item7Desc">Готові набори під подію без зайвої метушні на кухні.</p>
+          <div class="subsection-block" id="events-sub-3">
+            <h3 class="subsection-title" data-i18n="eventsSub3">Кейтеринг під ключ</h3>
+            <div class="cards-grid">
+              <article class="card" data-search="кейтеринг під ключ свята">
+                <img class="card-img" src="kholodetsp.JPG" alt="Позиція 3" data-fallback="xmas" />
+                <div class="card-body">
+                  <div>
+                    <h4 data-i18n="item7Title">Позиція 3</h4>
+                    <p data-i18n="item7Desc">Готові набори під подію без зайвої метушні на кухні.</p>
+                  </div>
+                  <div class="card-footer">
+                    <span class="price">150 DKK</span>
+                    <button type="button" class="add-btn" data-id="evn-3" data-price="150" data-i18n="addBtn">У кошик</button>
+                  </div>
                 </div>
-                <div class="card-footer">
-                  <span class="price">150 DKK</span>
-                  <button type="button" class="add-btn" data-id="evn-3" data-price="150" data-i18n="addBtn">У кошик</button>
-                </div>
-              </div>
-            </article>
+              </article>
+            </div>
           </div>
         </div>
       </div>
