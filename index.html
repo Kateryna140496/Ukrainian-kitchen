@@ -128,28 +128,64 @@
     }
 
     .logo-frame {
-      height: 60px;
-      min-width: 60px;
-      max-width: 130px;
-      padding: 5px 8px;
-      border-radius: 12px;
-      background: var(--surface-solid);
-      border: 1px solid var(--wine-border);
-      box-shadow: 0 3px 10px rgba(63, 19, 28, 0.08);
+      position: relative;
+      height: 62px;
+      width: 62px;
+      padding: 4px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fffdf9, #f5eadc);
+      border: 1.5px solid var(--wine);
+      box-shadow: 0 4px 12px rgba(63, 19, 28, 0.12);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      overflow: hidden;
     }
 
     .brand-logo {
-      max-height: 100%;
-      max-width: 100%;
-      width: auto;
-      height: auto;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
       display: block;
-      border-radius: 6px;
+      border-radius: 9px;
+    }
+
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--wine) 0%, var(--wine-dark) 100%);
+      color: var(--on-wine);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .logo-frame.is-fallback .brand-logo {
+      display: none;
+    }
+
+    .logo-frame.is-fallback .logo-fallback {
+      display: flex;
+    }
+
+    .logo-mark-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .logo-mark-sub {
+      font-size: 0.56rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.9;
     }
 
     .brand-title {
@@ -259,7 +295,7 @@
       font-weight: 800;
     }
 
-    /* Открывающееся боковое меню */
+    /* Боковое меню */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -379,9 +415,9 @@
       background: var(--wine-dark);
     }
 
-    /* Основной контент */
+    /* Основной контент — отделён от шапки */
     main {
-      padding: 24px 0 48px;
+      padding: 44px 0 48px;
     }
 
     /* Баннер */
@@ -482,7 +518,7 @@
       padding: 24px;
       box-shadow: var(--shadow);
       margin-bottom: 24px;
-      scroll-margin-top: 96px;
+      scroll-margin-top: 104px;
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
     }
 
@@ -555,7 +591,7 @@
 
     .subsection-block {
       margin-top: 22px;
-      scroll-margin-top: 98px;
+      scroll-margin-top: 104px;
     }
 
     .subsection-block:first-of-type {
@@ -651,6 +687,21 @@
       background: var(--wine-dark);
     }
 
+    .secondary-btn {
+      padding: 9px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--wine);
+      background: transparent;
+      color: var(--wine-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover {
+      background: var(--wine-soft);
+    }
+
     /* Блок о кухне и традициях */
     .about-grid {
       display: grid;
@@ -696,12 +747,14 @@
 
     .modal {
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       background: var(--surface-solid);
       border-radius: var(--radius);
       border: 1px solid var(--wine-border);
       padding: 20px;
       box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .modal-head {
@@ -718,7 +771,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 260px;
+      max-height: 220px;
       overflow-y: auto;
       margin-bottom: 14px;
     }
@@ -734,16 +787,6 @@
       font-size: 0.92rem;
     }
 
-    .remove-btn {
-      border: 1px solid var(--wine);
-      background: transparent;
-      color: var(--wine-dark);
-      border-radius: 8px;
-      padding: 4px 8px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
     .cart-total {
       display: flex;
       justify-content: space-between;
@@ -753,6 +796,43 @@
       padding-top: 10px;
       border-top: 1px solid var(--wine-border);
       margin-bottom: 14px;
+    }
+
+    .order-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .order-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--wine-border);
+      background: var(--bg-base);
+      color: var(--ink);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .order-input:focus {
+      border-color: var(--wine);
+      box-shadow: 0 0 0 3px var(--wine-soft);
+    }
+
+    .cart-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .order-status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--wine-dark);
+      min-height: 20px;
     }
 
     /* Футер */
@@ -823,10 +903,13 @@
     }
 
     @media (max-width: 768px) {
+      main {
+        padding-top: 34px;
+      }
+
       .logo-frame {
-        height: 48px;
-        min-width: 48px;
-        max-width: 96px;
+        height: 50px;
+        width: 50px;
       }
 
       .brand-title {
@@ -905,8 +988,18 @@
         </button>
 
         <a href="#top" class="brand">
-          <span class="logo-frame">
+          <span class="logo-frame" id="logoFrame">
             <img id="brandLogo" src="Logo.PNG" alt="Харківська Майстерня в Данії" class="brand-logo" />
+            <span class="logo-fallback" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M7 3v7a3 3 0 0 0 6 0V3" />
+                <path d="M10 10v11" />
+                <path d="M17 3v18" />
+                <path d="M17 3c2.5 0 3 2 3 5v3h-3" />
+              </svg>
+              <span class="logo-mark-text">ХМ</span>
+              <span class="logo-mark-sub">DK</span>
+            </span>
           </span>
           <span id="brandTitle" class="brand-title">Харківська Майстерня в Данії</span>
         </a>
@@ -1147,7 +1240,7 @@
     </section>
   </main>
 
-  <!-- Корзина -->
+  <!-- Корзина с кнопкой оформления заказа -->
   <div class="modal-backdrop" id="cartModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
       <div class="modal-head">
@@ -1159,13 +1252,25 @@
         <span data-i18n="cartTotalLabel">Разом:</span>
         <span id="cartTotal">0 DKK</span>
       </div>
-      <button type="button" class="add-btn" id="clearCartBtn" style="width: 100%;" data-i18n="clearCart">
-        Очистити кошик
-      </button>
+
+      <div class="order-fields">
+        <input type="text" class="order-input" id="customerName" placeholder="Ваше ім'я та телефон / контакти" />
+        <input type="text" class="order-input" id="customerNote" placeholder="Коментар до замовлення (дата, побажання)" />
+      </div>
+
+      <div class="cart-actions">
+        <button type="button" class="add-btn" id="checkoutBtn" style="flex: 1;" data-i18n="checkoutBtn">
+          Оформити замовлення
+        </button>
+        <button type="button" class="secondary-btn" id="clearCartBtn" data-i18n="clearCart">
+          Очистити
+        </button>
+      </div>
+      <div class="order-status" id="orderStatus"></div>
     </div>
   </div>
 
-  <!-- Футер -->
+  <!-- Футер (без Telegram) -->
   <footer class="site-footer" id="footerSection">
     <div class="container footer-inner">
       <div>
@@ -1174,13 +1279,6 @@
       </div>
 
       <div class="socials">
-        <a class="social-link" href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M21.9 4.6c-.2-.9-1.1-1.3-1.9-.9L2.8 10.9c-.9.4-.9 1.6 0 2l4.4 1.4 1.7 5.3c.3.8 1.3 1.1 2 .5l2.5-2.1 4.8 3.5c.7.5 1.7.1 1.9-.8l2.6-16.1zM9.6 14.1l8.5-5.3-6.8 6.5-.3 3.1-1.4-4.3z"/>
-          </svg>
-          <span>Telegram</span>
-        </a>
-
         <a class="social-link" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -1232,9 +1330,15 @@
         aboutPoint3: "• Події та свята — готові меню для будь-якої нагоди",
         cartTitle: "Кошик замовлень",
         cartTotalLabel: "Разом:",
-        clearCart: "Очистити кошик",
+        checkoutBtn: "Оформити замовлення",
+        clearCart: "Очистити",
         cartEmpty: "Кошик порожній",
         removeBtn: "Прибрати",
+        namePlaceholder: "Ваше ім'я та телефон / контакти",
+        notePlaceholder: "Коментар до замовлення (дата, побажання)",
+        needItemsMsg: "Спочатку додайте страви у кошик.",
+        needContactMsg: "Вкажіть ім'я або контакти для зв'язку.",
+        orderSentMsg: "Замовлення сформовано! Зв'яжемося для підтвердження деталей.",
         footerCopy: "© 2026 Харківська Майстерня в Данії • Всі права захищено"
       },
       dk: {
@@ -1267,15 +1371,29 @@
         aboutPoint3: "• Begivenheder & højtider — sammensatte menuer til festen",
         cartTitle: "Indkøbskurv",
         cartTotalLabel: "I alt:",
+        checkoutBtn: "Send bestilling",
         clearCart: "Tøm kurv",
         cartEmpty: "Kurven er tom",
         removeBtn: "Fjern",
+        namePlaceholder: "Dit navn og telefon / kontakt",
+        notePlaceholder: "Kommentar til bestillingen (dato, ønsker)",
+        needItemsMsg: "Læg først retter i kurven.",
+        needContactMsg: "Angiv navn eller kontaktinfo.",
+        orderSentMsg: "Bestillingen er oprettet! Vi kontakter dig for at bekræfte detaljerne.",
         footerCopy: "© 2026 Kharkiv Værksted i Danmark • Alle rettigheder forbeholdes"
       }
     };
 
     let currentLang = "ua";
     let cart = [];
+
+    const logoFrame = document.getElementById("logoFrame");
+    const brandLogo = document.getElementById("brandLogo");
+    if (brandLogo && logoFrame) {
+      brandLogo.addEventListener("error", () => {
+        logoFrame.classList.add("is-fallback");
+      });
+    }
 
     const FALLBACKS = {
       banner:
@@ -1358,9 +1476,13 @@
       });
 
       const searchInput = document.getElementById("searchInput");
-      if (searchInput) {
-        searchInput.placeholder = dict.searchPlaceholder;
-      }
+      if (searchInput) searchInput.placeholder = dict.searchPlaceholder;
+
+      const nameInput = document.getElementById("customerName");
+      if (nameInput) nameInput.placeholder = dict.namePlaceholder;
+
+      const noteInput = document.getElementById("customerNote");
+      if (noteInput) noteInput.placeholder = dict.notePlaceholder;
 
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === currentLang);
@@ -1424,6 +1546,7 @@
     });
 
     const cartModal = document.getElementById("cartModal");
+    const orderStatus = document.getElementById("orderStatus");
 
     function renderCart() {
       const dict = I18N[currentLang];
@@ -1465,6 +1588,7 @@
 
     document.querySelectorAll(".add-btn[data-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        orderStatus.textContent = "";
         const card = btn.closest(".card");
         const title = card ? card.querySelector("h4").textContent.trim() : btn.dataset.id;
         const price = Number(btn.dataset.price) || 0;
@@ -1478,7 +1602,26 @@
       });
     });
 
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const dict = I18N[currentLang];
+      const nameVal = document.getElementById("customerName").value.trim();
+
+      if (cart.length === 0) {
+        orderStatus.textContent = dict.needItemsMsg;
+        return;
+      }
+      if (!nameVal) {
+        orderStatus.textContent = dict.needContactMsg;
+        return;
+      }
+
+      orderStatus.textContent = dict.orderSentMsg;
+      cart = [];
+      renderCart();
+    });
+
     document.getElementById("openCartBtn").addEventListener("click", () => {
+      orderStatus.textContent = "";
       renderCart();
       cartModal.classList.add("open");
     });
@@ -1492,6 +1635,7 @@
     });
 
     document.getElementById("clearCartBtn").addEventListener("click", () => {
+      orderStatus.textContent = "";
       cart = [];
       renderCart();
     });
