@@ -32,6 +32,7 @@
       --header-height: 82px;
       --radius: 14px;
       --shadow: 0 8px 24px rgba(63, 19, 28, 0.08);
+      --shadow-hover: 0 14px 32px rgba(90, 31, 43, 0.18);
     }
 
     * {
@@ -383,14 +384,22 @@
       padding: 24px 0 48px;
     }
 
-    /* Шоколадно-бордовый баннер с акцией и фото под акцией на всю ширину */
+    /* Шоколадно-бордовый баннер с акцией и фото 112.jpg на всю ширину */
     .promo-banner {
       background: linear-gradient(125deg, #4b1721 0%, #682432 55%, #3d121a 100%);
       color: var(--on-wine);
+      border: 1.5px solid rgba(90, 31, 43, 0.35);
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
       margin-bottom: 24px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .promo-banner:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--wine-dark);
     }
 
     .promo-top {
@@ -458,22 +467,31 @@
 
     .promo-photo {
       width: 100%;
-      max-height: 520px;
+      max-height: 540px;
       object-fit: cover;
       object-position: center;
       display: block;
     }
 
-    /* Раздел Меню: 3 вкладки в ряд (по умолчанию свёрнуты) */
+    /* Разделы body с выделением при наведении курсора */
     .menu-section,
     .about-section {
       background: var(--surface);
-      border: 1px solid var(--wine-border);
+      border: 1.5px solid var(--wine-border);
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow);
       margin-bottom: 24px;
       scroll-margin-top: 96px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .menu-section:hover,
+    .about-section:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 253, 249, 0.97);
+      border-color: var(--wine);
+      box-shadow: 0 12px 30px rgba(90, 31, 43, 0.16), 0 0 0 3px var(--wine-soft);
     }
 
     .menu-section h2,
@@ -524,12 +542,23 @@
       display: block;
     }
 
+    .category-hero {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--wine-border);
+      margin-bottom: 18px;
+      display: block;
+      background: #eadfce;
+    }
+
     .subsection-block {
       margin-top: 22px;
       scroll-margin-top: 98px;
     }
 
-    .subsection-block:first-child {
+    .subsection-block:first-of-type {
       margin-top: 0;
     }
 
@@ -549,12 +578,19 @@
 
     .card {
       background: var(--surface-solid);
-      border: 1px solid var(--wine-border);
+      border: 1.5px solid var(--wine-border);
       border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--wine);
+      box-shadow: 0 10px 24px rgba(90, 31, 43, 0.16), 0 0 0 2px var(--wine-soft);
     }
 
     .card-img {
@@ -722,10 +758,15 @@
     /* Футер */
     .site-footer {
       background: var(--footer-bg);
-      border-top: 1px solid var(--wine-border);
+      border-top: 1.5px solid var(--wine-border);
       padding: 28px 0;
       margin-top: 32px;
       scroll-margin-top: 90px;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .site-footer:hover {
+      border-top-color: var(--wine);
     }
 
     .footer-inner {
@@ -905,7 +946,7 @@
   </header>
 
   <main class="container">
-    <!-- Шоколадно-бордовый баннер: сверху акция и таймер, снизу фото на всю ширину -->
+    <!-- Шоколадно-бордовый баннер: сверху акция и таймер, снизу баннер 112.jpg на всю ширину -->
     <section class="promo-banner" aria-label="Різдвяний анонс">
       <div class="promo-top">
         <div>
@@ -923,10 +964,10 @@
 
       <div class="promo-photo-wrap">
         <img
-          src="2026-11-29 00.32.05.jpg"
+          src="112.jpg"
           alt="Прайс — Харківське виробництво в Данії"
           class="promo-photo"
-          data-fallback="price"
+          data-fallback="banner"
         />
       </div>
     </section>
@@ -941,13 +982,15 @@
         <button type="button" class="tab-btn" data-tab="tab3" aria-expanded="false" data-i18n="catXmas">Різдвяне меню під ключ</button>
       </div>
 
-      <!-- ВКЛАДКА 1: Напівфабрикати (фото vareniki.JPG) -->
+      <!-- ВКЛАДКА 1: Напівфабрикати (заглавная картинка mlyntsi.JPG) -->
       <div class="tab-panel" id="tab1">
+        <img class="category-hero" src="mlyntsi.JPG" alt="Напівфабрикати" data-fallback="semi" />
+
         <div class="subsection-block" id="semi-sub-1">
           <h3 class="subsection-title" data-i18n="semiSub1">Підрозділ 1</h3>
           <div class="cards-grid">
-            <article class="card" data-search="вареники напівфабрикати">
-              <img class="card-img" src="vareniki.JPG" alt="Напівфабрикати" data-fallback="vareniki" />
+            <article class="card" data-search="млинці напівфабрикати">
+              <img class="card-img" src="mlyntsi.JPG" alt="Позиція 1" data-fallback="semi" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 1</h4>
@@ -966,7 +1009,7 @@
           <h3 class="subsection-title" data-i18n="semiSub2">Підрозділ 2</h3>
           <div class="cards-grid">
             <article class="card" data-search="позиція 2 напівфабрикати">
-              <img class="card-img" src="vareniki.JPG" alt="Позиція 2" data-fallback="vareniki" />
+              <img class="card-img" src="mlyntsi.JPG" alt="Позиція 2" data-fallback="semi" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 2</h4>
@@ -982,13 +1025,15 @@
         </div>
       </div>
 
-      <!-- ВКЛАДКА 2: Десерти (фото berries.JPG) -->
+      <!-- ВКЛАДКА 2: Десерти (заглавная картинка coupletea.JPG) -->
       <div class="tab-panel" id="tab2">
+        <img class="category-hero" src="coupletea.JPG" alt="Десерти" data-fallback="desserts" />
+
         <div class="subsection-block" id="dessert-sub-1">
           <h3 class="subsection-title" data-i18n="dessertSub1">Підрозділ 1</h3>
           <div class="cards-grid">
-            <article class="card" data-search="десерти ягоди шоколад">
-              <img class="card-img" src="berries.JPG" alt="Десерти" data-fallback="berries" />
+            <article class="card" data-search="десерти">
+              <img class="card-img" src="coupletea.JPG" alt="Десерт 1" data-fallback="desserts" />
               <div class="card-body">
                 <div>
                   <h4>Десерт 1</h4>
@@ -1007,7 +1052,7 @@
           <h3 class="subsection-title" data-i18n="dessertSub2">Підрозділ 2</h3>
           <div class="cards-grid">
             <article class="card" data-search="десерт 2">
-              <img class="card-img" src="berries.JPG" alt="Десерт 2" data-fallback="berries" />
+              <img class="card-img" src="coupletea.JPG" alt="Десерт 2" data-fallback="desserts" />
               <div class="card-body">
                 <div>
                   <h4>Десерт 2</h4>
@@ -1023,13 +1068,15 @@
         </div>
       </div>
 
-      <!-- ВКЛАДКА 3: Різдвяне меню під ключ (фото olivie.JPG) -->
+      <!-- ВКЛАДКА 3: Різдвяне меню під ключ (заглавная картинка kholodetsp.JPG) -->
       <div class="tab-panel" id="tab3">
+        <img class="category-hero" src="kholodetsp.JPG" alt="Різдвяне меню під ключ" data-fallback="xmas" />
+
         <div class="subsection-block" id="xmas-sub-1">
           <h3 class="subsection-title" data-i18n="xmasSub1">Підрозділ 1</h3>
           <div class="cards-grid">
-            <article class="card" data-search="різдвяне меню олів'є салати">
-              <img class="card-img" src="olivie.JPG" alt="Різдвяне меню під ключ" data-fallback="olivie" />
+            <article class="card" data-search="різдвяне меню">
+              <img class="card-img" src="kholodetsp.JPG" alt="Позиція 1" data-fallback="xmas" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 1</h4>
@@ -1048,7 +1095,7 @@
           <h3 class="subsection-title" data-i18n="xmasSub2">Підрозділ 2</h3>
           <div class="cards-grid">
             <article class="card" data-search="різдвяне меню позиція 2">
-              <img class="card-img" src="olivie.JPG" alt="Позиція 2" data-fallback="olivie" />
+              <img class="card-img" src="kholodetsp.JPG" alt="Позиція 2" data-fallback="xmas" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 2</h4>
@@ -1067,7 +1114,7 @@
           <h3 class="subsection-title" data-i18n="xmasSub3">Підрозділ 3</h3>
           <div class="cards-grid">
             <article class="card" data-search="різдвяне меню позиція 3">
-              <img class="card-img" src="olivie.JPG" alt="Позиція 3" data-fallback="olivie" />
+              <img class="card-img" src="kholodetsp.JPG" alt="Позиція 3" data-fallback="xmas" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 3</h4>
@@ -1231,36 +1278,36 @@
     let cart = [];
 
     const FALLBACKS = {
-      price:
+      banner:
         "data:image/svg+xml;utf8," +
         encodeURIComponent(
           `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
             <rect width="1200" height="420" fill="#efe4d4"/>
-            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5a1f2b" font-family="sans-serif" font-size="22">2026-11-29 00.32.05.jpg — покладіть файл поруч з index.html</text>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5a1f2b" font-family="sans-serif" font-size="22">112.jpg</text>
           </svg>`
         ),
-      vareniki:
+      semi:
         "data:image/svg+xml;utf8," +
         encodeURIComponent(
           `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
             <rect width="600" height="360" fill="#efe4d4"/>
-            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">vareniki.JPG</text>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">mlyntsi.JPG</text>
           </svg>`
         ),
-      berries:
+      desserts:
         "data:image/svg+xml;utf8," +
         encodeURIComponent(
           `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
             <rect width="600" height="360" fill="#f3e6e9"/>
-            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">berries.JPG</text>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">coupletea.JPG</text>
           </svg>`
         ),
-      olivie:
+      xmas:
         "data:image/svg+xml;utf8," +
         encodeURIComponent(
           `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
             <rect width="600" height="360" fill="#e8efe6"/>
-            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">olivie.JPG</text>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">kholodetsp.JPG</text>
           </svg>`
         )
     };
