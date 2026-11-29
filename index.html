@@ -384,7 +384,7 @@
       padding: 24px 0 48px;
     }
 
-    /* Шоколадно-бордовый баннер с акцией и фото 112.jpg на всю ширину */
+    /* Баннер */
     .promo-banner {
       background: linear-gradient(125deg, #4b1721 0%, #682432 55%, #3d121a 100%);
       color: var(--on-wine);
@@ -432,7 +432,7 @@
     .promo-top p {
       margin: 0;
       color: rgba(255, 248, 245, 0.9);
-      max-width: 600px;
+      max-width: 620px;
     }
 
     .timer-wrap {
@@ -473,7 +473,7 @@
       display: block;
     }
 
-    /* Разделы body с выделением при наведении курсора */
+    /* Блоки в body с выделением при наведении */
     .menu-section,
     .about-section {
       background: var(--surface);
@@ -651,7 +651,7 @@
       background: var(--wine-dark);
     }
 
-    /* Блок Про нас */
+    /* Блок о кухне и традициях */
     .about-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr;
@@ -678,7 +678,7 @@
       font-weight: 600;
     }
 
-    /* Модальное окно корзины */
+    /* Корзина */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -855,7 +855,7 @@
   </style>
 </head>
 <body id="top">
-  <!-- Открывающееся боковое меню -->
+  <!-- Боковое меню с открывающимися подразделами -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="navDrawer" aria-label="Меню розділів">
     <div class="drawer-head">
@@ -864,31 +864,31 @@
     </div>
 
     <details class="drawer-accordion">
-      <summary data-i18n="catSemi">Напівфабрикати</summary>
+      <summary data-i18n="catEveryday">На щодень</summary>
       <div class="drawer-sublist">
-        <a href="#semi-sub-1" class="drawer-sub drawer-jump" data-tab="tab1" data-i18n="semiSub1">Підрозділ 1</a>
-        <a href="#semi-sub-2" class="drawer-sub drawer-jump" data-tab="tab1" data-i18n="semiSub2">Підрозділ 2</a>
+        <a href="#everyday-sub-1" class="drawer-sub drawer-jump" data-tab="tab1" data-i18n="everydaySub1">Швидка вечеря</a>
+        <a href="#everyday-sub-2" class="drawer-sub drawer-jump" data-tab="tab1" data-i18n="everydaySub2">У холодильник на тиждень</a>
       </div>
     </details>
 
     <details class="drawer-accordion">
-      <summary data-i18n="catDesserts">Десерти</summary>
+      <summary data-i18n="catFamily">Для родини</summary>
       <div class="drawer-sublist">
-        <a href="#dessert-sub-1" class="drawer-sub drawer-jump" data-tab="tab2" data-i18n="dessertSub1">Підрозділ 1</a>
-        <a href="#dessert-sub-2" class="drawer-sub drawer-jump" data-tab="tab2" data-i18n="dessertSub2">Підрозділ 2</a>
+        <a href="#family-sub-1" class="drawer-sub drawer-jump" data-tab="tab2" data-i18n="familySub1">Домашні страви</a>
+        <a href="#family-sub-2" class="drawer-sub drawer-jump" data-tab="tab2" data-i18n="familySub2">Солодке до чаю</a>
       </div>
     </details>
 
     <details class="drawer-accordion">
-      <summary data-i18n="catXmas">Різдвяне меню під ключ</summary>
+      <summary data-i18n="catEvents">Події та свята</summary>
       <div class="drawer-sublist">
-        <a href="#xmas-sub-1" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="xmasSub1">Підрозділ 1</a>
-        <a href="#xmas-sub-2" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="xmasSub2">Підрозділ 2</a>
-        <a href="#xmas-sub-3" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="xmasSub3">Підрозділ 3</a>
+        <a href="#events-sub-1" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="eventsSub1">Святковий стіл</a>
+        <a href="#events-sub-2" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="eventsSub2">Різдвяне меню</a>
+        <a href="#events-sub-3" class="drawer-sub drawer-jump" data-tab="tab3" data-i18n="eventsSub3">Кейтеринг під ключ</a>
       </div>
     </details>
 
-    <a href="#aboutSection" class="drawer-single-link drawer-jump" data-i18n="aboutHeading">Про нас</a>
+    <a href="#aboutSection" class="drawer-single-link drawer-jump" data-i18n="aboutHeading">Про кухню та традиції</a>
     <a href="#footerSection" class="drawer-single-link drawer-jump" data-i18n="contactsHeading">Контакти</a>
   </aside>
 
@@ -923,7 +923,7 @@
           type="search"
           class="search-input"
           id="searchInput"
-          placeholder="Пошук позицій..."
+          placeholder="Пошук страв..."
         />
       </div>
 
@@ -946,14 +946,14 @@
   </header>
 
   <main class="container">
-    <!-- Шоколадно-бордовый баннер: сверху акция и таймер, снизу баннер 112.jpg на всю ширину -->
-    <section class="promo-banner" aria-label="Різдвяний анонс">
+    <!-- Баннер -->
+    <section class="promo-banner" aria-label="Святковий анонс">
       <div class="promo-top">
         <div>
           <span class="promo-tag" data-i18n="bannerTag">1 грудня — 20 грудня</span>
-          <h1 data-i18n="bannerTitle">Святкове передзамовлення</h1>
+          <h1 data-i18n="bannerTitle">Українська домашня кухня в Данії</h1>
           <p data-i18n="bannerDesc">
-            Приймаємо замовлення на домашні напівфабрикати, десерти та різдвяне меню під ключ.
+            Свіжі страви на щодень, сімейні обіди та святкові меню з духом традиційної української кухні.
           </p>
         </div>
         <div class="timer-wrap">
@@ -972,52 +972,52 @@
       </div>
     </section>
 
-    <!-- Раздел Меню: 3 вкладки в ряд (по умолчанию свёрнуты, разворачиваются по клику) -->
+    <!-- 3 вкладки в ряд (по умолчанию свёрнуты, разворачиваются по клику) -->
     <section class="menu-section" id="menuSection">
       <h2 data-i18n="menuHeading">Меню</h2>
 
       <div class="tabs" role="tablist">
-        <button type="button" class="tab-btn" data-tab="tab1" aria-expanded="false" data-i18n="catSemi">Напівфабрикати</button>
-        <button type="button" class="tab-btn" data-tab="tab2" aria-expanded="false" data-i18n="catDesserts">Десерти</button>
-        <button type="button" class="tab-btn" data-tab="tab3" aria-expanded="false" data-i18n="catXmas">Різдвяне меню під ключ</button>
+        <button type="button" class="tab-btn" data-tab="tab1" aria-expanded="false" data-i18n="catEveryday">На щодень</button>
+        <button type="button" class="tab-btn" data-tab="tab2" aria-expanded="false" data-i18n="catFamily">Для родини</button>
+        <button type="button" class="tab-btn" data-tab="tab3" aria-expanded="false" data-i18n="catEvents">Події та свята</button>
       </div>
 
-      <!-- ВКЛАДКА 1: Напівфабрикати (заглавная картинка mlyntsi.JPG) -->
+      <!-- ВКЛАДКА 1: На щодень -->
       <div class="tab-panel" id="tab1">
-        <img class="category-hero" src="mlyntsi.JPG" alt="Напівфабрикати" data-fallback="semi" />
+        <img class="category-hero" src="mlyntsi.JPG" alt="На щодень" data-fallback="semi" />
 
-        <div class="subsection-block" id="semi-sub-1">
-          <h3 class="subsection-title" data-i18n="semiSub1">Підрозділ 1</h3>
+        <div class="subsection-block" id="everyday-sub-1">
+          <h3 class="subsection-title" data-i18n="everydaySub1">Швидка вечеря</h3>
           <div class="cards-grid">
-            <article class="card" data-search="млинці напівфабрикати">
+            <article class="card" data-search="на щодень швидка вечеря млинці">
               <img class="card-img" src="mlyntsi.JPG" alt="Позиція 1" data-fallback="semi" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 1</h4>
-                  <p>Опис позиції для ручного заповнення.</p>
+                  <p>Опис страви на щодень для ручного заповнення.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">95 DKK</span>
-                  <button type="button" class="add-btn" data-id="semi-1" data-price="95" data-i18n="addBtn">У кошик</button>
+                  <button type="button" class="add-btn" data-id="ev-1" data-price="95" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
           </div>
         </div>
 
-        <div class="subsection-block" id="semi-sub-2">
-          <h3 class="subsection-title" data-i18n="semiSub2">Підрозділ 2</h3>
+        <div class="subsection-block" id="everyday-sub-2">
+          <h3 class="subsection-title" data-i18n="everydaySub2">У холодильник на тиждень</h3>
           <div class="cards-grid">
-            <article class="card" data-search="позиція 2 напівфабрикати">
+            <article class="card" data-search="на щодень холодильник">
               <img class="card-img" src="mlyntsi.JPG" alt="Позиція 2" data-fallback="semi" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 2</h4>
-                  <p>Опис позиції для ручного заповнення.</p>
+                  <p>Зручні домашні страви, щоб у холодильнику завжди було свіже частування.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">105 DKK</span>
-                  <button type="button" class="add-btn" data-id="semi-2" data-price="105" data-i18n="addBtn">У кошик</button>
+                  <button type="button" class="add-btn" data-id="ev-2" data-price="105" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
@@ -1025,42 +1025,42 @@
         </div>
       </div>
 
-      <!-- ВКЛАДКА 2: Десерти (заглавная картинка coupletea.JPG) -->
+      <!-- ВКЛАДКА 2: Для родини -->
       <div class="tab-panel" id="tab2">
-        <img class="category-hero" src="coupletea.JPG" alt="Десерти" data-fallback="desserts" />
+        <img class="category-hero" src="coupletea.JPG" alt="Для родини" data-fallback="desserts" />
 
-        <div class="subsection-block" id="dessert-sub-1">
-          <h3 class="subsection-title" data-i18n="dessertSub1">Підрозділ 1</h3>
+        <div class="subsection-block" id="family-sub-1">
+          <h3 class="subsection-title" data-i18n="familySub1">Домашні страви</h3>
           <div class="cards-grid">
-            <article class="card" data-search="десерти">
-              <img class="card-img" src="coupletea.JPG" alt="Десерт 1" data-fallback="desserts" />
+            <article class="card" data-search="для родини домашні страви">
+              <img class="card-img" src="coupletea.JPG" alt="Позиція 1" data-fallback="desserts" />
               <div class="card-body">
                 <div>
-                  <h4>Десерт 1</h4>
-                  <p>Опис десерту для ручного заповнення.</p>
+                  <h4>Позиція 1</h4>
+                  <p>Сімейна подача — більше часу для близьких замість стояння біля плити.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">85 DKK</span>
-                  <button type="button" class="add-btn" data-id="des-1" data-price="85" data-i18n="addBtn">У кошик</button>
+                  <button type="button" class="add-btn" data-id="fam-1" data-price="85" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
           </div>
         </div>
 
-        <div class="subsection-block" id="dessert-sub-2">
-          <h3 class="subsection-title" data-i18n="dessertSub2">Підрозділ 2</h3>
+        <div class="subsection-block" id="family-sub-2">
+          <h3 class="subsection-title" data-i18n="familySub2">Солодке до чаю</h3>
           <div class="cards-grid">
-            <article class="card" data-search="десерт 2">
-              <img class="card-img" src="coupletea.JPG" alt="Десерт 2" data-fallback="desserts" />
+            <article class="card" data-search="для родини солодке десерти">
+              <img class="card-img" src="coupletea.JPG" alt="Позиція 2" data-fallback="desserts" />
               <div class="card-body">
                 <div>
-                  <h4>Десерт 2</h4>
-                  <p>Опис десерту для ручного заповнення.</p>
+                  <h4>Позиція 2</h4>
+                  <p>Домашні десерти для затишного сімейного вечора.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">95 DKK</span>
-                  <button type="button" class="add-btn" data-id="des-2" data-price="95" data-i18n="addBtn">У кошик</button>
+                  <button type="button" class="add-btn" data-id="fam-2" data-price="95" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
@@ -1068,61 +1068,61 @@
         </div>
       </div>
 
-      <!-- ВКЛАДКА 3: Різдвяне меню під ключ (заглавная картинка kholodetsp.JPG) -->
+      <!-- ВКЛАДКА 3: Події та свята -->
       <div class="tab-panel" id="tab3">
-        <img class="category-hero" src="kholodetsp.JPG" alt="Різдвяне меню під ключ" data-fallback="xmas" />
+        <img class="category-hero" src="kholodetsp.JPG" alt="Події та свята" data-fallback="xmas" />
 
-        <div class="subsection-block" id="xmas-sub-1">
-          <h3 class="subsection-title" data-i18n="xmasSub1">Підрозділ 1</h3>
+        <div class="subsection-block" id="events-sub-1">
+          <h3 class="subsection-title" data-i18n="eventsSub1">Святковий стіл</h3>
           <div class="cards-grid">
-            <article class="card" data-search="різдвяне меню">
+            <article class="card" data-search="події свята святковий стіл">
               <img class="card-img" src="kholodetsp.JPG" alt="Позиція 1" data-fallback="xmas" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 1</h4>
-                  <p>Опис позиції для ручного заповнення.</p>
+                  <p>Страви для днів народжень, зустрічей гостей та сімейних дат.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">120 DKK</span>
-                  <button type="button" class="add-btn" data-id="xmas-1" data-price="120" data-i18n="addBtn">У кошик</button>
+                  <button type="button" class="add-btn" data-id="evn-1" data-price="120" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
           </div>
         </div>
 
-        <div class="subsection-block" id="xmas-sub-2">
-          <h3 class="subsection-title" data-i18n="xmasSub2">Підрозділ 2</h3>
+        <div class="subsection-block" id="events-sub-2">
+          <h3 class="subsection-title" data-i18n="eventsSub2">Різдвяне меню</h3>
           <div class="cards-grid">
-            <article class="card" data-search="різдвяне меню позиція 2">
+            <article class="card" data-search="різдвяне меню свята">
               <img class="card-img" src="kholodetsp.JPG" alt="Позиція 2" data-fallback="xmas" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 2</h4>
-                  <p>Опис позиції для ручного заповнення.</p>
+                  <p>Святкові страви з повагою до давніх рецептів.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">135 DKK</span>
-                  <button type="button" class="add-btn" data-id="xmas-2" data-price="135" data-i18n="addBtn">У кошик</button>
+                  <button type="button" class="add-btn" data-id="evn-2" data-price="135" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
           </div>
         </div>
 
-        <div class="subsection-block" id="xmas-sub-3">
-          <h3 class="subsection-title" data-i18n="xmasSub3">Підрозділ 3</h3>
+        <div class="subsection-block" id="events-sub-3">
+          <h3 class="subsection-title" data-i18n="eventsSub3">Кейтеринг під ключ</h3>
           <div class="cards-grid">
-            <article class="card" data-search="різдвяне меню позиція 3">
+            <article class="card" data-search="кейтеринг під ключ свята">
               <img class="card-img" src="kholodetsp.JPG" alt="Позиція 3" data-fallback="xmas" />
               <div class="card-body">
                 <div>
                   <h4>Позиція 3</h4>
-                  <p>Опис позиції для ручного заповнення.</p>
+                  <p>Готові набори під подію без зайвої метушні на кухні.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">150 DKK</span>
-                  <button type="button" class="add-btn" data-id="xmas-3" data-price="150" data-i18n="addBtn">У кошик</button>
+                  <button type="button" class="add-btn" data-id="evn-3" data-price="150" data-i18n="addBtn">У кошик</button>
                 </div>
               </div>
             </article>
@@ -1131,23 +1131,23 @@
       </div>
     </section>
 
-    <!-- Блок Про нас -->
+    <!-- Блок о кухне и традициях -->
     <section class="about-section" id="aboutSection">
-      <h2 data-i18n="aboutHeading">Про нас</h2>
+      <h2 data-i18n="aboutHeading">Про кухню та традиції</h2>
       <div class="about-grid">
         <p class="about-text" data-i18n="aboutBody">
-          «Харківська Майстерня в Данії» — це домашня кухня, створена з любов’ю до традиційних харківських та українських рецептів. Готуємо зі свіжих продуктів під замовлення: від ситних напівфабрикатів і святкових страв до класичних десертів.
+          Українська кухня — це ціла культура зі своєю історією та тисячами рецептів. Ми зберігаємо основу давніх традиційних страв, дбайливо допрацьовуючи деталі, щоб ви могли не лише смачно поїсти, а й відчути характер справжньої домашньої кухні в Данії.
         </p>
         <div class="about-highlights">
-          <div data-i18n="aboutPoint1">• Свіже приготування під кожне замовлення</div>
-          <div data-i18n="aboutPoint2">• Перевірені домашні рецепти з Харкова</div>
-          <div data-i18n="aboutPoint3">• Індивідуальне узгодження меню та видачі</div>
+          <div data-i18n="aboutPoint1">• На щодень — свіжа домашня їжа у холодильнику</div>
+          <div data-i18n="aboutPoint2">• Для родини — економія часу на користь близьких</div>
+          <div data-i18n="aboutPoint3">• Події та свята — готові меню для будь-якої нагоди</div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Модальное окно корзины -->
+  <!-- Корзина -->
   <div class="modal-backdrop" id="cartModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
       <div class="modal-head">
@@ -1165,7 +1165,7 @@
     </div>
   </div>
 
-  <!-- Футер с годом создания и соцсетями -->
+  <!-- Футер -->
   <footer class="site-footer" id="footerSection">
     <div class="container footer-inner">
       <div>
@@ -1205,31 +1205,31 @@
       ua: {
         docTitle: "Харківська Майстерня в Данії",
         brandName: "Харківська Майстерня в Данії",
-        searchPlaceholder: "Пошук позицій...",
+        searchPlaceholder: "Пошук страв...",
         bannerTag: "1 грудня — 20 грудня",
-        bannerTitle: "Святкове передзамовлення",
-        bannerDesc: "Приймаємо замовлення на домашні напівфабрикати, десерти та різдвяне меню під ключ.",
+        bannerTitle: "Українська домашня кухня в Данії",
+        bannerDesc: "Свіжі страви на щодень, сімейні обіди та святкові меню з духом традиційної української кухні.",
         timerUntilStart: "До старту прийому замовлень (1 грудня):",
         timerUntilEnd: "До завершення прийому замовлень (20 грудня):",
         timerEnded: "Прийом замовлень завершено",
         menuHeading: "Меню",
-        catSemi: "Напівфабрикати",
-        catDesserts: "Десерти",
-        catXmas: "Різдвяне меню під ключ",
-        semiSub1: "Підрозділ 1",
-        semiSub2: "Підрозділ 2",
-        dessertSub1: "Підрозділ 1",
-        dessertSub2: "Підрозділ 2",
-        xmasSub1: "Підрозділ 1",
-        xmasSub2: "Підрозділ 2",
-        xmasSub3: "Підрозділ 3",
+        catEveryday: "На щодень",
+        catFamily: "Для родини",
+        catEvents: "Події та свята",
+        everydaySub1: "Швидка вечеря",
+        everydaySub2: "У холодильник на тиждень",
+        familySub1: "Домашні страви",
+        familySub2: "Солодке до чаю",
+        eventsSub1: "Святковий стіл",
+        eventsSub2: "Різдвяне меню",
+        eventsSub3: "Кейтеринг під ключ",
         addBtn: "У кошик",
-        aboutHeading: "Про нас",
+        aboutHeading: "Про кухню та традиції",
         contactsHeading: "Контакти",
-        aboutBody: "«Харківська Майстерня в Данії» — це домашня кухня, створена з любов’ю до традиційних харківських та українських рецептів. Готуємо зі свіжих продуктів під замовлення: від ситних напівфабрикатів і святкових страв до класичних десертів.",
-        aboutPoint1: "• Свіже приготування під кожне замовлення",
-        aboutPoint2: "• Перевірені домашні рецепти з Харкова",
-        aboutPoint3: "• Індивідуальне узгодження меню та видачі",
+        aboutBody: "Українська кухня — це ціла культура зі своєю історією та тисячами рецептів. Ми зберігаємо основу давніх традиційних страв, дбайливо допрацьовуючи деталі, щоб ви могли не лише смачно поїсти, а й відчути характер справжньої домашньої кухні в Данії.",
+        aboutPoint1: "• На щодень — свіжа домашня їжа у холодильнику",
+        aboutPoint2: "• Для родини — економія часу на користь близьких",
+        aboutPoint3: "• Події та свята — готові меню для будь-якої нагоди",
         cartTitle: "Кошик замовлень",
         cartTotalLabel: "Разом:",
         clearCart: "Очистити кошик",
@@ -1242,29 +1242,29 @@
         brandName: "Kharkiv Værksted i Danmark",
         searchPlaceholder: "Søg efter retter...",
         bannerTag: "1. december — 20. december",
-        bannerTitle: "Juleforudbestilling",
-        bannerDesc: "Vi tager imod bestillinger på hjemmelavede halvfabrikata, desserter og komplet julemenu.",
+        bannerTitle: "Ukrainsk hjemmemad i Danmark",
+        bannerDesc: "Frisklavet mad til hverdagen, familien og festlige begivenheder med ånden fra det ukrainske køkken.",
         timerUntilStart: "Til bestillingen åbner (1. december):",
         timerUntilEnd: "Til bestillingen lukker (20. december):",
         timerEnded: "Bestillingsperioden er afsluttet",
-        menuHeading: "Menu",
-        catSemi: "Halvfabrikata",
-        catDesserts: "Desserter",
-        catXmas: "Julemenu nøglefærdig",
-        semiSub1: "Underkategori 1",
-        semiSub2: "Underkategori 2",
-        dessertSub1: "Underkategori 1",
-        dessertSub2: "Underkategori 2",
-        xmasSub1: "Underkategori 1",
-        xmasSub2: "Underkategori 2",
-        xmasSub3: "Underkategori 3",
+        menuHeading: "Menukort",
+        catEveryday: "Hver dag",
+        catFamily: "Familien",
+        catEvents: "Begivenheder & højtider",
+        everydaySub1: "Hurtig aftensmad",
+        everydaySub2: "Frisk i køleskabet",
+        familySub1: "Hjemmelavede retter",
+        familySub2: "Sødt til kaffen",
+        eventsSub1: "Festbord",
+        eventsSub2: "Julemenu",
+        eventsSub3: "Komplet arrangement",
         addBtn: "Læg i kurv",
-        aboutHeading: "Om os",
+        aboutHeading: "Om køkkenet & traditioner",
         contactsHeading: "Kontakt",
-        aboutBody: "Kharkiv Værksted i Danmark er et hjemmekøkken skabt med kærlighed til traditionelle ukrainske opskrifter fra Kharkiv. Vi laver alt frisk på bestilling – fra mættende halvfabrikata og festretter til klassiske desserter.",
-        aboutPoint1: "• Frisklavet til hver enkelt bestilling",
-        aboutPoint2: "• Autentiske hjemmeopskrifter fra Kharkiv",
-        aboutPoint3: "• Fleksibel aftale om menu og afhentning",
+        aboutBody: "Ukrainsk mad er en hel kultur med sin egen gamle historie og tusindvis af opskrifter. Vi holder fast i strukturen i de ældre traditionsbundne opskrifter, samtidig med at vi forbedrer dem, så du både får god mad og føler ånden i det ukrainske køkken.",
+        aboutPoint1: "• Hver dag — frisk og hjemmelavet i køleskabet",
+        aboutPoint2: "• Familien — mere tid og energi sammen",
+        aboutPoint3: "• Begivenheder & højtider — sammensatte menuer til festen",
         cartTitle: "Indkøbskurv",
         cartTotalLabel: "I alt:",
         clearCart: "Tøm kurv",
