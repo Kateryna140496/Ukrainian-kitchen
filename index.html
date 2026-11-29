@@ -13,7 +13,7 @@
         linear-gradient(180deg, #f7f2ea 0%, #f3ece1 55%, #efe6d8 100%);
 
       --header-bg:
-        linear-gradient(135deg, rgba(246, 236, 224, 0.96) 0%, rgba(248, 218, 226, 0.88) 100%),
+        linear-gradient(135deg, rgba(246, 236, 224, 0.97) 0%, rgba(248, 218, 226, 0.9) 100%),
         #f4ece2;
       --footer-bg:
         linear-gradient(135deg, rgba(244, 232, 220, 0.97) 0%, rgba(246, 212, 222, 0.9) 100%),
@@ -29,7 +29,6 @@
       --surface-solid: #fffcf7;
       --on-wine: #fff8f5;
 
-      --header-height: 82px;
       --radius: 14px;
       --shadow: 0 8px 24px rgba(63, 19, 28, 0.08);
       --shadow-hover: 0 14px 32px rgba(90, 31, 43, 0.18);
@@ -67,8 +66,10 @@
     .container {
       width: 100%;
       max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 16px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 16px;
+      padding-right: 16px;
     }
 
     /* Шапка */
@@ -76,20 +77,19 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      min-height: var(--header-height);
       background: var(--header-bg);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--wine-border);
+      border-bottom: 1.5px solid var(--wine-border);
       box-shadow: 0 4px 18px rgba(90, 31, 43, 0.08);
     }
 
     .header-inner {
-      min-height: var(--header-height);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 8px 0;
+      gap: 16px;
+      padding-top: 10px;
+      padding-bottom: 10px;
       flex-wrap: wrap;
     }
 
@@ -102,8 +102,8 @@
     }
 
     .icon-btn {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 11px;
       border: 1px solid var(--wine);
       background: var(--wine);
@@ -127,20 +127,19 @@
       min-width: 0;
     }
 
-    .logo-frame {
-      position: relative;
-      height: 62px;
-      width: 62px;
-      padding: 4px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #fffdf9, #f5eadc);
-      border: 1.5px solid var(--wine);
-      box-shadow: 0 4px 12px rgba(63, 19, 28, 0.12);
+    /* Крупный логотип без тяжёлой рамки */
+    .logo-slot {
+      width: 112px;
+      height: 112px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover .logo-slot {
+      transform: scale(1.03);
     }
 
     .brand-logo {
@@ -148,63 +147,64 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      border-radius: 9px;
+      border-radius: 50%;
     }
 
     .logo-fallback {
       display: none;
       width: 100%;
       height: 100%;
-      border-radius: 9px;
+      border-radius: 50%;
       background: linear-gradient(135deg, var(--wine) 0%, var(--wine-dark) 100%);
       color: var(--on-wine);
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       text-align: center;
-      line-height: 1;
+      line-height: 1.05;
+      padding: 8px;
     }
 
-    .logo-frame.is-fallback .brand-logo {
+    .logo-slot.is-fallback .brand-logo {
       display: none;
     }
 
-    .logo-frame.is-fallback .logo-fallback {
+    .logo-slot.is-fallback .logo-fallback {
       display: flex;
     }
 
     .logo-mark-text {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.02rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
 
     .logo-mark-sub {
-      font-size: 0.56rem;
-      letter-spacing: 0.08em;
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .brand-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1rem, 1.55vw, 1.32rem);
+      font-size: clamp(1rem, 1.5vw, 1.3rem);
       font-weight: 700;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      line-height: 1.15;
+      line-height: 1.18;
       color: var(--wine-dark);
       white-space: nowrap;
-      transform: scaleX(1.06);
+      transform: scaleX(1.05);
       transform-origin: left center;
     }
 
     .search-wrap {
       position: relative;
-      flex: 0 1 240px;
-      min-width: 150px;
+      flex: 0 1 225px;
+      min-width: 145px;
     }
 
     .search-icon {
@@ -415,20 +415,22 @@
       background: var(--wine-dark);
     }
 
-    /* Основной контент — отделён от шапки */
-    main {
-      padding: 44px 0 48px;
+    /* Основной контент */
+    .main-wrap {
+      padding-top: 24px;
+      padding-bottom: 52px;
     }
 
-    /* Баннер */
+    /* Баннер с явным отступом от шапки */
     .promo-banner {
+      margin-top: 28px;
       background: linear-gradient(125deg, #4b1721 0%, #682432 55%, #3d121a 100%);
       color: var(--on-wine);
       border: 1.5px solid rgba(90, 31, 43, 0.35);
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
-      margin-bottom: 24px;
+      margin-bottom: 26px;
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
@@ -518,7 +520,7 @@
       padding: 24px;
       box-shadow: var(--shadow);
       margin-bottom: 24px;
-      scroll-margin-top: 104px;
+      scroll-margin-top: 145px;
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
     }
 
@@ -591,7 +593,7 @@
 
     .subsection-block {
       margin-top: 22px;
-      scroll-margin-top: 104px;
+      scroll-margin-top: 145px;
     }
 
     .subsection-block:first-of-type {
@@ -841,7 +843,7 @@
       border-top: 1.5px solid var(--wine-border);
       padding: 28px 0;
       margin-top: 32px;
-      scroll-margin-top: 90px;
+      scroll-margin-top: 130px;
       transition: background-color 0.22s ease, border-color 0.22s ease;
     }
 
@@ -893,23 +895,32 @@
       background: var(--wine-dark);
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 980px) {
       .brand-title {
         white-space: normal;
         transform: none;
         letter-spacing: 0.04em;
         font-size: 0.96rem;
       }
+
+      .logo-slot {
+        width: 96px;
+        height: 96px;
+      }
     }
 
     @media (max-width: 768px) {
-      main {
-        padding-top: 34px;
+      .main-wrap {
+        padding-top: 20px;
       }
 
-      .logo-frame {
-        height: 50px;
-        width: 50px;
+      .promo-banner {
+        margin-top: 24px;
+      }
+
+      .logo-slot {
+        width: 86px;
+        height: 86px;
       }
 
       .brand-title {
@@ -988,20 +999,14 @@
         </button>
 
         <a href="#top" class="brand">
-          <span class="logo-frame" id="logoFrame">
+          <span class="logo-slot" id="logoFrame">
             <img id="brandLogo" src="Logo.PNG" alt="Харківська Майстерня в Данії" class="brand-logo" />
             <span class="logo-fallback" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <path d="M7 3v7a3 3 0 0 0 6 0V3" />
-                <path d="M10 10v11" />
-                <path d="M17 3v18" />
-                <path d="M17 3c2.5 0 3 2 3 5v3h-3" />
-              </svg>
               <span class="logo-mark-text">ХМ</span>
-              <span class="logo-mark-sub">DK</span>
+              <span class="logo-mark-sub">Данія</span>
             </span>
           </span>
-          <span id="brandTitle" class="brand-title">Харківська Майстерня в Данії</span>
+          <span id="brandTitle" class="brand-title" data-i18n="brandName">Харківська Майстерня в Данії</span>
         </a>
       </div>
 
@@ -1038,8 +1043,8 @@
     </div>
   </header>
 
-  <main class="container">
-    <!-- Баннер -->
+  <main class="container main-wrap">
+    <!-- Баннер с явным отступом от шапки -->
     <section class="promo-banner" aria-label="Святковий анонс">
       <div class="promo-top">
         <div>
@@ -1086,8 +1091,8 @@
               <img class="card-img" src="mlyntsi.JPG" alt="Позиція 1" data-fallback="semi" />
               <div class="card-body">
                 <div>
-                  <h4>Позиція 1</h4>
-                  <p>Опис страви на щодень для ручного заповнення.</p>
+                  <h4 data-i18n="item1Title">Позиція 1</h4>
+                  <p data-i18n="item1Desc">Опис страви на щодень для ручного заповнення.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">95 DKK</span>
@@ -1105,8 +1110,8 @@
               <img class="card-img" src="mlyntsi.JPG" alt="Позиція 2" data-fallback="semi" />
               <div class="card-body">
                 <div>
-                  <h4>Позиція 2</h4>
-                  <p>Зручні домашні страви, щоб у холодильнику завжди було свіже частування.</p>
+                  <h4 data-i18n="item2Title">Позиція 2</h4>
+                  <p data-i18n="item2Desc">Зручні домашні страви, щоб у холодильнику завжди було свіже частування.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">105 DKK</span>
@@ -1129,8 +1134,8 @@
               <img class="card-img" src="coupletea.JPG" alt="Позиція 1" data-fallback="desserts" />
               <div class="card-body">
                 <div>
-                  <h4>Позиція 1</h4>
-                  <p>Сімейна подача — більше часу для близьких замість стояння біля плити.</p>
+                  <h4 data-i18n="item3Title">Позиція 1</h4>
+                  <p data-i18n="item3Desc">Сімейна подача — більше часу для близьких замість стояння біля плити.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">85 DKK</span>
@@ -1148,8 +1153,8 @@
               <img class="card-img" src="coupletea.JPG" alt="Позиція 2" data-fallback="desserts" />
               <div class="card-body">
                 <div>
-                  <h4>Позиція 2</h4>
-                  <p>Домашні десерти для затишного сімейного вечора.</p>
+                  <h4 data-i18n="item4Title">Позиція 2</h4>
+                  <p data-i18n="item4Desc">Домашні десерти для затишного сімейного вечора.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">95 DKK</span>
@@ -1172,8 +1177,8 @@
               <img class="card-img" src="kholodetsp.JPG" alt="Позиція 1" data-fallback="xmas" />
               <div class="card-body">
                 <div>
-                  <h4>Позиція 1</h4>
-                  <p>Страви для днів народжень, зустрічей гостей та сімейних дат.</p>
+                  <h4 data-i18n="item5Title">Позиція 1</h4>
+                  <p data-i18n="item5Desc">Страви для днів народжень, зустрічей гостей та сімейних дат.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">120 DKK</span>
@@ -1191,8 +1196,8 @@
               <img class="card-img" src="kholodetsp.JPG" alt="Позиція 2" data-fallback="xmas" />
               <div class="card-body">
                 <div>
-                  <h4>Позиція 2</h4>
-                  <p>Святкові страви з повагою до давніх рецептів.</p>
+                  <h4 data-i18n="item6Title">Позиція 2</h4>
+                  <p data-i18n="item6Desc">Святкові страви з повагою до давніх рецептів.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">135 DKK</span>
@@ -1210,8 +1215,8 @@
               <img class="card-img" src="kholodetsp.JPG" alt="Позиція 3" data-fallback="xmas" />
               <div class="card-body">
                 <div>
-                  <h4>Позиція 3</h4>
-                  <p>Готові набори під подію без зайвої метушні на кухні.</p>
+                  <h4 data-i18n="item7Title">Позиція 3</h4>
+                  <p data-i18n="item7Desc">Готові набори під подію без зайвої метушні на кухні.</p>
                 </div>
                 <div class="card-footer">
                   <span class="price">150 DKK</span>
@@ -1321,6 +1326,20 @@
         eventsSub1: "Святковий стіл",
         eventsSub2: "Різдвяне меню",
         eventsSub3: "Кейтеринг під ключ",
+        item1Title: "Позиція 1",
+        item1Desc: "Опис страви на щодень для ручного заповнення.",
+        item2Title: "Позиція 2",
+        item2Desc: "Зручні домашні страви, щоб у холодильнику завжди було свіже частування.",
+        item3Title: "Позиція 1",
+        item3Desc: "Сімейна подача — більше часу для близьких замість стояння біля плити.",
+        item4Title: "Позиція 2",
+        item4Desc: "Домашні десерти для затишного сімейного вечора.",
+        item5Title: "Позиція 1",
+        item5Desc: "Страви для днів народжень, зустрічей гостей та сімейних дат.",
+        item6Title: "Позиція 2",
+        item6Desc: "Святкові страви з повагою до давніх рецептів.",
+        item7Title: "Позиція 3",
+        item7Desc: "Готові набори під подію без зайвої метушні на кухні.",
         addBtn: "У кошик",
         aboutHeading: "Про кухню та традиції",
         contactsHeading: "Контакти",
@@ -1362,6 +1381,20 @@
         eventsSub1: "Festbord",
         eventsSub2: "Julemenu",
         eventsSub3: "Komplet arrangement",
+        item1Title: "Ret 1",
+        item1Desc: "Beskrivelse af hverdagsret til manuel udfyldning.",
+        item2Title: "Ret 2",
+        item2Desc: "Nemme hjemmelavede retter, så der altid er frisk mad i køleskabet.",
+        item3Title: "Ret 1",
+        item3Desc: "Familieanretning — mere tid sammen fremfor ved komfuret.",
+        item4Title: "Ret 2",
+        item4Desc: "Hjemmelavede desserter til en hyggelig aften med familien.",
+        item5Title: "Ret 1",
+        item5Desc: "Retter til fødselsdage, gæster og særlige familiedage.",
+        item6Title: "Ret 2",
+        item6Desc: "Festretter med respekt for gamle opskrifter.",
+        item7Title: "Ret 3",
+        item7Desc: "Færdige menupakker til arrangementet uden stress i køkkenet.",
         addBtn: "Læg i kurv",
         aboutHeading: "Om køkkenet & traditioner",
         contactsHeading: "Kontakt",
