@@ -518,15 +518,19 @@
     .promo-photo-wrap {
       width: 100%;
       border-top: 1px solid rgba(255, 248, 245, 0.18);
-      background: #350f16;
+      background: #2b0c12;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
     }
 
     .promo-photo {
       width: 100%;
       max-height: 540px;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
       display: block;
+      border-radius: 8px;
     }
 
     /* Блоки в body */
@@ -600,13 +604,14 @@
 
     .category-hero {
       width: 100%;
-      height: 240px;
-      object-fit: cover;
+      height: 250px;
+      object-fit: contain;
       border-radius: 12px;
       border: 1px solid var(--wine-border);
       margin-bottom: 20px;
       display: block;
-      background: #eadfce;
+      background: #f3ece1;
+      padding: 6px;
     }
 
     /* Подразделы каталога (как коллекция с отдельными карточками) */
@@ -663,10 +668,11 @@
 
     .card-img {
       width: 100%;
-      height: 165px;
-      object-fit: cover;
+      height: 195px;
+      object-fit: contain;
       display: block;
-      background: #eadfce;
+      background: #f5efe6;
+      padding: 6px;
       border-bottom: 1px solid var(--wine-border);
       flex-shrink: 0;
     }
@@ -1196,10 +1202,10 @@
 
       <div class="promo-photo-wrap">
         <img
-          src="112.jpg"
-          alt="Прайс — Харківське виробництво в Данії"
+          src="banner.jpg"
+          alt="Різдвяне меню — Харківська Майстерня в Данії"
           class="promo-photo"
-          data-fallback="banner"
+          data-fallback="xmas"
         />
       </div>
     </section>
@@ -1216,7 +1222,7 @@
 
       <!-- ВКЛАДКА 1: Напівфабрикати (від солоних до солодких) -->
       <div class="tab-panel" id="tab1">
-        <img class="category-hero" src="mlyntsi.JPG" alt="Напівфабрикати" data-fallback="semi" />
+        <img class="category-hero" src="krug.JPG" alt="Напівфабрикати" data-fallback="semi" />
 
         <div class="catalog-sections">
           <!-- 1. Пельмені -->
@@ -1368,7 +1374,7 @@
               </article>
 
               <article class="card" data-search="напівфабрикати котлета коло курятина">
-                <img class="card-img" src="mlyntsi.JPG" alt="Котлета «Коло» (курятина)" data-fallback="semi" />
+                <img class="card-img" src="krug.JPG" alt="Котлета «Коло» (курятина)" data-fallback="semi" />
                 <div class="card-body">
                   <h4 data-i18n="p_kotleta_circle">Котлета «Коло» (курятина)</h4>
                   <div class="card-footer">
@@ -1379,7 +1385,7 @@
               </article>
 
               <article class="card" data-search="напівфабрикати котлета овал свинина яловичина">
-                <img class="card-img" src="mlyntsi.JPG" alt="Котлета «Овал» (свинина-яловичина)" data-fallback="semi" />
+                <img class="card-img" src="oval.JPG" alt="Котлета «Овал» (свинина-яловичина)" data-fallback="semi" />
                 <div class="card-body">
                   <h4 data-i18n="p_kotleta_oval">Котлета «Овал» (свинина-яловичина)</h4>
                   <div class="card-footer">
@@ -1517,7 +1523,7 @@
 
       <!-- ВКЛАДКА 2: Десерти (окрема картка на кожен вид) -->
       <div class="tab-panel" id="tab2">
-        <img class="category-hero" src="coupletea.JPG" alt="Десерти" data-fallback="desserts" />
+        <img class="category-hero" src="medovik.JPG" alt="Десерти" data-fallback="desserts" />
 
         <div class="catalog-sections">
           <!-- 1. Торти -->
@@ -1525,7 +1531,7 @@
             <h3 class="subsection-title" data-i18n="desTorty">Торти</h3>
             <div class="cards-grid">
               <article class="card" data-search="десерти торти медовик">
-                <img class="card-img" src="coupletea.JPG" alt="Медовик" data-fallback="desserts" />
+                <img class="card-img" src="medovik.JPG" alt="Медовик" data-fallback="desserts" />
                 <div class="card-body">
                   <h4 data-i18n="d_medovyk">Медовик</h4>
                   <div class="card-footer">
@@ -1536,7 +1542,7 @@
               </article>
 
               <article class="card" data-search="десерти торти наполеон">
-                <img class="card-img" src="coupletea.JPG" alt="Наполеон" data-fallback="desserts" />
+                <img class="card-img" src="napoleon.JPG" alt="Наполеон" data-fallback="desserts" />
                 <div class="card-body">
                   <h4 data-i18n="d_napoleon">Наполеон</h4>
                   <div class="card-footer">
@@ -1547,7 +1553,7 @@
               </article>
 
               <article class="card" data-search="десерти торти чізкейк">
-                <img class="card-img" src="coupletea.JPG" alt="Чізкейк" data-fallback="desserts" />
+                <img class="card-img" src="chisecake.JPG" alt="Чізкейк" data-fallback="desserts" />
                 <div class="card-body">
                   <h4 data-i18n="d_cheesecake">Чізкейк</h4>
                   <div class="card-footer">
@@ -1674,7 +1680,7 @@
               </article>
 
               <article class="card" data-search="десерти тістечка крем-брюле">
-                <img class="card-img" src="coupletea.JPG" alt="Крем-брюле" data-fallback="desserts" />
+                <img class="card-img" src="krem-brule.JPG" alt="Крем-брюле" data-fallback="desserts" />
                 <div class="card-body">
                   <h4 data-i18n="d_creme_brulee">Крем-брюле</h4>
                   <div class="card-footer">
@@ -1713,7 +1719,7 @@
             <h3 class="subsection-title" data-i18n="desZefirPeachyvo">Зефір та Печиво</h3>
             <div class="cards-grid">
               <article class="card" data-search="десерти зефір">
-                <img class="card-img" src="coupletea.JPG" alt="Зефір" data-fallback="desserts" />
+                <img class="card-img" src="zefir.PNG" alt="Зефір" data-fallback="desserts" />
                 <div class="card-body">
                   <h4 data-i18n="d_zefir">Зефір</h4>
                   <div class="card-footer">
@@ -1724,7 +1730,7 @@
               </article>
 
               <article class="card" data-search="десерти горішки зі згущеним молоком">
-                <img class="card-img" src="coupletea.JPG" alt="Горішки зі згущеним молоком" data-fallback="desserts" />
+                <img class="card-img" src="oreshki.JPG" alt="Горішки зі згущеним молоком" data-fallback="desserts" />
                 <div class="card-body">
                   <h4 data-i18n="d_horishky">Горішки зі згущеним молоком</h4>
                   <div class="card-footer">
@@ -1735,7 +1741,7 @@
               </article>
 
               <article class="card" data-search="десерти шоколадне печиво з журавлиною">
-                <img class="card-img" src="coupletea.JPG" alt="Шоколадне печиво з журавлиною" data-fallback="desserts" />
+                <img class="card-img" src="cranberrie.JPG" alt="Шоколадне печиво з журавлиною" data-fallback="desserts" />
                 <div class="card-body">
                   <h4 data-i18n="d_choco_cranberry">Шоколадне печиво з журавлиною</h4>
                   <div class="card-footer">
@@ -1823,7 +1829,7 @@
 
       <!-- ВКЛАДКА 3: Різдвяне меню (3 картки в ряд) -->
       <div class="tab-panel" id="tab3">
-        <img class="category-hero" src="kholodetsp.JPG" alt="Різдвяне меню" data-fallback="xmas" />
+        <img class="category-hero" src="banner.jpg" alt="Різдвяне меню" data-fallback="xmas" />
 
         <div class="catalog-sections">
           <div class="subsection-block" id="xmas-grid-block">
@@ -1831,7 +1837,7 @@
             <div class="cards-grid">
               <!-- Картка Меню-S -->
               <article class="card" id="menu-s" data-search="різдвяне меню-s s-4 s-6 s-8 брускета крабовий салат олівʼє голубці курячі стегна профітролі">
-                <img class="card-img" src="kholodetsp.JPG" alt="Меню-S" data-fallback="xmas" />
+                <img class="card-img" src="banner.jpg" alt="Меню-S" data-fallback="xmas" />
                 <div class="card-body">
                   <div>
                     <h4 data-i18n="menuS">Меню-S</h4>
@@ -1857,7 +1863,7 @@
 
               <!-- Картка Меню-M -->
               <article class="card" id="menu-m" data-search="різдвяне меню-m m-4 m-6 m-8 брускета крабовий салат олівʼє вінегрет голубці курячі стегна холодець">
-                <img class="card-img" src="kholodetsp.JPG" alt="Меню-M" data-fallback="xmas" />
+                <img class="card-img" src="banner.jpg" alt="Меню-M" data-fallback="xmas" />
                 <div class="card-body">
                   <div>
                     <h4 data-i18n="menuM">Меню-M</h4>
@@ -1884,7 +1890,7 @@
 
               <!-- Картка Меню-L -->
               <article class="card" id="menu-l" data-search="різдвяне меню-l l-6 l-8 брускета крабовий салат олівʼє вінегрет шуба голубці курячі стегна перці човники холодець профітролі">
-                <img class="card-img" src="kholodetsp.JPG" alt="Меню-L" data-fallback="xmas" />
+                <img class="card-img" src="banner.jpg" alt="Меню-L" data-fallback="xmas" />
                 <div class="card-body">
                   <div>
                     <h4 data-i18n="menuL">Меню-L</h4>
@@ -1896,822 +1902,4 @@
                       <li data-i18n="dishShuba">Салат оселедець під шубою</li>
                       <li data-i18n="dishHolubtsi">Голубці</li>
                       <li data-i18n="dishChickenThighs">Печені курячі стегна</li>
-                      <li data-i18n="dishPeppers">Печені перці «Човники»</li>
-                      <li data-i18n="dishKholodets">Холодець</li>
-                      <li data-i18n="dishProfiteroles">Міні профітролі (порожні)</li>
-                    </ul>
-                  </div>
-                  <div class="card-footer">
-                    <select class="variant-select" id="menuLSelect" aria-label="Варіант Меню-L">
-                      <option value="l-6|2400|varL6">L-6 (6 персон) — 2400 кр</option>
-                      <option value="l-8|3300|varL8">L-8 (8 персон) — 3300 кр</option>
-                    </select>
-                    <button type="button" class="add-btn" data-select-id="menuLSelect" data-i18n="addBtn">У кошик</button>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Блок Про Нас -->
-    <section class="about-section" id="aboutSection">
-      <h2 data-i18n="aboutHeading">Про Нас</h2>
-      <div class="about-grid">
-        <p class="about-text" data-i18n="aboutBody">
-          Українська кухня — це ціла культура зі своєю історією та тисячами рецептів. Ми зберігаємо основу давніх традиційних страв, дбайливо допрацьовуючи деталі, щоб ви могли не лише смачно поїсти, а й відчути характер справжньої домашньої кухні в Данії.
-        </p>
-        <div class="about-highlights">
-          <div data-i18n="aboutPoint1">• Напівфабрикати — свіжа домашня їжа у холодильнику</div>
-          <div data-i18n="aboutPoint2">• Десерти — до святкового столу та затишного чаювання</div>
-          <div data-i18n="aboutPoint3">• Різдвяне меню — готові набори Меню-S, Меню-M та Меню-L</div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Корзина с роллером - / 1 / + -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
-      <div class="modal-head">
-        <span id="cartModalTitle" data-i18n="cartTitle">Кошик замовлень</span>
-        <button type="button" class="close-icon-btn" id="closeCartBtn">✕</button>
-      </div>
-      <div class="cart-items" id="cartItems"></div>
-      <div class="cart-total">
-        <span data-i18n="cartTotalLabel">Разом:</span>
-        <span id="cartTotal">0 DKK</span>
-      </div>
-
-      <div class="order-fields">
-        <input type="text" class="order-input" id="customerName" placeholder="Ваше ім'я та телефон / контакти" />
-        <input type="text" class="order-input" id="customerNote" placeholder="Коментар до замовлення (дата, побажання)" />
-      </div>
-
-      <div class="cart-actions">
-        <button type="button" class="add-btn" id="checkoutBtn" style="flex: 1;" data-i18n="checkoutBtn">
-          Оформити замовлення
-        </button>
-        <button type="button" class="secondary-btn" id="clearCartBtn" data-i18n="clearCart">
-          Очистити
-        </button>
-      </div>
-      <div class="order-status" id="orderStatus"></div>
-    </div>
-  </div>
-
-  <!-- Футер -->
-  <footer class="site-footer" id="footerSection">
-    <div class="container footer-inner">
-      <div>
-        <div class="footer-brand" data-i18n="brandName">Харківська Майстерня в Данії</div>
-        <div class="footer-copy" data-i18n="footerCopy">© 2026 Харківська Майстерня в Данії • Всі права захищено</div>
-      </div>
-
-      <div class="socials">
-        <a class="social-link" href="https://www.instagram.com/kharkiv_danmark?cnvx=aW81ZjE5Ymt0aTUw&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-          </svg>
-          <span>Instagram</span>
-        </a>
-
-        <a class="social-link" href="https://www.facebook.com/share/1E3oAoqz6Q/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
-          </svg>
-          <span>Facebook</span>
-        </a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const I18N = {
-      ua: {
-        docTitle: "Харківська Майстерня в Данії",
-        brandName: "Харківська Майстерня в Данії",
-        searchPlaceholder: "Пошук страв...",
-        bannerTag: "1 грудня — 20 грудня",
-        bannerTitle: "Українська домашня кухня в Данії",
-        bannerDesc: "Свіжі страви на щодень, сімейні обіди та святкові меню з духом традиційної української кухні.",
-        timerUntilStart: "До старту прийому замовлень (1 грудня):",
-        timerUntilEnd: "До завершення прийому замовлень (20 грудня):",
-        timerEnded: "Прийом замовлень завершено",
-        menuHeading: "Меню",
-        catSemi: "Напівфабрикати",
-        catDesserts: "Десерти",
-        catXmas: "Різдвяне меню",
-
-        // Підрозділи Напівфабрикати
-        semiPelmeni: "Пельмені",
-        semiVarenyky: "Вареники",
-        semiKotlety: "Котлети / Наґетси",
-        semiHolubtsiPertsi: "Голубці та Перці",
-        semiMlyntsiSyrnyky: "Млинці та Сирники",
-
-        // Товари Напівфабрикати
-        p_pelmeni_chicken: "Пельмені з куркою",
-        pr_pelmeni_chicken: "105 кр/кг",
-        p_pelmeni_pork: "Пельмені зі свининою",
-        pr_pelmeni_pork: "100 кр/кг",
-        p_pelmeni_beef: "Пельмені з яловичиною",
-        pr_pelmeni_beef: "135 кр/кг",
-        p_pelmeni_mix: "Пельмені зі свининою та яловичиною",
-        pr_pelmeni_mix: "115 кр/кг",
-        p_pelmeni_kids_chicken: "Пельмені дитячі — зелені з куркою",
-        pr_pelmeni_kids_chicken: "110 кр/кг",
-        p_pelmeni_kids_turkey: "Пельмені дитячі — зелені з індичкою",
-        pr_pelmeni_kids_turkey: "140 кр/кг",
-
-        p_varen_potato: "Вареники з картоплею",
-        pr_varen_potato: "95 кр/кг",
-        p_varen_potato_mush: "Вареники з картоплею та грибами",
-        pr_varen_potato_mush: "100 кр/кг",
-        p_varen_cabbage: "Вареники з капустою",
-        pr_varen_cabbage: "85 кр/кг",
-        p_varen_sauerkraut: "Вареники з квашеною капустою",
-        pr_varen_sauerkraut: "85 кр/кг",
-        p_varen_cabbage_potato: "Вареники з капустою та картоплею",
-        pr_varen_cabbage_potato: "100 кр/кг",
-
-        p_kotleta_triangle: "Котлета «Трикутник» (свинина)",
-        pr_kotleta_triangle: "180 кр/кг",
-        p_kotleta_circle: "Котлета «Коло» (курятина)",
-        pr_kotleta_circle: "180 кр/кг",
-        p_kotleta_oval: "Котлета «Овал» (свинина-яловичина)",
-        pr_kotleta_oval: "210 кр/кг",
-        p_kotleta_fish: "Котлета «Рибка» (індичка)",
-        pr_kotleta_fish: "250 кр/кг",
-        p_nuggets_chicken: "Наґетси курячі",
-        pr_nuggets_chicken: "200 кр/кг",
-
-        p_holubtsi: "Голубці",
-        pr_holubtsi: "150 кр/кг",
-        p_peppers_boats: "Фаршировані перці «Човники»",
-        pr_peppers_boats: "40 кр/шт",
-
-        p_mlyntsi_plain: "Млинці порожні",
-        pr_mlyntsi_plain: "90 кр/кг",
-        p_mlyntsi_meat: "Млинці з мʼясом",
-        pr_mlyntsi_meat: "130 кр/кг",
-        p_mlyntsi_chicken: "Млинці з куркою",
-        pr_mlyntsi_chicken: "120 кр/кг",
-        p_mlyntsi_chicken_mush: "Млинці з куркою та грибами",
-        pr_mlyntsi_chicken_mush: "130 кр/кг",
-        p_mlyntsi_sweet_cheese: "Млинці з сиром солодкі",
-        pr_mlyntsi_sweet_cheese: "130 кр/кг",
-        p_syrnyky: "Сирники",
-        pr_syrnyky: "160 кр/кг",
-
-        // Підрозділи Десерти
-        desTorty: "Торти",
-        desTistechka: "Тістечка",
-        desZefirPeachyvo: "Зефір та Печиво",
-        desYahodySolodoshchi: "Ягоди та Солодощі",
-
-        // Товари Десерти
-        d_medovyk: "Медовик",
-        pr_medovyk: "200 кр/кг",
-        d_napoleon: "Наполеон",
-        pr_napoleon: "220 кр/кг",
-        d_cheesecake: "Чізкейк",
-        pr_cheesecake: "350 кр/кг",
-        d_spartak: "Спартак",
-        pr_spartak: "270 кр/кг",
-        d_snickers: "Снікерс",
-        pr_snickers: "380 кр/кг",
-        d_ptashyne: "Пташине молоко",
-        pr_ptashyne: "350 кр/кг",
-        d_biskvit_cheese: "Бісквітний торт з крем-чізом",
-        pr_biskvit_cheese: "300 кр/кг",
-        d_waffle_cake: "Вафельний торт зі згущеним молоком",
-        pr_waffle_cake: "150 кр/кг",
-
-        d_trubochka: "Трубочка зі згущеним молоком",
-        pr_trubochka: "200 кр/кг",
-        d_eclair_cond: "Еклер зі згущеним молоком",
-        pr_eclair_cond: "25 кр/шт",
-        d_eclair_custard: "Еклер з заварним кремом",
-        pr_eclair_custard: "25 кр/шт",
-        d_kartoplya: "Картопля Premium",
-        pr_kartoplya: "25 кр/шт",
-        d_persyk: "Тістечко «Персик»",
-        pr_persyk: "30 кр/шт",
-        d_creme_brulee: "Крем-брюле",
-        pr_creme_brulee: "260 кр/кг",
-        d_panna_cotta: "Панна-котта",
-        pr_panna_cotta: "240 кр/кг",
-        d_orange_choco: "Апельсин в шоколаді",
-        pr_orange_choco: "250 кр/кг",
-
-        d_zefir: "Зефір",
-        pr_zefir: "18 кр/шт",
-        d_horishky: "Горішки зі згущеним молоком",
-        pr_horishky: "160 кр/коробка (25 шт.)",
-        d_choco_cranberry: "Шоколадне печиво з журавлиною",
-        pr_choco_cranberry: "15 кр/шт",
-        d_ginger_cookie: "Імбирне печиво",
-        pr_ginger_cookie: "100 кр/8–10 шт.",
-        d_meringue: "Безе",
-        pr_meringue: "40 кр/100 гр.",
-
-        d_strawberry_choco: "Полуниця в шоколаді",
-        pr_strawberry_choco: "160 кр/300 гр.",
-        d_korpus_malina: "Корпусна малина",
-        pr_korpus_malina: "50 кр/шт",
-        d_korpus_ozhyna: "Корпусна ожина",
-        pr_korpus_ozhyna: "50 кр/шт",
-        d_korpus_lymon: "Корпусний лимончик",
-        pr_korpus_lymon: "15 кр/шт",
-
-        // Різдвяне меню
-        menuS: "Меню-S",
-        menuM: "Меню-M",
-        menuL: "Меню-L",
-        dishBruschetta: "Брускета з печеним перцем",
-        dishCrabSalad: "Крабовий салат",
-        dishOlivier: "Салат Олівʼє",
-        dishVinaigrette: "Салат Вінегрет",
-        dishShuba: "Салат оселедець під шубою",
-        dishHolubtsi: "Голубці",
-        dishChickenThighs: "Печені курячі стегна",
-        dishPeppers: "Печені перці «Човники»",
-        dishKholodets: "Холодець",
-        dishProfiteroles: "Міні профітролі (порожні)",
-        varS4: "S-4 (4 персони) — 1000 кр",
-        varS6: "S-6 (6 персон) — 1500 кр",
-        varS8: "S-8 (8 персон) — 2000 кр",
-        varM4: "M-4 (4 персони) — 1200 кр",
-        varM6: "M-6 (6 персон) — 1800 кр",
-        varM8: "M-8 (8 персон) — 2400 кр",
-        varL6: "L-6 (6 персон) — 2400 кр",
-        varL8: "L-8 (8 персон) — 3300 кр",
-
-        addBtn: "У кошик",
-        aboutHeading: "Про Нас",
-        contactsHeading: "Контакти",
-        aboutBody: "Українська кухня — це ціла культура зі своєю історією та тисячами рецептів. Ми зберігаємо основу давніх традиційних страв, дбайливо допрацьовуючи деталі, щоб ви могли не лише смачно поїсти, а й відчути характер справжньої домашньої кухні в Данії.",
-        aboutPoint1: "• Напівфабрикати — свіжа домашня їжа у холодильнику",
-        aboutPoint2: "• Десерти — до святкового столу та затишного чаювання",
-        aboutPoint3: "• Різдвяне меню — готові набори Меню-S, Меню-M та Меню-L",
-        cartTitle: "Кошик замовлень",
-        cartTotalLabel: "Разом:",
-        checkoutBtn: "Оформити замовлення",
-        clearCart: "Очистити",
-        cartEmpty: "Кошик порожній",
-        namePlaceholder: "Ваше ім'я та телефон / контакти",
-        notePlaceholder: "Коментар до замовлення (дата, побажання)",
-        needItemsMsg: "Спочатку додайте страви у кошик.",
-        needContactMsg: "Вкажіть ім'я або контакти для зв'язку.",
-        orderSentMsg: "Замовлення сформовано! Зв'яжемося для підтвердження деталей.",
-        footerCopy: "© 2026 Харківська Майстерня в Данії • Всі права захищено"
-      },
-      dk: {
-        docTitle: "Kharkiv Værksted i Danmark",
-        brandName: "Kharkiv Værksted i Danmark",
-        searchPlaceholder: "Søg efter retter...",
-        bannerTag: "1. december — 20. december",
-        bannerTitle: "Ukrainsk hjemmemad i Danmark",
-        bannerDesc: "Frisklavet mad til hverdagen, familien og festlige begivenheder med ånden fra det ukrainske køkken.",
-        timerUntilStart: "Til bestillingen åbner (1. december):",
-        timerUntilEnd: "Til bestillingen lukker (20. december):",
-        timerEnded: "Bestillingsperioden er afsluttet",
-        menuHeading: "Menukort",
-        catSemi: "Halvfabrikata",
-        catDesserts: "Desserter",
-        catXmas: "Julemenu",
-
-        // Підрозділи Напівфабрикати
-        semiPelmeni: "Pelmeni",
-        semiVarenyky: "Varenyky",
-        semiKotlety: "Frikadeller / Nuggets",
-        semiHolubtsiPertsi: "Fyldte kålruller & peberfrugter",
-        semiMlyntsiSyrnyky: "Pandekager & Syrnyky",
-
-        // Товари Напівфабрикати
-        p_pelmeni_chicken: "Pelmeni med kylling",
-        pr_pelmeni_chicken: "105 kr/kg",
-        p_pelmeni_pork: "Pelmeni med svinekød",
-        pr_pelmeni_pork: "100 kr/kg",
-        p_pelmeni_beef: "Pelmeni med oksekød",
-        pr_pelmeni_beef: "135 kr/kg",
-        p_pelmeni_mix: "Pelmeni med svine- og oksekød",
-        pr_pelmeni_mix: "115 kr/kg",
-        p_pelmeni_kids_chicken: "Børnepelmeni — grønne med kylling",
-        pr_pelmeni_kids_chicken: "110 kr/kg",
-        p_pelmeni_kids_turkey: "Børnepelmeni — grønne med kalkun",
-        pr_pelmeni_kids_turkey: "140 kr/kg",
-
-        p_varen_potato: "Varenyky med kartoffel",
-        pr_varen_potato: "95 kr/kg",
-        p_varen_potato_mush: "Varenyky med kartoffel og svampe",
-        pr_varen_potato_mush: "100 kr/kg",
-        p_varen_cabbage: "Varenyky med hvidkål",
-        pr_varen_cabbage: "85 kr/kg",
-        p_varen_sauerkraut: "Varenyky med surkål",
-        pr_varen_sauerkraut: "85 kr/kg",
-        p_varen_cabbage_potato: "Varenyky med kål og kartoffel",
-        pr_varen_cabbage_potato: "100 kr/kg",
-
-        p_kotleta_triangle: "Frikadelle «Trekant» (svinekød)",
-        pr_kotleta_triangle: "180 kr/kg",
-        p_kotleta_circle: "Frikadelle «Cirkel» (kylling)",
-        pr_kotleta_circle: "180 kr/kg",
-        p_kotleta_oval: "Frikadelle «Oval» (svine-/oksekød)",
-        pr_kotleta_oval: "210 kr/kg",
-        p_kotleta_fish: "Frikadelle «Fisk» (kalkun)",
-        pr_kotleta_fish: "250 kr/kg",
-        p_nuggets_chicken: "Kyllingenuggets",
-        pr_nuggets_chicken: "200 kr/kg",
-
-        p_holubtsi: "Fyldte kålruller (Holubtsi)",
-        pr_holubtsi: "150 kr/kg",
-        p_peppers_boats: "Fyldte peberfrugter «Både»",
-        pr_peppers_boats: "40 kr/stk",
-
-        p_mlyntsi_plain: "Pandekager uden fyld",
-        pr_mlyntsi_plain: "90 kr/kg",
-        p_mlyntsi_meat: "Pandekager med kød",
-        pr_mlyntsi_meat: "130 kr/kg",
-        p_mlyntsi_chicken: "Pandekager med kylling",
-        pr_mlyntsi_chicken: "120 kr/kg",
-        p_mlyntsi_chicken_mush: "Pandekager med kylling og svampe",
-        pr_mlyntsi_chicken_mush: "130 kr/kg",
-        p_mlyntsi_sweet_cheese: "Søde pandekager med hytteost",
-        pr_mlyntsi_sweet_cheese: "130 kr/kg",
-        p_syrnyky: "Syrnyky (ostepandekager)",
-        pr_syrnyky: "160 kr/kg",
-
-        // Підрозділи Десерти
-        desTorty: "Kager",
-        desTistechka: "Konditorkager",
-        desZefirPeachyvo: "Zefir & Småkager",
-        desYahodySolodoshchi: "Bær & Søde sager",
-
-        // Товари Десерти
-        d_medovyk: "Honningkage (Medovyk)",
-        pr_medovyk: "200 kr/kg",
-        d_napoleon: "Napoleonskage",
-        pr_napoleon: "220 kr/kg",
-        d_cheesecake: "Cheesecake",
-        pr_cheesecake: "350 kr/kg",
-        d_spartak: "Spartak-kage",
-        pr_spartak: "270 kr/kg",
-        d_snickers: "Snickers-kage",
-        pr_snickers: "380 kr/kg",
-        d_ptashyne: "Fuglemælk-kage (Ptashyne moloko)",
-        pr_ptashyne: "350 kr/kg",
-        d_biskvit_cheese: "Lagkage med flødeostcreme",
-        pr_biskvit_cheese: "300 kr/kg",
-        d_waffle_cake: "Vaffelkage med kondenseret mælk",
-        pr_waffle_cake: "150 kr/kg",
-
-        d_trubochka: "Vaffelrør med kondenseret mælk",
-        pr_trubochka: "200 kr/kg",
-        d_eclair_cond: "Eclair med kondenseret mælk",
-        pr_eclair_cond: "25 kr/stk",
-        d_eclair_custard: "Eclair med vaniljecreme",
-        pr_eclair_custard: "25 kr/stk",
-        d_kartoplya: "Kartoffelkage Premium",
-        pr_kartoplya: "25 kr/stk",
-        d_persyk: "Ferskenkage «Persyk»",
-        pr_persyk: "30 kr/stk",
-        d_creme_brulee: "Crème brûlée",
-        pr_creme_brulee: "260 kr/kg",
-        d_panna_cotta: "Panna cotta",
-        pr_panna_cotta: "240 kr/kg",
-        d_orange_choco: "Appelsin i chokolade",
-        pr_orange_choco: "250 kr/kg",
-
-        d_zefir: "Zefir (skumfidus)",
-        pr_zefir: "18 kr/stk",
-        d_horishky: "Valnøddekager med kondenseret mælk",
-        pr_horishky: "160 kr/æske (25 stk.)",
-        d_choco_cranberry: "Chokoladesmåkage med tranebær",
-        pr_choco_cranberry: "15 kr/stk",
-        d_ginger_cookie: "Ingefærsmåkager",
-        pr_ginger_cookie: "100 kr/8–10 stk.",
-        d_meringue: "Marengs",
-        pr_meringue: "40 kr/100 g.",
-
-        d_strawberry_choco: "Jordbær i chokolade",
-        pr_strawberry_choco: "160 kr/300 g.",
-        d_korpus_malina: "Hindbær skal-dessert",
-        pr_korpus_malina: "50 kr/stk",
-        d_korpus_ozhyna: "Brombær skal-dessert",
-        pr_korpus_ozhyna: "50 kr/stk",
-        d_korpus_lymon: "Citron skal-dessert",
-        pr_korpus_lymon: "15 kr/stk",
-
-        // Різдвяне меню
-        menuS: "Menu-S",
-        menuM: "Menu-M",
-        menuL: "Menu-L",
-        dishBruschetta: "Bruschetta med bagt peberfrugt",
-        dishCrabSalad: "Krabbesalat",
-        dishOlivier: "Oliviersalat",
-        dishVinaigrette: "Vinaigrettesalat",
-        dishShuba: "Sild i pels (Shuba-salat)",
-        dishHolubtsi: "Fyldte kålruller",
-        dishChickenThighs: "Bagte kyllingelår",
-        dishPeppers: "Bagte peberfrugter «Både»",
-        dishKholodets: "Kødsylte (Kholodets)",
-        dishProfiteroles: "Mini-profiteroler (tomme)",
-        varS4: "S-4 (4 personer) — 1000 kr",
-        varS6: "S-6 (6 personer) — 1500 kr",
-        varS8: "S-8 (8 personer) — 2000 kr",
-        varM4: "M-4 (4 personer) — 1200 kr",
-        varM6: "M-6 (6 personer) — 1800 kr",
-        varM8: "M-8 (8 personer) — 2400 kr",
-        varL6: "L-6 (6 personer) — 2400 kr",
-        varL8: "L-8 (8 personer) — 3300 kr",
-
-        addBtn: "Læg i kurv",
-        aboutHeading: "Om os",
-        contactsHeading: "Kontakt",
-        aboutBody: "Ukrainsk mad er en hel kultur med sin egen gamle historie og tusindvis af opskrifter. Vi holder fast i strukturen i de ældre traditionsbundne opskrifter, samtidig med at vi forbedrer dem, så du både får god mad og føler ånden i det ukrainske køkken.",
-        aboutPoint1: "• Halvfabrikata — frisk og hjemmelavet i køleskabet",
-        aboutPoint2: "• Desserter — til festbordet og hyggelige stunder",
-        aboutPoint3: "• Julemenu — sammensatte menuer Menu-S, Menu-M og Menu-L",
-        cartTitle: "Indkøbskurv",
-        cartTotalLabel: "I alt:",
-        checkoutBtn: "Send bestilling",
-        clearCart: "Tøm kurv",
-        cartEmpty: "Kurven er tom",
-        namePlaceholder: "Dit navn og telefon / kontakt",
-        notePlaceholder: "Kommentar til bestillingen (dato, ønsker)",
-        needItemsMsg: "Læg først retter i kurven.",
-        needContactMsg: "Angiv navn eller kontaktinfo.",
-        orderSentMsg: "Bestillingen er oprettet! Vi kontakter dig for at bekræfte detaljerne.",
-        footerCopy: "© 2026 Kharkiv Værksted i Danmark • Alle rettigheder forbeholdes"
-      }
-    };
-
-    let currentLang = "ua";
-    let cart = [];
-
-    const logoFrame = document.getElementById("logoFrame");
-    const brandLogo = document.getElementById("brandLogo");
-    if (brandLogo && logoFrame) {
-      brandLogo.addEventListener("error", () => {
-        logoFrame.classList.add("is-fallback");
-      });
-    }
-
-    const FALLBACKS = {
-      banner:
-        "data:image/svg+xml;utf8," +
-        encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
-            <rect width="1200" height="420" fill="#efe4d4"/>
-            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5a1f2b" font-family="sans-serif" font-size="22">112.jpg</text>
-          </svg>`
-        ),
-      semi:
-        "data:image/svg+xml;utf8," +
-        encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
-            <rect width="600" height="360" fill="#efe4d4"/>
-            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">mlyntsi.JPG</text>
-          </svg>`
-        ),
-      desserts:
-        "data:image/svg+xml;utf8," +
-        encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
-            <rect width="600" height="360" fill="#f3e6e9"/>
-            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">coupletea.JPG</text>
-          </svg>`
-        ),
-      xmas:
-        "data:image/svg+xml;utf8," +
-        encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
-            <rect width="600" height="360" fill="#e8efe6"/>
-            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">kholodetsp.JPG</text>
-          </svg>`
-        )
-    };
-
-    document.querySelectorAll("img[data-fallback]").forEach((img) => {
-      img.addEventListener("error", () => {
-        const key = img.dataset.fallback;
-        const fb = FALLBACKS[key];
-        if (fb && img.src !== fb) {
-          img.src = fb;
-        }
-      });
-    });
-
-    function toggleTab(tabId, forceOpen = false) {
-      const targetPanel = document.getElementById(tabId);
-      const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
-      if (!targetPanel || !targetBtn) return;
-
-      const isAlreadyOpen = targetPanel.classList.contains("active");
-
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-expanded", "false");
-      });
-      document.querySelectorAll(".tab-panel").forEach((p) => {
-        p.classList.remove("active");
-      });
-
-      if (!isAlreadyOpen || forceOpen) {
-        targetBtn.classList.add("active");
-        targetBtn.setAttribute("aria-expanded", "true");
-        targetPanel.classList.add("active");
-      }
-    }
-
-    function updateSelectLabels(dict) {
-      document.querySelectorAll("select.variant-select option").forEach((opt) => {
-        const parts = opt.value.split("|");
-        const labelKey = parts[2];
-        if (labelKey && dict[labelKey]) {
-          opt.textContent = dict[labelKey];
-        }
-      });
-    }
-
-    function applyLanguage(lang) {
-      currentLang = I18N[lang] ? lang : "ua";
-      const dict = I18N[currentLang];
-      document.title = dict.docTitle;
-      document.documentElement.lang = currentLang === "ua" ? "uk" : "da";
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
-          el.textContent = dict[key];
-        }
-      });
-
-      updateSelectLabels(dict);
-
-      const searchInput = document.getElementById("searchInput");
-      if (searchInput) searchInput.placeholder = dict.searchPlaceholder;
-
-      const nameInput = document.getElementById("customerName");
-      if (nameInput) nameInput.placeholder = dict.namePlaceholder;
-
-      const noteInput = document.getElementById("customerNote");
-      if (noteInput) noteInput.placeholder = dict.notePlaceholder;
-
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === currentLang);
-      });
-
-      updateTimer();
-      renderCart();
-    }
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => toggleTab(btn.dataset.tab, false));
-    });
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      let firstMatchedPanelId = null;
-
-      document.querySelectorAll(".card").forEach((card) => {
-        const hay = (card.dataset.search + " " + card.textContent).toLowerCase();
-        const matched = !q || hay.includes(q);
-        card.style.display = matched ? "" : "none";
-        if (q && matched && !firstMatchedPanelId) {
-          const panel = card.closest(".tab-panel");
-          if (panel) firstMatchedPanelId = panel.id;
-        }
-      });
-
-      document.querySelectorAll(".subsection-block").forEach((block) => {
-        const cards = Array.from(block.querySelectorAll(".card"));
-        if (cards.length > 0) {
-          const anyVisible = cards.some((c) => c.style.display !== "none");
-          block.style.display = anyVisible ? "" : "none";
-        }
-      });
-
-      if (q && firstMatchedPanelId) {
-        toggleTab(firstMatchedPanelId, true);
-      }
-    });
-
-    const drawer = document.getElementById("navDrawer");
-    const backdrop = document.getElementById("drawerBackdrop");
-
-    function toggleDrawer(open) {
-      drawer.classList.toggle("open", open);
-      backdrop.classList.toggle("open", open);
-    }
-
-    document.getElementById("openDrawerBtn").addEventListener("click", () => toggleDrawer(true));
-    document.getElementById("closeDrawerBtn").addEventListener("click", () => toggleDrawer(false));
-    backdrop.addEventListener("click", () => toggleDrawer(false));
-
-    document.querySelectorAll(".drawer-jump").forEach((link) => {
-      link.addEventListener("click", (e) => {
-        const tabId = link.dataset.tab;
-        const href = link.getAttribute("href");
-        if (tabId) {
-          toggleTab(tabId, true);
-        }
-        toggleDrawer(false);
-        if (href && href.startsWith("#")) {
-          const target = document.querySelector(href);
-          if (target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: "smooth" });
-          }
-        }
-      });
-    });
-
-    const cartModal = document.getElementById("cartModal");
-    const orderStatus = document.getElementById("orderStatus");
-
-    function getCartItemTitle(item) {
-      const dict = I18N[currentLang];
-      if (item.titleKey && dict[item.titleKey]) {
-        const unit = item.unitKey && dict[item.unitKey] ? ` (${dict[item.unitKey]})` : "";
-        return `${dict[item.titleKey]}${unit}`;
-      }
-      return item.fallbackTitle || item.id;
-    }
-
-    function renderCart() {
-      const dict = I18N[currentLang];
-      const countEl = document.getElementById("cartCount");
-      const itemsEl = document.getElementById("cartItems");
-      const totalEl = document.getElementById("cartTotal");
-
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      countEl.textContent = totalQty;
-      totalEl.textContent = `${totalPrice} DKK`;
-
-      if (cart.length === 0) {
-        itemsEl.innerHTML = `<div class="cart-row">${dict.cartEmpty}</div>`;
-        return;
-      }
-
-      itemsEl.innerHTML = cart
-        .map((item, idx) => {
-          const displayTitle = getCartItemTitle(item);
-          return `
-            <div class="cart-row">
-              <div class="cart-item-info">
-                <span class="cart-item-title">${displayTitle}</span>
-                <div class="cart-item-sub">${item.price * item.qty} DKK</div>
-              </div>
-              <div class="qty-stepper" role="group" aria-label="Кількість">
-                <button type="button" class="qty-btn" data-action="dec" data-index="${idx}" aria-label="Зменшити">−</button>
-                <span class="qty-value">${item.qty}</span>
-                <button type="button" class="qty-btn" data-action="inc" data-index="${idx}" aria-label="Збільшити">+</button>
-              </div>
-            </div>`;
-        })
-        .join("");
-
-      itemsEl.querySelectorAll(".qty-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.index);
-          const action = btn.dataset.action;
-          if (!cart[idx]) return;
-
-          if (action === "inc") {
-            cart[idx].qty += 1;
-          } else if (action === "dec") {
-            cart[idx].qty -= 1;
-            if (cart[idx].qty <= 0) {
-              cart.splice(idx, 1);
-            }
-          }
-          renderCart();
-        });
-      });
-    }
-
-    function addToCart({ id, titleKey, unitKey = "", fallbackTitle = "", price }) {
-      orderStatus.textContent = "";
-      const existing = cart.find((x) => x.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id, titleKey, unitKey, fallbackTitle, price, qty: 1 });
-      }
-      renderCart();
-    }
-
-    document.querySelectorAll(".add-btn[data-id]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        addToCart({
-          id: btn.dataset.id,
-          titleKey: btn.dataset.titleKey,
-          unitKey: btn.dataset.unitKey || "",
-          fallbackTitle: btn.dataset.id,
-          price: Number(btn.dataset.price) || 0
-        });
-      });
-    });
-
-    document.querySelectorAll(".add-btn[data-select-id]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const selectEl = document.getElementById(btn.dataset.selectId);
-        if (!selectEl) return;
-        const [variantId, rawPrice, labelKey] = selectEl.value.split("|");
-        addToCart({
-          id: `${btn.dataset.selectId}-${variantId}`,
-          titleKey: labelKey,
-          unitKey: "",
-          fallbackTitle: selectEl.options[selectEl.selectedIndex].text,
-          price: Number(rawPrice) || 0
-        });
-      });
-    });
-
-    document.getElementById("checkoutBtn").addEventListener("click", () => {
-      const dict = I18N[currentLang];
-      const nameVal = document.getElementById("customerName").value.trim();
-
-      if (cart.length === 0) {
-        orderStatus.textContent = dict.needItemsMsg;
-        return;
-      }
-      if (!nameVal) {
-        orderStatus.textContent = dict.needContactMsg;
-        return;
-      }
-
-      orderStatus.textContent = dict.orderSentMsg;
-      cart = [];
-      renderCart();
-    });
-
-    document.getElementById("openCartBtn").addEventListener("click", () => {
-      orderStatus.textContent = "";
-      renderCart();
-      cartModal.classList.add("open");
-    });
-
-    document.getElementById("closeCartBtn").addEventListener("click", () => {
-      cartModal.classList.remove("open");
-    });
-
-    cartModal.addEventListener("click", (e) => {
-      if (e.target === cartModal) cartModal.classList.remove("open");
-    });
-
-    document.getElementById("clearCartBtn").addEventListener("click", () => {
-      orderStatus.textContent = "";
-      cart = [];
-      renderCart();
-    });
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-    });
-
-    const START_DATE = new Date("2026-12-01T00:00:00").getTime();
-    const END_DATE = new Date("2026-12-20T23:59:59").getTime();
-
-    function formatDiff(ms) {
-      const safe = Math.max(0, ms);
-      const days = String(Math.floor(safe / 86400000)).padStart(2, "0");
-      const hours = String(Math.floor((safe % 86400000) / 3600000)).padStart(2, "0");
-      const mins = String(Math.floor((safe % 3600000) / 60000)).padStart(2, "0");
-      const secs = String(Math.floor((safe % 60000) / 1000)).padStart(2, "0");
-      return `${days}d ${hours}:${mins}:${secs}`;
-    }
-
-    function updateTimer() {
-      const now = Date.now();
-      const dict = I18N[currentLang];
-      const labelEl = document.getElementById("timerLabel");
-      const boxEl = document.getElementById("countdownTimer");
-
-      if (now < START_DATE) {
-        labelEl.textContent = dict.timerUntilStart;
-        boxEl.textContent = formatDiff(START_DATE - now);
-      } else if (now <= END_DATE) {
-        labelEl.textContent = dict.timerUntilEnd;
-        boxEl.textContent = formatDiff(END_DATE - now);
-      } else {
-        labelEl.textContent = dict.timerEnded;
-        boxEl.textContent = "00d 00:00:00";
-      }
-    }
-
-    updateTimer();
-    setInterval(updateTimer, 1000);
-    applyLanguage("ua");
-  </script>
-</body>
-</html>
+                      <li data-i18n="dishPeppers">Печені
