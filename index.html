@@ -145,7 +145,7 @@
     .brand-logo {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       display: block;
       border-radius: 50%;
     }
@@ -517,20 +517,18 @@
 
     .promo-photo-wrap {
       width: 100%;
+      height: clamp(240px, 42vw, 480px);
       border-top: 1px solid rgba(255, 248, 245, 0.18);
       background: #2b0c12;
-      padding: 12px;
-      display: flex;
-      justify-content: center;
+      overflow: hidden;
     }
 
     .promo-photo {
       width: 100%;
-      max-height: 540px;
-      object-fit: contain;
+      height: 100%;
+      object-fit: cover;
       object-position: center;
       display: block;
-      border-radius: 8px;
     }
 
     /* Блоки в body */
@@ -602,16 +600,22 @@
       display: block;
     }
 
-    .category-hero {
+    .category-hero-wrap {
       width: 100%;
-      height: 250px;
-      object-fit: contain;
+      height: 260px;
       border-radius: 12px;
       border: 1px solid var(--wine-border);
       margin-bottom: 20px;
-      display: block;
+      overflow: hidden;
       background: #f3ece1;
-      padding: 6px;
+    }
+
+    .category-hero {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
     }
 
     .catalog-sections {
@@ -665,15 +669,21 @@
       box-shadow: 0 10px 24px rgba(90, 31, 43, 0.16), 0 0 0 2px var(--wine-soft);
     }
 
-    .card-img {
+    .card-img-wrap {
       width: 100%;
-      height: 195px;
-      object-fit: contain;
-      display: block;
+      height: 205px;
+      overflow: hidden;
       background: #f5efe6;
-      padding: 6px;
       border-bottom: 1px solid var(--wine-border);
       flex-shrink: 0;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
     }
 
     .card-body {
@@ -1221,7 +1231,9 @@
 
       <!-- ВКЛАДКА 1: Напівфабрикати -->
       <div class="tab-panel" id="tab1">
-        <img class="category-hero" src="pelmeni.JPG" alt="Напівфабрикати" data-fallback="semi" />
+        <div class="category-hero-wrap">
+          <img class="category-hero" src="Pelmeni.JPG" alt="Напівфабрикати" data-fallback="semi" />
+        </div>
 
         <div class="catalog-sections">
           <!-- 1. Пельмені -->
@@ -1229,7 +1241,9 @@
             <h3 class="subsection-title" data-i18n="semiPelmeni">Пельмені</h3>
             <div class="cards-grid">
               <article class="card" data-search="напівфабрикати пельмені з куркою">
-                <img class="card-img" src="pelmeni.JPG" alt="Пельмені з куркою" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="Pelmeni.JPG" alt="Пельмені з куркою" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_pelmeni_chicken">Пельмені з куркою</h4>
                   <div class="card-footer">
@@ -1240,7 +1254,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати пельмені зі свининою">
-                <img class="card-img" src="pelmeni.JPG" alt="Пельмені зі свининою" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6630.JPG" alt="Пельмені зі свининою" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_pelmeni_pork">Пельмені зі свининою</h4>
                   <div class="card-footer">
@@ -1251,7 +1267,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати пельмені з яловичиною">
-                <img class="card-img" src="pelmeni.JPG" alt="Пельмені з яловичиною" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6538.JPG" alt="Пельмені з яловичиною" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_pelmeni_beef">Пельмені з яловичиною</h4>
                   <div class="card-footer">
@@ -1262,7 +1280,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати пельмені зі свининою та яловичиною">
-                <img class="card-img" src="pelmeni.JPG" alt="Пельмені зі свининою та яловичиною" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_5417.JPG" alt="Пельмені зі свининою та яловичиною" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_pelmeni_mix">Пельмені зі свининою та яловичиною</h4>
                   <div class="card-footer">
@@ -1273,7 +1293,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати пельмені дитячі зелені з куркою">
-                <img class="card-img" src="kids_pelmeni.JPG" alt="Пельмені дитячі — зелені з куркою" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="kids_pelmeni.JPG" alt="Пельмені дитячі — зелені з куркою" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_pelmeni_kids_chicken">Пельмені дитячі — зелені з куркою</h4>
                   <div class="card-footer">
@@ -1284,7 +1306,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати пельмені дитячі зелені з індичкою">
-                <img class="card-img" src="kids_pelmeni.JPG" alt="Пельмені дитячі — зелені з індичкою" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="kids_pelmeni.JPG" alt="Пельмені дитячі — зелені з індичкою" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_pelmeni_kids_turkey">Пельмені дитячі — зелені з індичкою</h4>
                   <div class="card-footer">
@@ -1301,7 +1325,9 @@
             <h3 class="subsection-title" data-i18n="semiVarenyky">Вареники</h3>
             <div class="cards-grid">
               <article class="card" data-search="напівфабрикати вареники з картоплею">
-                <img class="card-img" src="kartoshka.JPG" alt="Вареники з картоплею" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="Vareniki.JPG" alt="Вареники з картоплею" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_varen_potato">Вареники з картоплею</h4>
                   <div class="card-footer">
@@ -1312,7 +1338,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати вареники з картоплею та грибами">
-                <img class="card-img" src="kartoshka.JPG" alt="Вареники з картоплею та грибами" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="kartoshka.JPG" alt="Вареники з картоплею та грибами" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_varen_potato_mush">Вареники з картоплею та грибами</h4>
                   <div class="card-footer">
@@ -1323,7 +1351,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати вареники з капустою">
-                <img class="card-img" src="kapusta.JPG" alt="Вареники з капустою" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="kapusta.JPG" alt="Вареники з капустою" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_varen_cabbage">Вареники з капустою</h4>
                   <div class="card-footer">
@@ -1334,7 +1364,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати вареники з квашеною капустою">
-                <img class="card-img" src="kapusta.JPG" alt="Вареники з квашеною капустою" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6630.JPG" alt="Вареники з квашеною капустою" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_varen_sauerkraut">Вареники з квашеною капустою</h4>
                   <div class="card-footer">
@@ -1345,7 +1377,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати вареники з капустою та картоплею">
-                <img class="card-img" src="kapusta.JPG" alt="Вареники з капустою та картоплею" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6538.JPG" alt="Вареники з капустою та картоплею" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_varen_cabbage_potato">Вареники з капустою та картоплею</h4>
                   <div class="card-footer">
@@ -1362,7 +1396,9 @@
             <h3 class="subsection-title" data-i18n="semiKotlety">Котлети / Наґетси</h3>
             <div class="cards-grid">
               <article class="card" data-search="напівфабрикати котлета трикутник свинина">
-                <img class="card-img" src="kotleta.JPG" alt="Котлета «Трикутник» (свинина)" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="kotleta.JPG" alt="Котлета «Трикутник» (свинина)" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_kotleta_triangle">Котлета «Трикутник» (свинина)</h4>
                   <div class="card-footer">
@@ -1373,7 +1409,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати котлета коло курятина">
-                <img class="card-img" src="krug.JPG" alt="Котлета «Коло» (курятина)" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="krug.JPG" alt="Котлета «Коло» (курятина)" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_kotleta_circle">Котлета «Коло» (курятина)</h4>
                   <div class="card-footer">
@@ -1384,7 +1422,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати котлета овал свинина яловичина">
-                <img class="card-img" src="oval.JPG" alt="Котлета «Овал» (свинина-яловичина)" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="oval.JPG" alt="Котлета «Овал» (свинина-яловичина)" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_kotleta_oval">Котлета «Овал» (свинина-яловичина)</h4>
                   <div class="card-footer">
@@ -1395,7 +1435,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати котлета рибка індичка">
-                <img class="card-img" src="rybka.JPG" alt="Котлета «Рибка» (індичка)" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="rybka.JPG" alt="Котлета «Рибка» (індичка)" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_kotleta_fish">Котлета «Рибка» (індичка)</h4>
                   <div class="card-footer">
@@ -1406,7 +1448,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати наґетси курячі">
-                <img class="card-img" src="kotleta.JPG" alt="Наґетси курячі" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_5417.JPG" alt="Наґетси курячі" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_nuggets_chicken">Наґетси курячі</h4>
                   <div class="card-footer">
@@ -1423,7 +1467,9 @@
             <h3 class="subsection-title" data-i18n="semiHolubtsiPertsi">Голубці та Перці</h3>
             <div class="cards-grid">
               <article class="card" data-search="напівфабрикати голубці">
-                <img class="card-img" src="golubtsi.JPG" alt="Голубці" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="golubtsi.JPG" alt="Голубці" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_holubtsi">Голубці</h4>
                   <div class="card-footer">
@@ -1434,7 +1480,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати фаршировані перці човники">
-                <img class="card-img" src="golubtsi.JPG" alt="Фаршировані перці «Човники»" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6630.JPG" alt="Фаршировані перці «Човники»" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_peppers_boats">Фаршировані перці «Човники»</h4>
                   <div class="card-footer">
@@ -1451,7 +1499,9 @@
             <h3 class="subsection-title" data-i18n="semiMlyntsiSyrnyky">Млинці та Сирники</h3>
             <div class="cards-grid">
               <article class="card" data-search="напівфабрикати млинці порожні">
-                <img class="card-img" src="mlyntsi.JPG" alt="Млинці порожні" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="mlyntsi.JPG" alt="Млинці порожні" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_mlyntsi_plain">Млинці порожні</h4>
                   <div class="card-footer">
@@ -1462,7 +1512,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати млинці з мʼясом">
-                <img class="card-img" src="mlyntsi.JPG" alt="Млинці з мʼясом" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6538.JPG" alt="Млинці з мʼясом" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_mlyntsi_meat">Млинці з мʼясом</h4>
                   <div class="card-footer">
@@ -1473,7 +1525,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати млинці з куркою">
-                <img class="card-img" src="mlyntsi.JPG" alt="Млинці з куркою" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_5417.JPG" alt="Млинці з куркою" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_mlyntsi_chicken">Млинці з куркою</h4>
                   <div class="card-footer">
@@ -1484,7 +1538,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати млинці з куркою та грибами">
-                <img class="card-img" src="mlyntsi.JPG" alt="Млинці з куркою та грибами" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6630.JPG" alt="Млинці з куркою та грибами" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_mlyntsi_chicken_mush">Млинці з куркою та грибами</h4>
                   <div class="card-footer">
@@ -1495,7 +1551,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати млинці з сиром солодкі">
-                <img class="card-img" src="mlyntsi.JPG" alt="Млинці з сиром солодкі" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6538.JPG" alt="Млинці з сиром солодкі" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_mlyntsi_sweet_cheese">Млинці з сиром солодкі</h4>
                   <div class="card-footer">
@@ -1506,7 +1564,9 @@
               </article>
 
               <article class="card" data-search="напівфабрикати сирники">
-                <img class="card-img" src="mlyntsi.JPG" alt="Сирники" data-fallback="semi" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_5417.JPG" alt="Сирники" data-fallback="semi" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="p_syrnyky">Сирники</h4>
                   <div class="card-footer">
@@ -1522,7 +1582,9 @@
 
       <!-- ВКЛАДКА 2: Десерти -->
       <div class="tab-panel" id="tab2">
-        <img class="category-hero" src="medovik.JPG" alt="Десерти" data-fallback="desserts" />
+        <div class="category-hero-wrap">
+          <img class="category-hero" src="medovik.JPG" alt="Десерти" data-fallback="desserts" />
+        </div>
 
         <div class="catalog-sections">
           <!-- 1. Торти -->
@@ -1530,7 +1592,9 @@
             <h3 class="subsection-title" data-i18n="desTorty">Торти</h3>
             <div class="cards-grid">
               <article class="card" data-search="десерти торти медовик">
-                <img class="card-img" src="medovik.JPG" alt="Медовик" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="medovik.JPG" alt="Медовик" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_medovyk">Медовик</h4>
                   <div class="card-footer">
@@ -1541,7 +1605,9 @@
               </article>
 
               <article class="card" data-search="десерти торти наполеон">
-                <img class="card-img" src="napoleon.JPG" alt="Наполеон" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="napoleon.JPG" alt="Наполеон" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_napoleon">Наполеон</h4>
                   <div class="card-footer">
@@ -1552,7 +1618,9 @@
               </article>
 
               <article class="card" data-search="десерти торти чізкейк">
-                <img class="card-img" src="chisecake.JPG" alt="Чізкейк" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="chisecake.JPG" alt="Чізкейк" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_cheesecake">Чізкейк</h4>
                   <div class="card-footer">
@@ -1563,7 +1631,9 @@
               </article>
 
               <article class="card" data-search="десерти торти спартак">
-                <img class="card-img" src="coupletea.JPG" alt="Спартак" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="coupletea.JPG" alt="Спартак" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_spartak">Спартак</h4>
                   <div class="card-footer">
@@ -1574,7 +1644,9 @@
               </article>
 
               <article class="card" data-search="десерти торти снікерс">
-                <img class="card-img" src="coupletea.JPG" alt="Снікерс" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6630.JPG" alt="Снікерс" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_snickers">Снікерс</h4>
                   <div class="card-footer">
@@ -1585,7 +1657,9 @@
               </article>
 
               <article class="card" data-search="десерти торти пташине молоко">
-                <img class="card-img" src="coupletea.JPG" alt="Пташине молоко" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6538.JPG" alt="Пташине молоко" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_ptashyne">Пташине молоко</h4>
                   <div class="card-footer">
@@ -1596,7 +1670,9 @@
               </article>
 
               <article class="card" data-search="десерти торти бісквітний торт з крем-чізом">
-                <img class="card-img" src="coupletea.JPG" alt="Бісквітний торт з крем-чізом" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_5417.JPG" alt="Бісквітний торт з крем-чізом" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_biskvit_cheese">Бісквітний торт з крем-чізом</h4>
                   <div class="card-footer">
@@ -1607,7 +1683,9 @@
               </article>
 
               <article class="card" data-search="десерти торти вафельний торт зі згущеним молоком">
-                <img class="card-img" src="coupletea.JPG" alt="Вафельний торт зі згущеним молоком" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="coupletea.JPG" alt="Вафельний торт зі згущеним молоком" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_waffle_cake">Вафельний торт зі згущеним молоком</h4>
                   <div class="card-footer">
@@ -1624,7 +1702,9 @@
             <h3 class="subsection-title" data-i18n="desTistechka">Тістечка</h3>
             <div class="cards-grid">
               <article class="card" data-search="десерти тістечка трубочка зі згущеним молоком">
-                <img class="card-img" src="coupletea.JPG" alt="Трубочка зі згущеним молоком" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="coupletea.JPG" alt="Трубочка зі згущеним молоком" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_trubochka">Трубочка зі згущеним молоком</h4>
                   <div class="card-footer">
@@ -1635,7 +1715,9 @@
               </article>
 
               <article class="card" data-search="десерти тістечка еклер зі згущеним молоком">
-                <img class="card-img" src="coupletea.JPG" alt="Еклер зі згущеним молоком" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6630.JPG" alt="Еклер зі згущеним молоком" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_eclair_cond">Еклер зі згущеним молоком</h4>
                   <div class="card-footer">
@@ -1646,7 +1728,9 @@
               </article>
 
               <article class="card" data-search="десерти тістечка еклер з заварним кремом">
-                <img class="card-img" src="coupletea.JPG" alt="Еклер з заварним кремом" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6538.JPG" alt="Еклер з заварним кремом" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_eclair_custard">Еклер з заварним кремом</h4>
                   <div class="card-footer">
@@ -1657,7 +1741,9 @@
               </article>
 
               <article class="card" data-search="десерти тістечка картопля premium">
-                <img class="card-img" src="coupletea.JPG" alt="Картопля Premium" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_5417.JPG" alt="Картопля Premium" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_kartoplya">Картопля Premium</h4>
                   <div class="card-footer">
@@ -1668,7 +1754,9 @@
               </article>
 
               <article class="card" data-search="десерти тістечко персик">
-                <img class="card-img" src="persik.JPG" alt="Тістечко «Персик»" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="persik.JPG" alt="Тістечко «Персик»" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_persyk">Тістечко «Персик»</h4>
                   <div class="card-footer">
@@ -1679,7 +1767,9 @@
               </article>
 
               <article class="card" data-search="десерти тістечка крем-брюле">
-                <img class="card-img" src="krem-brule.JPG" alt="Крем-брюле" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="krem-brule.JPG" alt="Крем-брюле" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_creme_brulee">Крем-брюле</h4>
                   <div class="card-footer">
@@ -1690,7 +1780,9 @@
               </article>
 
               <article class="card" data-search="десерти тістечка панна-котта">
-                <img class="card-img" src="pannakotta.JPG" alt="Панна-котта" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="pannakotta.JPG" alt="Панна-котта" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_panna_cotta">Панна-котта</h4>
                   <div class="card-footer">
@@ -1701,7 +1793,9 @@
               </article>
 
               <article class="card" data-search="десерти тістечка апельсин в шоколаді">
-                <img class="card-img" src="coupletea.JPG" alt="Апельсин в шоколаді" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="coupletea.JPG" alt="Апельсин в шоколаді" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_orange_choco">Апельсин в шоколаді</h4>
                   <div class="card-footer">
@@ -1718,7 +1812,9 @@
             <h3 class="subsection-title" data-i18n="desZefirPeachyvo">Зефір та Печиво</h3>
             <div class="cards-grid">
               <article class="card" data-search="десерти зефір">
-                <img class="card-img" src="zefir.PNG" alt="Зефір" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="zefir.PNG" alt="Зефір" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_zefir">Зефір</h4>
                   <div class="card-footer">
@@ -1729,7 +1825,9 @@
               </article>
 
               <article class="card" data-search="десерти горішки зі згущеним молоком">
-                <img class="card-img" src="oreshki.JPG" alt="Горішки зі згущеним молоком" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="oreshki.JPG" alt="Горішки зі згущеним молоком" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_horishky">Горішки зі згущеним молоком</h4>
                   <div class="card-footer">
@@ -1740,7 +1838,9 @@
               </article>
 
               <article class="card" data-search="десерти шоколадне печиво з журавлиною">
-                <img class="card-img" src="cranberrie.JPG" alt="Шоколадне печиво з журавлиною" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="cranberrie.JPG" alt="Шоколадне печиво з журавлиною" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_choco_cranberry">Шоколадне печиво з журавлиною</h4>
                   <div class="card-footer">
@@ -1751,7 +1851,9 @@
               </article>
 
               <article class="card" data-search="десерти імбирне печиво">
-                <img class="card-img" src="coupletea.JPG" alt="Імбирне печиво" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6630.JPG" alt="Імбирне печиво" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_ginger_cookie">Імбирне печиво</h4>
                   <div class="card-footer">
@@ -1762,7 +1864,9 @@
               </article>
 
               <article class="card" data-search="десерти безе">
-                <img class="card-img" src="coupletea.JPG" alt="Безе" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6538.JPG" alt="Безе" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_meringue">Безе</h4>
                   <div class="card-footer">
@@ -1779,7 +1883,9 @@
             <h3 class="subsection-title" data-i18n="desYahodySolodoshchi">Ягоди та Солодощі</h3>
             <div class="cards-grid">
               <article class="card" data-search="десерти полуниця в шоколаді">
-                <img class="card-img" src="berries.JPG" alt="Полуниця в шоколаді" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="berries.JPG" alt="Полуниця в шоколаді" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_strawberry_choco">Полуниця в шоколаді</h4>
                   <div class="card-footer">
@@ -1790,7 +1896,9 @@
               </article>
 
               <article class="card" data-search="десерти корпусна малина">
-                <img class="card-img" src="berries.JPG" alt="Корпусна малина" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_5417.JPG" alt="Корпусна малина" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_korpus_malina">Корпусна малина</h4>
                   <div class="card-footer">
@@ -1801,7 +1909,9 @@
               </article>
 
               <article class="card" data-search="десерти корпусна ожина">
-                <img class="card-img" src="berries.JPG" alt="Корпусна ожина" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="coupletea.JPG" alt="Корпусна ожина" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_korpus_ozhyna">Корпусна ожина</h4>
                   <div class="card-footer">
@@ -1812,7 +1922,9 @@
               </article>
 
               <article class="card" data-search="десерти корпусний лимончик">
-                <img class="card-img" src="berries.JPG" alt="Корпусний лимончик" data-fallback="desserts" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="IMG_6630.JPG" alt="Корпусний лимончик" data-fallback="desserts" />
+                </div>
                 <div class="card-body">
                   <h4 data-i18n="d_korpus_lymon">Корпусний лимончик</h4>
                   <div class="card-footer">
@@ -1828,7 +1940,9 @@
 
       <!-- ВКЛАДКА 3: Різдвяне меню -->
       <div class="tab-panel" id="tab3">
-        <img class="category-hero" src="banner.JPG" alt="Різдвяне меню" data-fallback="xmas" />
+        <div class="category-hero-wrap">
+          <img class="category-hero" src="banner.JPG" alt="Різдвяне меню" data-fallback="xmas" />
+        </div>
 
         <div class="catalog-sections">
           <div class="subsection-block" id="xmas-grid-block">
@@ -1836,7 +1950,9 @@
             <div class="cards-grid">
               <!-- Картка Меню-S -->
               <article class="card" id="menu-s" data-search="різдвяне меню-s s-4 s-6 s-8 брускета крабовий салат олівʼє голубці курячі стегна профітролі">
-                <img class="card-img" src="xmas-S.JPG" alt="Меню-S" data-fallback="xmas" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="xmas-S.JPG" alt="Меню-S" data-fallback="xmas" />
+                </div>
                 <div class="card-body">
                   <div>
                     <h4 data-i18n="menuS">Меню-S</h4>
@@ -1862,7 +1978,9 @@
 
               <!-- Картка Меню-M -->
               <article class="card" id="menu-m" data-search="різдвяне меню-m m-4 m-6 m-8 брускета крабовий салат олівʼє вінегрет голубці курячі стегна холодець">
-                <img class="card-img" src="xmas-M.JPG" alt="Меню-M" data-fallback="xmas" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="xmas-M.JPG" alt="Меню-M" data-fallback="xmas" />
+                </div>
                 <div class="card-body">
                   <div>
                     <h4 data-i18n="menuM">Меню-M</h4>
@@ -1889,7 +2007,9 @@
 
               <!-- Картка Меню-L -->
               <article class="card" id="menu-l" data-search="різдвяне меню-l l-6 l-8 брускета крабовий салат олівʼє вінегрет шуба голубці курячі стегна перці човники холодець профітролі">
-                <img class="card-img" src="xmas-L.JPG" alt="Меню-L" data-fallback="xmas" />
+                <div class="card-img-wrap">
+                  <img class="card-img" src="xmas-L.JPG" alt="Меню-L" data-fallback="xmas" />
+                </div>
                 <div class="card-body">
                   <div>
                     <h4 data-i18n="menuL">Меню-L</h4>
@@ -2362,33 +2482,82 @@
       semi:
         "data:image/svg+xml;utf8," +
         encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
-            <rect width="600" height="360" fill="#efe4d4"/>
-            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">pelmeni.JPG</text>
+          `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+            <rect width="800" height="450" fill="#efe4d4"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5a1f2b" font-family="sans-serif" font-size="22">Напівфабрикати</text>
           </svg>`
         ),
       desserts:
         "data:image/svg+xml;utf8," +
         encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
-            <rect width="600" height="360" fill="#f3e6e9"/>
-            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#684f54" font-family="sans-serif" font-size="18">medovik.JPG</text>
+          `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+            <rect width="800" height="450" fill="#f3e6e9"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5a1f2b" font-family="sans-serif" font-size="22">Десерти</text>
           </svg>`
         ),
       xmas:
         "data:image/svg+xml;utf8," +
         encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
-            <rect width="1200" height="420" fill="#efe4d4"/>
-            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5a1f2b" font-family="sans-serif" font-size="22">banner.JPG</text>
+          `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
+            <rect width="1200" height="500" fill="#4b1721"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#fff8f5" font-family="sans-serif" font-size="26">Різдвяне меню</text>
           </svg>`
         )
     };
 
+    function capitalizeFirst(str) {
+      return str ? str.charAt(0).toUpperCase() + str.slice(1) : str;
+    }
+
+    function buildCandidateUrls(rawSrc) {
+      const clean = (rawSrc || "").trim();
+      if (!clean || clean.startsWith("data:")) return [];
+
+      const dotIdx = clean.lastIndexOf(".");
+      const base = dotIdx > 0 ? clean.slice(0, dotIdx) : clean;
+      const ext = dotIdx > 0 ? clean.slice(dotIdx + 1) : "";
+      const extVariants = ext
+        ? Array.from(new Set([ext, ext.toLowerCase(), ext.toUpperCase(), "jpg", "JPG", "jpeg", "JPEG", "png", "PNG"]))
+        : [""];
+
+      const nameVariants = Array.from(
+        new Set(
+          extVariants.flatMap((e) => {
+            const suffix = e ? `.${e}` : "";
+            return [
+              `${base}${suffix}`,
+              `${capitalizeFirst(base)}${suffix}`,
+              `${base.toLowerCase()}${suffix}`,
+              `${base.toUpperCase()}${suffix}`
+            ];
+          })
+        )
+      );
+
+      const folders = ["", "img/", "images/", "assets/"];
+      const result = [];
+      for (const folder of folders) {
+        for (const name of nameVariants) {
+          const candidate = `${folder}${name}`;
+          if (candidate !== clean && !result.includes(candidate)) {
+            result.push(candidate);
+          }
+        }
+      }
+      return result;
+    }
+
     document.querySelectorAll("img[data-fallback]").forEach((img) => {
+      const initialSrc = img.getAttribute("src") || "";
+      const candidates = buildCandidateUrls(initialSrc);
+      let step = 0;
+
       img.addEventListener("error", () => {
-        const key = img.dataset.fallback;
-        const fb = FALLBACKS[key];
+        if (step < candidates.length) {
+          img.src = candidates[step++];
+          return;
+        }
+        const fb = FALLBACKS[img.dataset.fallback];
         if (fb && img.src !== fb) {
           img.src = fb;
         }
