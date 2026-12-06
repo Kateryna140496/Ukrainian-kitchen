@@ -799,15 +799,21 @@
     /* Блок Про Нас */
     .about-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.45fr 1fr;
       gap: 20px;
       align-items: stretch;
     }
 
-    .about-text {
-      margin: 0;
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       color: var(--ink);
       font-size: 0.98rem;
+    }
+
+    .about-text {
+      margin: 0;
     }
 
     .about-highlights {
@@ -1194,7 +1200,7 @@
           </span>
           <span class="brand-text-wrap">
             <span id="brandTitle" class="brand-title" data-i18n="brandName">Харківська Майстерня в Данії</span>
-            <span id="headerLocation" class="brand-location" data-i18n="locationLabel">Вайле, 7100</span>
+            <span id="headerLocation" class="brand-location" data-i18n="locationLabel">7100, Вайле</span>
           </span>
         </a>
       </div>
@@ -2085,13 +2091,27 @@
     <section class="about-section" id="aboutSection">
       <h2 data-i18n="aboutHeading">Про Нас</h2>
       <div class="about-grid">
-        <p class="about-text" data-i18n="aboutBody">
-          Домашня українська кухня та випічка у Вайле (7100). Ми зберігаємо традиційні рецепти з Харкова та дбайливо готуємо страви для щоденного столу, свят і затишних зустрічей у Данії. Замовлення приймаємо через Instagram та Facebook.
-        </p>
+        <div class="about-copy">
+          <p class="about-text" data-i18n="aboutP1">
+            Моя маленька домашня справа народилася з любові до знайомих з дитинства смаків, домашньої кухні та бажання дарувати людям частинку того самого тепла, яке ми відчуваємо за сімейним столом.
+          </p>
+          <p class="about-text" data-i18n="aboutP2">
+            Я готую домашні напівфабрикати — пельмені, вареники та млинці.
+          </p>
+          <p class="about-text" data-i18n="aboutP3">
+            А для тих, хто любить солоденьке, у мене є домашня випічка та десерти: торти «Медовик» та «Наполеон», тістечко «Картопля», тістечко «Персик», корпусні десерти, ніжний зефір та улюблені багатьма горішки зі згущеним молоком. 🍰
+          </p>
+          <p class="about-text" data-i18n="aboutP4">
+            Я готую все вручну, невеликими партіями та з увагою до кожного замовлення. Мені важливо, щоб моя їжа була не просто гарною, а такою, щоб після першого шматочка хотілося сказати: «Ось це справді по-домашньому!» 🥰
+          </p>
+          <p class="about-text" data-i18n="aboutP5">
+            Тож якщо вам хочеться смачної домашньої їжі, десертів до сімейного чаювання або просто скучили за знайомими смаками — буду рада нагодувати вас та вашу родину. ❤️
+          </p>
+        </div>
         <div class="about-highlights">
-          <div data-i18n="aboutPoint1">• Локація: Вайле, 7100</div>
+          <div data-i18n="aboutPoint1">• Локація: 7100, Вайле</div>
           <div data-i18n="aboutPoint2">• Замовлення через Instagram та Facebook</div>
-          <div data-i18n="aboutPoint3">• Домашні напівфабрикати, десерти та святкові меню</div>
+          <div data-i18n="aboutPoint3">• Ручна робота невеликими партіями</div>
         </div>
       </div>
     </section>
@@ -2125,6 +2145,26 @@
       </div>
       <div class="order-status" id="orderStatus"></div>
       <div class="order-summary-box" id="orderSummaryBox"></div>
+      <div class="cart-actions" id="socialSendActions" style="display: none; margin-top: 10px;">
+        <a
+          class="social-link"
+          style="flex: 1; justify-content: center;"
+          href="https://www.instagram.com/kharkiv_danmark?cnvx=aW81ZjE5Ymt0aTUw&utm_source=qr"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Instagram</span>
+        </a>
+        <a
+          class="social-link"
+          style="flex: 1; justify-content: center;"
+          href="https://www.facebook.com/share/1E3oAoqz6Q/?mibextid=wwXIfr"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Facebook</span>
+        </a>
+      </div>
     </div>
   </div>
 
@@ -2133,7 +2173,7 @@
     <div class="container footer-inner">
       <div>
         <div class="footer-brand" data-i18n="brandName">Харківська Майстерня в Данії</div>
-        <div class="footer-location" data-i18n="locationLabel">Вайле, 7100</div>
+        <div class="footer-location" data-i18n="locationLabel">7100, Вайле</div>
         <div class="footer-copy" data-i18n="footerCopy">© 2026 Харківська Майстерня в Данії • Всі права захищено</div>
       </div>
 
@@ -2162,7 +2202,7 @@
       ua: {
         docTitle: "Харківська Майстерня в Данії",
         brandName: "Харківська Майстерня в Данії",
-        locationLabel: "Вайле, 7100",
+        locationLabel: "7100, Вайле",
         searchPlaceholder: "Пошук страв...",
         bannerTag: "1 грудня — 20 грудня",
         bannerTitle: "Українська домашня кухня в Данії",
@@ -2318,10 +2358,14 @@
         addBtn: "У кошик",
         aboutHeading: "Про Нас",
         contactsHeading: "Контакти",
-        aboutBody: "Домашня українська кухня та випічка у Вайле (7100). Ми зберігаємо традиційні рецепти з Харкова та дбайливо готуємо страви для щоденного столу, свят і затишних зустрічей у Данії. Замовлення приймаємо через Instagram та Facebook.",
-        aboutPoint1: "• Локація: Вайле, 7100",
+        aboutP1: "Моя маленька домашня справа народилася з любові до знайомих з дитинства смаків, домашньої кухні та бажання дарувати людям частинку того самого тепла, яке ми відчуваємо за сімейним столом.",
+        aboutP2: "Я готую домашні напівфабрикати — пельмені, вареники та млинці.",
+        aboutP3: "А для тих, хто любить солоденьке, у мене є домашня випічка та десерти: торти «Медовик» та «Наполеон», тістечко «Картопля», тістечко «Персик», корпусні десерти, ніжний зефір та улюблені багатьма горішки зі згущеним молоком. 🍰",
+        aboutP4: "Я готую все вручну, невеликими партіями та з увагою до кожного замовлення. Мені важливо, щоб моя їжа була не просто гарною, а такою, щоб після першого шматочка хотілося сказати: «Ось це справді по-домашньому!» 🥰",
+        aboutP5: "Тож якщо вам хочеться смачної домашньої їжі, десертів до сімейного чаювання або просто скучили за знайомими смаками — буду рада нагодувати вас та вашу родину. ❤️",
+        aboutPoint1: "• Локація: 7100, Вайле",
         aboutPoint2: "• Замовлення через Instagram та Facebook",
-        aboutPoint3: "• Домашні напівфабрикати, десерти та святкові меню",
+        aboutPoint3: "• Ручна робота невеликими партіями",
         cartTitle: "Кошик замовлень",
         cartTotalLabel: "Разом:",
         checkoutBtn: "Оформити замовлення",
@@ -2331,8 +2375,8 @@
         notePlaceholder: "Коментар до замовлення (дата, побажання)",
         needItemsMsg: "Спочатку додайте страви у кошик.",
         needContactMsg: "Вкажіть ім'я або контакти для зв'язку.",
-        orderSentMsg: "Замовлення сформовано! Скопіюйте текст нижче та надішліть в Instagram або Facebook.",
-        orderHeader: "Замовлення (Вайле, 7100):",
+        orderSentMsg: "Замовлення скопійовано! Відкрийте Instagram або Facebook нижче та вставте повідомлення.",
+        orderHeader: "Замовлення (7100, Вайле):",
         orderContactLine: "Контакти:",
         orderNoteLine: "Коментар:",
         orderNoNote: "немає",
@@ -2342,7 +2386,7 @@
       dk: {
         docTitle: "Kharkiv Værksted i Danmark",
         brandName: "Kharkiv Værksted i Danmark",
-        locationLabel: "Vejle, 7100",
+        locationLabel: "7100, Vejle",
         searchPlaceholder: "Søg efter retter...",
         bannerTag: "1. december — 20. december",
         bannerTitle: "Ukrainsk hjemmemad i Danmark",
@@ -2498,10 +2542,14 @@
         addBtn: "Læg i kurv",
         aboutHeading: "Om os",
         contactsHeading: "Kontakt",
-        aboutBody: "Hjemmelavet ukrainsk mad og bagværk i Vejle (7100). Vi bevarer traditionelle opskrifter fra Kharkiv og laver mad med omtanke til hverdag, højtider og hyggelige stunder i Danmark. Bestilling sker via Instagram og Facebook.",
-        aboutPoint1: "• Lokation: Vejle, 7100",
+        aboutP1: "Mit lille hjemmekøkken opstod ud af kærlighed til barndommens velkendte smage, hjemmelavet mad og ønsket om at give mennesker en bid af den varme, vi mærker omkring familiebordet.",
+        aboutP2: "Jeg laver hjemmelavede halvfabrikata — pelmeni, varenyky og pandekager.",
+        aboutP3: "Og til dem, der elsker noget sødt, har jeg hjemmebag og desserter: lagkagerne «Medovyk» og «Napoleon», kagen «Kartoffel», «Fersken»-kage, skal-desserter, blød zefir og de manges favorit — valnøddekager med kondenseret mælk. 🍰",
+        aboutP4: "Jeg laver alt i hånden i små portioner og med omtanke for hver enkelt bestilling. Det er vigtigt for mig, at min mad ikke bare ser flot ud, men at man efter første bid har lyst til at sige: «Det her smager virkelig hjemmelavet!» 🥰",
+        aboutP5: "Så hvis du har lyst til god hjemmelavet mad, desserter til familiehyggen eller bare savner velkendte smage — glæder jeg mig til at mætte dig og din familie. ❤️",
+        aboutPoint1: "• Lokation: 7100, Vejle",
         aboutPoint2: "• Bestilling via Instagram og Facebook",
-        aboutPoint3: "• Hjemmelavede halvfabrikata, desserter og julemenuer",
+        aboutPoint3: "• Håndlavet i små portioner",
         cartTitle: "Indkøbskurv",
         cartTotalLabel: "I alt:",
         checkoutBtn: "Send bestilling",
@@ -2511,8 +2559,8 @@
         notePlaceholder: "Kommentar til bestillingen (dato, ønsker)",
         needItemsMsg: "Læg først retter i kurven.",
         needContactMsg: "Angiv navn eller kontaktinfo.",
-        orderSentMsg: "Bestillingen er oprettet! Kopiér teksten nedenfor og send via Instagram eller Facebook.",
-        orderHeader: "Bestilling (Vejle, 7100):",
+        orderSentMsg: "Bestillingen er kopieret! Åbn Instagram eller Facebook nedenfor og indsæt beskeden.",
+        orderHeader: "Bestilling (7100, Vejle):",
         orderContactLine: "Kontakt:",
         orderNoteLine: "Kommentar:",
         orderNoNote: "ingen",
@@ -2732,11 +2780,15 @@
     const cartModal = document.getElementById("cartModal");
     const orderStatus = document.getElementById("orderStatus");
     const orderSummaryBox = document.getElementById("orderSummaryBox");
+    const socialSendActions = document.getElementById("socialSendActions");
 
     function resetOrderFeedback() {
       orderStatus.textContent = "";
       orderSummaryBox.textContent = "";
       orderSummaryBox.classList.remove("visible");
+      if (socialSendActions) {
+        socialSendActions.style.display = "none";
+      }
     }
 
     function getCartItemTitle(item) {
@@ -2848,11 +2900,13 @@
       if (cart.length === 0) {
         orderStatus.textContent = dict.needItemsMsg;
         orderSummaryBox.classList.remove("visible");
+        if (socialSendActions) socialSendActions.style.display = "none";
         return;
       }
       if (!nameVal) {
         orderStatus.textContent = dict.needContactMsg;
         orderSummaryBox.classList.remove("visible");
+        if (socialSendActions) socialSendActions.style.display = "none";
         return;
       }
 
@@ -2869,6 +2923,7 @@
       orderSummaryBox.textContent = summaryText;
       orderSummaryBox.classList.add("visible");
       orderStatus.textContent = dict.orderSentMsg;
+      if (socialSendActions) socialSendActions.style.display = "flex";
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summaryText).catch(() => {});
