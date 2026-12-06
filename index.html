@@ -188,6 +188,13 @@
       opacity: 0.92;
     }
 
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
     .brand-title {
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1rem, 1.5vw, 1.3rem);
@@ -199,6 +206,13 @@
       white-space: nowrap;
       transform: scaleX(1.05);
       transform-origin: left center;
+    }
+
+    .brand-location {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--wine);
+      letter-spacing: 0.04em;
     }
 
     .search-wrap {
@@ -976,6 +990,22 @@
       min-height: 20px;
     }
 
+    .order-summary-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-base);
+      border: 1px solid var(--wine-border);
+      font-size: 0.84rem;
+      white-space: pre-line;
+      color: var(--ink);
+      display: none;
+    }
+
+    .order-summary-box.visible {
+      display: block;
+    }
+
     /* Футер */
     .site-footer {
       background: var(--footer-bg);
@@ -1002,6 +1032,13 @@
       font-weight: 700;
       color: var(--wine-dark);
       font-size: 1.05rem;
+    }
+
+    .footer-location {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--wine);
+      margin-top: 2px;
     }
 
     .footer-copy {
@@ -1155,7 +1192,10 @@
               <span class="logo-mark-sub">Данія</span>
             </span>
           </span>
-          <span id="brandTitle" class="brand-title" data-i18n="brandName">Харківська Майстерня в Данії</span>
+          <span class="brand-text-wrap">
+            <span id="brandTitle" class="brand-title" data-i18n="brandName">Харківська Майстерня в Данії</span>
+            <span id="headerLocation" class="brand-location" data-i18n="locationLabel">Вайле, 7100</span>
+          </span>
         </a>
       </div>
 
@@ -2046,12 +2086,12 @@
       <h2 data-i18n="aboutHeading">Про Нас</h2>
       <div class="about-grid">
         <p class="about-text" data-i18n="aboutBody">
-          Українська кухня — це ціла культура зі своєю історією та тисячами рецептів. Ми зберігаємо основу давніх традиційних страв, дбайливо допрацьовуючи деталі, щоб ви могли не лише смачно поїсти, а й відчути характер справжньої домашньої кухні в Данії.
+          Домашня українська кухня та випічка у Вайле (7100). Ми зберігаємо традиційні рецепти з Харкова та дбайливо готуємо страви для щоденного столу, свят і затишних зустрічей у Данії. Замовлення приймаємо через Instagram та Facebook.
         </p>
         <div class="about-highlights">
-          <div data-i18n="aboutPoint1">• Напівфабрикати — свіжа домашня їжа у холодильнику</div>
-          <div data-i18n="aboutPoint2">• Десерти — до святкового столу та затишного чаювання</div>
-          <div data-i18n="aboutPoint3">• Різдвяне меню — готові набори Меню-S, Меню-M та Меню-L</div>
+          <div data-i18n="aboutPoint1">• Локація: Вайле, 7100</div>
+          <div data-i18n="aboutPoint2">• Замовлення через Instagram та Facebook</div>
+          <div data-i18n="aboutPoint3">• Домашні напівфабрикати, десерти та святкові меню</div>
         </div>
       </div>
     </section>
@@ -2084,6 +2124,7 @@
         </button>
       </div>
       <div class="order-status" id="orderStatus"></div>
+      <div class="order-summary-box" id="orderSummaryBox"></div>
     </div>
   </div>
 
@@ -2092,6 +2133,7 @@
     <div class="container footer-inner">
       <div>
         <div class="footer-brand" data-i18n="brandName">Харківська Майстерня в Данії</div>
+        <div class="footer-location" data-i18n="locationLabel">Вайле, 7100</div>
         <div class="footer-copy" data-i18n="footerCopy">© 2026 Харківська Майстерня в Данії • Всі права захищено</div>
       </div>
 
@@ -2120,6 +2162,7 @@
       ua: {
         docTitle: "Харківська Майстерня в Данії",
         brandName: "Харківська Майстерня в Данії",
+        locationLabel: "Вайле, 7100",
         searchPlaceholder: "Пошук страв...",
         bannerTag: "1 грудня — 20 грудня",
         bannerTitle: "Українська домашня кухня в Данії",
@@ -2275,10 +2318,10 @@
         addBtn: "У кошик",
         aboutHeading: "Про Нас",
         contactsHeading: "Контакти",
-        aboutBody: "Українська кухня — це ціла культура зі своєю історією та тисячами рецептів. Ми зберігаємо основу давніх традиційних страв, дбайливо допрацьовуючи деталі, щоб ви могли не лише смачно поїсти, а й відчути характер справжньої домашньої кухні в Данії.",
-        aboutPoint1: "• Напівфабрикати — свіжа домашня їжа у холодильнику",
-        aboutPoint2: "• Десерти — до святкового столу та затишного чаювання",
-        aboutPoint3: "• Різдвяне меню — готові набори Меню-S, Меню-M та Меню-L",
+        aboutBody: "Домашня українська кухня та випічка у Вайле (7100). Ми зберігаємо традиційні рецепти з Харкова та дбайливо готуємо страви для щоденного столу, свят і затишних зустрічей у Данії. Замовлення приймаємо через Instagram та Facebook.",
+        aboutPoint1: "• Локація: Вайле, 7100",
+        aboutPoint2: "• Замовлення через Instagram та Facebook",
+        aboutPoint3: "• Домашні напівфабрикати, десерти та святкові меню",
         cartTitle: "Кошик замовлень",
         cartTotalLabel: "Разом:",
         checkoutBtn: "Оформити замовлення",
@@ -2288,12 +2331,18 @@
         notePlaceholder: "Коментар до замовлення (дата, побажання)",
         needItemsMsg: "Спочатку додайте страви у кошик.",
         needContactMsg: "Вкажіть ім'я або контакти для зв'язку.",
-        orderSentMsg: "Замовлення сформовано! Зв'яжемося для підтвердження деталей.",
+        orderSentMsg: "Замовлення сформовано! Скопіюйте текст нижче та надішліть в Instagram або Facebook.",
+        orderHeader: "Замовлення (Вайле, 7100):",
+        orderContactLine: "Контакти:",
+        orderNoteLine: "Коментар:",
+        orderNoNote: "немає",
+        orderTotalLine: "Разом:",
         footerCopy: "© 2026 Харківська Майстерня в Данії • Всі права захищено"
       },
       dk: {
         docTitle: "Kharkiv Værksted i Danmark",
         brandName: "Kharkiv Værksted i Danmark",
+        locationLabel: "Vejle, 7100",
         searchPlaceholder: "Søg efter retter...",
         bannerTag: "1. december — 20. december",
         bannerTitle: "Ukrainsk hjemmemad i Danmark",
@@ -2449,10 +2498,10 @@
         addBtn: "Læg i kurv",
         aboutHeading: "Om os",
         contactsHeading: "Kontakt",
-        aboutBody: "Ukrainsk mad er en hel kultur med sin egen gamle historie og tusindvis af opskrifter. Vi holder fast i strukturen i de ældre traditionsbundne opskrifter, samtidig med at vi forbedrer dem, så du både får god mad og føler ånden i det ukrainske køkken.",
-        aboutPoint1: "• Halvfabrikata — frisk og hjemmelavet i køleskabet",
-        aboutPoint2: "• Desserter — til festbordet og hyggelige stunder",
-        aboutPoint3: "• Julemenu — sammensatte menuer Menu-S, Menu-M og Menu-L",
+        aboutBody: "Hjemmelavet ukrainsk mad og bagværk i Vejle (7100). Vi bevarer traditionelle opskrifter fra Kharkiv og laver mad med omtanke til hverdag, højtider og hyggelige stunder i Danmark. Bestilling sker via Instagram og Facebook.",
+        aboutPoint1: "• Lokation: Vejle, 7100",
+        aboutPoint2: "• Bestilling via Instagram og Facebook",
+        aboutPoint3: "• Hjemmelavede halvfabrikata, desserter og julemenuer",
         cartTitle: "Indkøbskurv",
         cartTotalLabel: "I alt:",
         checkoutBtn: "Send bestilling",
@@ -2462,7 +2511,12 @@
         notePlaceholder: "Kommentar til bestillingen (dato, ønsker)",
         needItemsMsg: "Læg først retter i kurven.",
         needContactMsg: "Angiv navn eller kontaktinfo.",
-        orderSentMsg: "Bestillingen er oprettet! Vi kontakter dig for at bekræfte detaljerne.",
+        orderSentMsg: "Bestillingen er oprettet! Kopiér teksten nedenfor og send via Instagram eller Facebook.",
+        orderHeader: "Bestilling (Vejle, 7100):",
+        orderContactLine: "Kontakt:",
+        orderNoteLine: "Kommentar:",
+        orderNoNote: "ingen",
+        orderTotalLine: "I alt:",
         footerCopy: "© 2026 Kharkiv Værksted i Danmark • Alle rettigheder forbeholdes"
       }
     };
@@ -2510,7 +2564,6 @@
       const dotIdx = cleanSrc.lastIndexOf(".");
       if (dotIdx === -1) return [cleanSrc];
       const base = cleanSrc.slice(0, dotIdx);
-      const ext = cleanSrc.slice(dotIdx + 1);
       const lowerBase = base.toLowerCase();
       const capBase = lowerBase.charAt(0).toUpperCase() + lowerBase.slice(1);
       const exts = ["JPG", "jpg", "JPEG", "jpeg", "PNG", "png"];
@@ -2532,7 +2585,6 @@
       if (!initialSrc || initialSrc.startsWith("data:")) return;
 
       const candidates = getNameCandidates(initialSrc);
-      let attempt = 0;
       img.dataset.candidates = JSON.stringify(candidates);
       img.dataset.attempt = "0";
       img.src = `${candidates[0]}?v=${cacheBust}`;
@@ -2679,6 +2731,13 @@
 
     const cartModal = document.getElementById("cartModal");
     const orderStatus = document.getElementById("orderStatus");
+    const orderSummaryBox = document.getElementById("orderSummaryBox");
+
+    function resetOrderFeedback() {
+      orderStatus.textContent = "";
+      orderSummaryBox.textContent = "";
+      orderSummaryBox.classList.remove("visible");
+    }
 
     function getCartItemTitle(item) {
       const dict = I18N[currentLang];
@@ -2744,7 +2803,7 @@
     }
 
     function addToCart({ id, titleKey, unitKey = "", fallbackTitle = "", price }) {
-      orderStatus.textContent = "";
+      resetOrderFeedback();
       const existing = cart.find((x) => x.id === id);
       if (existing) {
         existing.qty += 1;
@@ -2784,23 +2843,40 @@
     document.getElementById("checkoutBtn").addEventListener("click", () => {
       const dict = I18N[currentLang];
       const nameVal = document.getElementById("customerName").value.trim();
+      const noteVal = document.getElementById("customerNote").value.trim();
 
       if (cart.length === 0) {
         orderStatus.textContent = dict.needItemsMsg;
+        orderSummaryBox.classList.remove("visible");
         return;
       }
       if (!nameVal) {
         orderStatus.textContent = dict.needContactMsg;
+        orderSummaryBox.classList.remove("visible");
         return;
       }
 
+      const lines = cart.map((item) => `• ${getCartItemTitle(item)} × ${item.qty} = ${item.price * item.qty} DKK`);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const summaryText = [
+        dict.orderHeader,
+        ...lines,
+        `${dict.orderTotalLine} ${totalPrice} DKK`,
+        `${dict.orderContactLine} ${nameVal}`,
+        `${dict.orderNoteLine} ${noteVal || dict.orderNoNote}`
+      ].join("\n");
+
+      orderSummaryBox.textContent = summaryText;
+      orderSummaryBox.classList.add("visible");
       orderStatus.textContent = dict.orderSentMsg;
-      cart = [];
-      renderCart();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summaryText).catch(() => {});
+      }
     });
 
     document.getElementById("openCartBtn").addEventListener("click", () => {
-      orderStatus.textContent = "";
+      resetOrderFeedback();
       renderCart();
       cartModal.classList.add("open");
     });
@@ -2814,7 +2890,7 @@
     });
 
     document.getElementById("clearCartBtn").addEventListener("click", () => {
-      orderStatus.textContent = "";
+      resetOrderFeedback();
       cart = [];
       renderCart();
     });
