@@ -2505,8 +2505,46 @@
         )
     };
 
-    document.querySelectorAll("img[data-fallback]").forEach((img) => {
+    function getNameCandidates(rawSrc) {
+      const cleanSrc = (rawSrc || "").split("?")[0];
+      const dotIdx = cleanSrc.lastIndexOf(".");
+      if (dotIdx === -1) return [cleanSrc];
+      const base = cleanSrc.slice(0, dotIdx);
+      const ext = cleanSrc.slice(dotIdx + 1);
+      const lowerBase = base.toLowerCase();
+      const capBase = lowerBase.charAt(0).toUpperCase() + lowerBase.slice(1);
+      const exts = ["JPG", "jpg", "JPEG", "jpeg", "PNG", "png"];
+      const bases = Array.from(new Set([base, lowerBase, capBase]));
+      const list = [cleanSrc];
+      for (const b of bases) {
+        for (const e of exts) {
+          const candidate = `${b}.${e}`;
+          if (!list.includes(candidate)) list.push(candidate);
+        }
+      }
+      return list;
+    }
+
+    const cacheBust = Date.now();
+    document.querySelectorAll("img").forEach((img) => {
+      if (img.id === "brandLogo") return;
+      const initialSrc = img.getAttribute("src");
+      if (!initialSrc || initialSrc.startsWith("data:")) return;
+
+      const candidates = getNameCandidates(initialSrc);
+      let attempt = 0;
+      img.dataset.candidates = JSON.stringify(candidates);
+      img.dataset.attempt = "0";
+      img.src = `${candidates[0]}?v=${cacheBust}`;
+
       img.addEventListener("error", () => {
+        const list = JSON.parse(img.dataset.candidates || "[]");
+        const nextIdx = Number(img.dataset.attempt || "0") + 1;
+        if (nextIdx < list.length) {
+          img.dataset.attempt = String(nextIdx);
+          img.src = `${list[nextIdx]}?v=${cacheBust}`;
+          return;
+        }
         const fb = FALLBACKS[img.dataset.fallback];
         if (fb && img.src !== fb) {
           img.src = fb;
