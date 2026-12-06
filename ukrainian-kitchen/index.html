@@ -2505,58 +2505,8 @@
         )
     };
 
-    function capitalizeFirst(str) {
-      return str ? str.charAt(0).toUpperCase() + str.slice(1) : str;
-    }
-
-    function buildCandidateUrls(rawSrc) {
-      const clean = (rawSrc || "").trim();
-      if (!clean || clean.startsWith("data:")) return [];
-
-      const dotIdx = clean.lastIndexOf(".");
-      const base = dotIdx > 0 ? clean.slice(0, dotIdx) : clean;
-      const ext = dotIdx > 0 ? clean.slice(dotIdx + 1) : "";
-      const extVariants = ext
-        ? Array.from(new Set([ext, ext.toLowerCase(), ext.toUpperCase(), "jpg", "JPG", "jpeg", "JPEG", "png", "PNG"]))
-        : [""];
-
-      const nameVariants = Array.from(
-        new Set(
-          extVariants.flatMap((e) => {
-            const suffix = e ? `.${e}` : "";
-            return [
-              `${base}${suffix}`,
-              `${capitalizeFirst(base)}${suffix}`,
-              `${base.toLowerCase()}${suffix}`,
-              `${base.toUpperCase()}${suffix}`
-            ];
-          })
-        )
-      );
-
-      const folders = ["", "img/", "images/", "assets/"];
-      const result = [];
-      for (const folder of folders) {
-        for (const name of nameVariants) {
-          const candidate = `${folder}${name}`;
-          if (candidate !== clean && !result.includes(candidate)) {
-            result.push(candidate);
-          }
-        }
-      }
-      return result;
-    }
-
     document.querySelectorAll("img[data-fallback]").forEach((img) => {
-      const initialSrc = img.getAttribute("src") || "";
-      const candidates = buildCandidateUrls(initialSrc);
-      let step = 0;
-
       img.addEventListener("error", () => {
-        if (step < candidates.length) {
-          img.src = candidates[step++];
-          return;
-        }
         const fb = FALLBACKS[img.dataset.fallback];
         if (fb && img.src !== fb) {
           img.src = fb;
