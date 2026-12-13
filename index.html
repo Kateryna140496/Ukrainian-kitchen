@@ -2102,7 +2102,8 @@
       </div>
 
       <div class="order-fields">
-        <input type="text" class="order-input" id="customerName" placeholder="Ваше ім'я та телефон / контакти" />
+        <input type="tel" class="order-input" id="customerPhone" placeholder="Номер телефону (обов'язково)" required />
+        <input type="text" class="order-input" id="customerName" placeholder="Ваше ім'я (необов'язково)" />
         <input type="text" class="order-input" id="customerNote" placeholder="Коментар до замовлення (дата, побажання)" />
       </div>
 
@@ -2345,14 +2346,17 @@
         sendingOrderMsg: "Надсилаємо замовлення...",
         clearCart: "Очистити",
         cartEmpty: "Кошик порожній",
-        namePlaceholder: "Ваше ім'я та телефон / контакти",
+        phonePlaceholder: "Номер телефону (обов'язково)",
+        namePlaceholder: "Ваше ім'я (необов'язково)",
         notePlaceholder: "Коментар до замовлення (дата, побажання)",
         needItemsMsg: "Спочатку додайте страви у кошик.",
-        needContactMsg: "Вкажіть ім'я або контакти для зв'язку.",
+        needPhoneMsg: "Вкажіть номер телефону для зв'язку.",
         orderSentTelegramMsg: "Замовлення успішно надіслано! Ми зв’яжемося з вами найближчим часом.",
         orderSentMsg: "Замовлення скопійовано! Відкрийте Instagram або Facebook нижче та вставте повідомлення.",
         orderHeader: "Замовлення (7100, Вайле):",
-        orderContactLine: "Контакти:",
+        orderPhoneLine: "Телефон:",
+        orderNameLine: "Ім'я:",
+        orderNoName: "не вказано",
         orderNoteLine: "Коментар:",
         orderNoNote: "немає",
         orderTotalLine: "Разом:",
@@ -2531,14 +2535,17 @@
         sendingOrderMsg: "Sender bestilling...",
         clearCart: "Tøm kurv",
         cartEmpty: "Kurven er tom",
-        namePlaceholder: "Dit navn og telefon / kontakt",
+        phonePlaceholder: "Telefonnummer (påkrævet)",
+        namePlaceholder: "Dit navn (valgfrit)",
         notePlaceholder: "Kommentar til bestillingen (dato, ønsker)",
         needItemsMsg: "Læg først retter i kurven.",
-        needContactMsg: "Angiv navn eller kontaktinfo.",
+        needPhoneMsg: "Angiv telefonnummer for kontakt.",
         orderSentTelegramMsg: "Bestillingen er sendt! Vi kontakter dig snarest.",
         orderSentMsg: "Bestillingen er kopieret! Åbn Instagram eller Facebook nedenfor og indsæt beskeden.",
         orderHeader: "Bestilling (7100 Vejle):",
-        orderContactLine: "Kontakt:",
+        orderPhoneLine: "Telefon:",
+        orderNameLine: "Navn:",
+        orderNoName: "ikke angivet",
         orderNoteLine: "Kommentar:",
         orderNoNote: "ingen",
         orderTotalLine: "I alt:",
@@ -2657,6 +2664,9 @@
 
       const searchInput = document.getElementById("searchInput");
       if (searchInput) searchInput.placeholder = dict.searchPlaceholder;
+
+      const phoneInput = document.getElementById("customerPhone");
+      if (phoneInput) phoneInput.placeholder = dict.phonePlaceholder;
 
       const nameInput = document.getElementById("customerName");
       if (nameInput) nameInput.placeholder = dict.namePlaceholder;
@@ -2869,6 +2879,7 @@
 
     checkoutBtn.addEventListener("click", async () => {
       const dict = I18N[currentLang];
+      const phoneVal = document.getElementById("customerPhone").value.trim();
       const nameVal = document.getElementById("customerName").value.trim();
       const noteVal = document.getElementById("customerNote").value.trim();
 
@@ -2878,8 +2889,8 @@
         if (socialSendActions) socialSendActions.style.display = "none";
         return;
       }
-      if (!nameVal) {
-        orderStatus.textContent = dict.needContactMsg;
+      if (!phoneVal) {
+        orderStatus.textContent = dict.needPhoneMsg;
         orderSummaryBox.classList.remove("visible");
         if (socialSendActions) socialSendActions.style.display = "none";
         return;
@@ -2889,9 +2900,10 @@
       const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       const summaryText = [
         dict.orderHeader,
+        `${dict.orderPhoneLine} ${phoneVal}`,
+        `${dict.orderNameLine} ${nameVal || dict.orderNoName}`,
         ...lines,
         `${dict.orderTotalLine} ${totalPrice} DKK`,
-        `${dict.orderContactLine} ${nameVal}`,
         `${dict.orderNoteLine} ${noteVal || dict.orderNoNote}`
       ].join("\n");
 
