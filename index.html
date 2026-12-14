@@ -12,12 +12,11 @@
         radial-gradient(circle at 88% 18%, rgba(116, 175, 240, 0.24), transparent 48%),
         linear-gradient(180deg, #f7f2ea 0%, #f3ece1 55%, #efe6d8 100%);
 
+      /* Полностью непрозрачный фон шапки, чтобы контент снизу не просвечивал */
       --header-bg:
-        linear-gradient(135deg, rgba(246, 236, 224, 0.97) 0%, rgba(248, 218, 226, 0.9) 100%),
-        #f4ece2;
+        linear-gradient(135deg, #f6ece0 0%, #f8dae2 100%);
       --footer-bg:
-        linear-gradient(135deg, rgba(244, 232, 220, 0.97) 0%, rgba(246, 212, 222, 0.9) 100%),
-        #f2e8dc;
+        linear-gradient(135deg, #f4e8dc 0%, #f6d4de 100%);
 
       --wine: #5a1f2b;
       --wine-dark: #3f131c;
@@ -25,7 +24,7 @@
       --wine-border: rgba(90, 31, 43, 0.24);
       --ink: #2b1b1e;
       --ink-muted: #684f54;
-      --surface: rgba(255, 252, 247, 0.88);
+      --surface: rgba(255, 252, 247, 0.92);
       --surface-solid: #fffcf7;
       --on-wine: #fff8f5;
 
@@ -78,9 +77,8 @@
       top: 0;
       z-index: 50;
       background: var(--header-bg);
-      backdrop-filter: blur(10px);
       border-bottom: 1.5px solid var(--wine-border);
-      box-shadow: 0 4px 18px rgba(90, 31, 43, 0.08);
+      box-shadow: 0 4px 18px rgba(90, 31, 43, 0.12);
     }
 
     .header-inner {
@@ -660,6 +658,7 @@
       align-items: stretch;
     }
 
+    /* Выдвижение и раскрытие карточки при клике на продукт (ПК + мобильный) */
     .card {
       background: var(--surface-solid);
       border: 1.5px solid var(--wine-border);
@@ -669,13 +668,23 @@
       flex-direction: column;
       justify-content: space-between;
       height: 100%;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
     }
 
     .card:hover {
       transform: translateY(-3px);
       border-color: var(--wine);
       box-shadow: 0 10px 24px rgba(90, 31, 43, 0.16), 0 0 0 2px var(--wine-soft);
+    }
+
+    .card.is-expanded {
+      z-index: 20;
+      transform: translateY(-6px) scale(1.025);
+      border-color: var(--wine);
+      box-shadow: 0 20px 42px rgba(63, 19, 28, 0.24), 0 0 0 3px var(--wine-soft);
     }
 
     .card-img-wrap {
@@ -685,6 +694,11 @@
       background: #f5efe6;
       border-bottom: 1px solid var(--wine-border);
       flex-shrink: 0;
+      transition: height 0.24s ease;
+    }
+
+    .card.is-expanded .card-img-wrap {
+      height: 245px;
     }
 
     .card-img {
@@ -693,6 +707,11 @@
       object-fit: cover;
       object-position: center;
       display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card.is-expanded .card-img {
+      transform: scale(1.04);
     }
 
     .card-body {
@@ -701,7 +720,7 @@
       flex-direction: column;
       justify-content: space-between;
       flex: 1;
-      gap: 12px;
+      gap: 10px;
     }
 
     .card h4 {
@@ -709,6 +728,33 @@
       font-size: 1rem;
       line-height: 1.3;
       color: var(--wine-dark);
+    }
+
+    .card-drawer-panel {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-base);
+      border: 1px dashed var(--wine-border);
+      font-size: 0.85rem;
+      color: var(--ink);
+      line-height: 1.4;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .card.is-expanded .card-drawer-panel {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .xmas-dishes {
@@ -1121,6 +1167,10 @@
         grid-template-columns: 1fr;
       }
 
+      .card.is-expanded {
+        transform: translateY(-4px) scale(1.015);
+      }
+
       .timer-wrap {
         text-align: left;
       }
@@ -1278,6 +1328,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_pelmeni_chicken">Пельмені з куркою</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_pelmeni_chicken">105 кр/кг</span>
                     <button type="button" class="add-btn" data-id="pelmeni-chicken" data-title-key="p_pelmeni_chicken" data-unit-key="pr_pelmeni_chicken" data-price="105" data-i18n="addBtn">У кошик</button>
@@ -1291,6 +1342,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_pelmeni_pork">Пельмені зі свининою</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_pelmeni_pork">100 кр/кг</span>
                     <button type="button" class="add-btn" data-id="pelmeni-pork" data-title-key="p_pelmeni_pork" data-unit-key="pr_pelmeni_pork" data-price="100" data-i18n="addBtn">У кошик</button>
@@ -1304,6 +1356,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_pelmeni_beef">Пельмені з яловичиною</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_pelmeni_beef">135 кр/кг</span>
                     <button type="button" class="add-btn" data-id="pelmeni-beef" data-title-key="p_pelmeni_beef" data-unit-key="pr_pelmeni_beef" data-price="135" data-i18n="addBtn">У кошик</button>
@@ -1317,6 +1370,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_pelmeni_mix">Пельмені зі свининою та яловичиною</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_pelmeni_mix">115 кр/кг</span>
                     <button type="button" class="add-btn" data-id="pelmeni-mix" data-title-key="p_pelmeni_mix" data-unit-key="pr_pelmeni_mix" data-price="115" data-i18n="addBtn">У кошик</button>
@@ -1330,6 +1384,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_pelmeni_kids_chicken">Пельмені дитячі — зелені з куркою</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_pelmeni_kids_chicken">110 кр/кг</span>
                     <button type="button" class="add-btn" data-id="pelmeni-kids-chicken" data-title-key="p_pelmeni_kids_chicken" data-unit-key="pr_pelmeni_kids_chicken" data-price="110" data-i18n="addBtn">У кошик</button>
@@ -1343,6 +1398,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_pelmeni_kids_turkey">Пельмені дитячі — зелені з індичкою</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_pelmeni_kids_turkey">140 кр/кг</span>
                     <button type="button" class="add-btn" data-id="pelmeni-kids-turkey" data-title-key="p_pelmeni_kids_turkey" data-unit-key="pr_pelmeni_kids_turkey" data-price="140" data-i18n="addBtn">У кошик</button>
@@ -1361,6 +1417,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_varen_potato">Вареники з картоплею</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_varen_potato">95 кр/кг</span>
                     <button type="button" class="add-btn" data-id="varen-potato" data-title-key="p_varen_potato" data-unit-key="pr_varen_potato" data-price="95" data-i18n="addBtn">У кошик</button>
@@ -1374,6 +1431,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_varen_potato_mush">Вареники з картоплею та грибами</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_varen_potato_mush">100 кр/кг</span>
                     <button type="button" class="add-btn" data-id="varen-potato-mush" data-title-key="p_varen_potato_mush" data-unit-key="pr_varen_potato_mush" data-price="100" data-i18n="addBtn">У кошик</button>
@@ -1387,6 +1445,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_varen_cabbage">Вареники з капустою</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_varen_cabbage">85 кр/кг</span>
                     <button type="button" class="add-btn" data-id="varen-cabbage" data-title-key="p_varen_cabbage" data-unit-key="pr_varen_cabbage" data-price="85" data-i18n="addBtn">У кошик</button>
@@ -1400,6 +1459,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_varen_sauerkraut">Вареники з квашеною капустою</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_varen_sauerkraut">85 кр/кг</span>
                     <button type="button" class="add-btn" data-id="varen-sauerkraut" data-title-key="p_varen_sauerkraut" data-unit-key="pr_varen_sauerkraut" data-price="85" data-i18n="addBtn">У кошик</button>
@@ -1413,6 +1473,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_varen_cabbage_potato">Вареники з капустою та картоплею</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_varen_cabbage_potato">100 кр/кг</span>
                     <button type="button" class="add-btn" data-id="varen-cabbage-potato" data-title-key="p_varen_cabbage_potato" data-unit-key="pr_varen_cabbage_potato" data-price="100" data-i18n="addBtn">У кошик</button>
@@ -1431,6 +1492,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_kotleta_triangle">Котлета «Трикутник» (свинина)</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_kotleta_triangle">180 кр/кг</span>
                     <button type="button" class="add-btn" data-id="kotleta-triangle" data-title-key="p_kotleta_triangle" data-unit-key="pr_kotleta_triangle" data-price="180" data-i18n="addBtn">У кошик</button>
@@ -1444,6 +1506,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_kotleta_circle">Котлета «Коло» (курятина)</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_kotleta_circle">180 кр/кг</span>
                     <button type="button" class="add-btn" data-id="kotleta-circle" data-title-key="p_kotleta_circle" data-unit-key="pr_kotleta_circle" data-price="180" data-i18n="addBtn">У кошик</button>
@@ -1457,6 +1520,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_kotleta_oval">Котлета «Овал» (свинина-яловичина)</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_kotleta_oval">210 кр/кг</span>
                     <button type="button" class="add-btn" data-id="kotleta-oval" data-title-key="p_kotleta_oval" data-unit-key="pr_kotleta_oval" data-price="210" data-i18n="addBtn">У кошик</button>
@@ -1470,6 +1534,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_kotleta_fish">Котлета «Рибка» (індичка)</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_kotleta_fish">250 кр/кг</span>
                     <button type="button" class="add-btn" data-id="kotleta-fish" data-title-key="p_kotleta_fish" data-unit-key="pr_kotleta_fish" data-price="250" data-i18n="addBtn">У кошик</button>
@@ -1483,6 +1548,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_nuggets_chicken">Наґетси курячі</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_nuggets_chicken">200 кр/кг</span>
                     <button type="button" class="add-btn" data-id="nuggets-chicken" data-title-key="p_nuggets_chicken" data-unit-key="pr_nuggets_chicken" data-price="200" data-i18n="addBtn">У кошик</button>
@@ -1501,6 +1567,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_holubtsi">Голубці</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_holubtsi">150 кр/кг</span>
                     <button type="button" class="add-btn" data-id="holubtsi" data-title-key="p_holubtsi" data-unit-key="pr_holubtsi" data-price="150" data-i18n="addBtn">У кошик</button>
@@ -1514,6 +1581,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_peppers_boats">Фаршировані перці «Човники»</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_peppers_boats">40 кр/шт</span>
                     <button type="button" class="add-btn" data-id="peppers-boats" data-title-key="p_peppers_boats" data-unit-key="pr_peppers_boats" data-price="40" data-i18n="addBtn">У кошик</button>
@@ -1532,6 +1600,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_mlyntsi_plain">Млинці порожні</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_mlyntsi_plain">90 кр/кг</span>
                     <button type="button" class="add-btn" data-id="mlyntsi-plain" data-title-key="p_mlyntsi_plain" data-unit-key="pr_mlyntsi_plain" data-price="90" data-i18n="addBtn">У кошик</button>
@@ -1545,6 +1614,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_mlyntsi_meat">Млинці з мʼясом</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_mlyntsi_meat">130 кр/кг</span>
                     <button type="button" class="add-btn" data-id="mlyntsi-meat" data-title-key="p_mlyntsi_meat" data-unit-key="pr_mlyntsi_meat" data-price="130" data-i18n="addBtn">У кошик</button>
@@ -1558,6 +1628,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_mlyntsi_chicken">Млинці з куркою</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_mlyntsi_chicken">120 кр/кг</span>
                     <button type="button" class="add-btn" data-id="mlyntsi-chicken" data-title-key="p_mlyntsi_chicken" data-unit-key="pr_mlyntsi_chicken" data-price="120" data-i18n="addBtn">У кошик</button>
@@ -1571,6 +1642,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_mlyntsi_chicken_mush">Млинці з куркою та грибами</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_mlyntsi_chicken_mush">130 кр/кг</span>
                     <button type="button" class="add-btn" data-id="mlyntsi-chicken-mush" data-title-key="p_mlyntsi_chicken_mush" data-unit-key="pr_mlyntsi_chicken_mush" data-price="130" data-i18n="addBtn">У кошик</button>
@@ -1584,6 +1656,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_mlyntsi_sweet_cheese">Млинці з сиром солодкі</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_mlyntsi_sweet_cheese">130 кр/кг</span>
                     <button type="button" class="add-btn" data-id="mlyntsi-sweet-cheese" data-title-key="p_mlyntsi_sweet_cheese" data-unit-key="pr_mlyntsi_sweet_cheese" data-price="130" data-i18n="addBtn">У кошик</button>
@@ -1597,6 +1670,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="p_syrnyky">Сирники</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailSemi">Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_syrnyky">160 кр/кг</span>
                     <button type="button" class="add-btn" data-id="syrnyky" data-title-key="p_syrnyky" data-unit-key="pr_syrnyky" data-price="160" data-i18n="addBtn">У кошик</button>
@@ -1623,6 +1697,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_medovyk">Медовик</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_medovyk">200 кр/кг</span>
                     <button type="button" class="add-btn" data-id="medovyk" data-title-key="d_medovyk" data-unit-key="pr_medovyk" data-price="200" data-i18n="addBtn">У кошик</button>
@@ -1636,6 +1711,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_napoleon">Наполеон</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_napoleon">220 кр/кг</span>
                     <button type="button" class="add-btn" data-id="napoleon" data-title-key="d_napoleon" data-unit-key="pr_napoleon" data-price="220" data-i18n="addBtn">У кошик</button>
@@ -1649,6 +1725,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_cheesecake">Чізкейк</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_cheesecake">350 кр/кг</span>
                     <button type="button" class="add-btn" data-id="cheesecake" data-title-key="d_cheesecake" data-unit-key="pr_cheesecake" data-price="350" data-i18n="addBtn">У кошик</button>
@@ -1662,6 +1739,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_spartak">Спартак</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_spartak">270 кр/кг</span>
                     <button type="button" class="add-btn" data-id="spartak" data-title-key="d_spartak" data-unit-key="pr_spartak" data-price="270" data-i18n="addBtn">У кошик</button>
@@ -1675,6 +1753,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_snickers">Снікерс</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_snickers">380 кр/кг</span>
                     <button type="button" class="add-btn" data-id="snickers" data-title-key="d_snickers" data-unit-key="pr_snickers" data-price="380" data-i18n="addBtn">У кошик</button>
@@ -1688,6 +1767,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_ptashyne">Пташине молоко</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_ptashyne">350 кр/кг</span>
                     <button type="button" class="add-btn" data-id="ptashyne" data-title-key="d_ptashyne" data-unit-key="pr_ptashyne" data-price="350" data-i18n="addBtn">У кошик</button>
@@ -1701,6 +1781,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_biskvit_cheese">Бісквітний торт з крем-чізом</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_biskvit_cheese">300 кр/кг</span>
                     <button type="button" class="add-btn" data-id="biskvit-cheese" data-title-key="d_biskvit_cheese" data-unit-key="pr_biskvit_cheese" data-price="300" data-i18n="addBtn">У кошик</button>
@@ -1714,6 +1795,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_waffle_cake">Вафельний торт зі згущеним молоком</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_waffle_cake">150 кр/кг</span>
                     <button type="button" class="add-btn" data-id="waffle-cake" data-title-key="d_waffle_cake" data-unit-key="pr_waffle_cake" data-price="150" data-i18n="addBtn">У кошик</button>
@@ -1732,6 +1814,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_trubochka">Трубочка зі згущеним молоком</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_trubochka">200 кр/кг</span>
                     <button type="button" class="add-btn" data-id="trubochka" data-title-key="d_trubochka" data-unit-key="pr_trubochka" data-price="200" data-i18n="addBtn">У кошик</button>
@@ -1745,6 +1828,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_eclair_cond">Еклер зі згущеним молоком</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_eclair_cond">25 кр/шт</span>
                     <button type="button" class="add-btn" data-id="eclair-cond" data-title-key="d_eclair_cond" data-unit-key="pr_eclair_cond" data-price="25" data-i18n="addBtn">У кошик</button>
@@ -1758,6 +1842,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_eclair_custard">Еклер з заварним кремом</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_eclair_custard">25 кр/шт</span>
                     <button type="button" class="add-btn" data-id="eclair-custard" data-title-key="d_eclair_custard" data-unit-key="pr_eclair_custard" data-price="25" data-i18n="addBtn">У кошик</button>
@@ -1771,6 +1856,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_kartoplya">Картопля Premium</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_kartoplya">25 кр/шт</span>
                     <button type="button" class="add-btn" data-id="kartoplya" data-title-key="d_kartoplya" data-unit-key="pr_kartoplya" data-price="25" data-i18n="addBtn">У кошик</button>
@@ -1784,6 +1870,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_persyk">Тістечко «Персик»</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_persyk">30 кр/шт</span>
                     <button type="button" class="add-btn" data-id="persyk" data-title-key="d_persyk" data-unit-key="pr_persyk" data-price="30" data-i18n="addBtn">У кошик</button>
@@ -1797,6 +1884,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_creme_brulee">Крем-брюле</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_creme_brulee">260 кр/кг</span>
                     <button type="button" class="add-btn" data-id="creme-brulee" data-title-key="d_creme_brulee" data-unit-key="pr_creme_brulee" data-price="260" data-i18n="addBtn">У кошик</button>
@@ -1810,6 +1898,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_panna_cotta">Панна-котта</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_panna_cotta">240 кр/кг</span>
                     <button type="button" class="add-btn" data-id="panna-cotta" data-title-key="d_panna_cotta" data-unit-key="pr_panna_cotta" data-price="240" data-i18n="addBtn">У кошик</button>
@@ -1823,6 +1912,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_orange_choco">Апельсин в шоколаді</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_orange_choco">250 кр/кг</span>
                     <button type="button" class="add-btn" data-id="orange-choco" data-title-key="d_orange_choco" data-unit-key="pr_orange_choco" data-price="250" data-i18n="addBtn">У кошик</button>
@@ -1841,6 +1931,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_zefir">Зефір</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_zefir">18 кр/шт</span>
                     <button type="button" class="add-btn" data-id="zefir" data-title-key="d_zefir" data-unit-key="pr_zefir" data-price="18" data-i18n="addBtn">У кошик</button>
@@ -1854,6 +1945,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_horishky">Горішки зі згущеним молоком</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_horishky">160 кр/коробка (25 шт.)</span>
                     <button type="button" class="add-btn" data-id="horishky" data-title-key="d_horishky" data-unit-key="pr_horishky" data-price="160" data-i18n="addBtn">У кошик</button>
@@ -1867,6 +1959,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_choco_cranberry">Шоколадне печиво з журавлиною</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_choco_cranberry">15 кр/шт</span>
                     <button type="button" class="add-btn" data-id="choco-cranberry" data-title-key="d_choco_cranberry" data-unit-key="pr_choco_cranberry" data-price="15" data-i18n="addBtn">У кошик</button>
@@ -1880,6 +1973,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_ginger_cookie">Імбирне печиво</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_ginger_cookie">100 кр/8–10 шт.</span>
                     <button type="button" class="add-btn" data-id="ginger-cookie" data-title-key="d_ginger_cookie" data-unit-key="pr_ginger_cookie" data-price="100" data-i18n="addBtn">У кошик</button>
@@ -1893,6 +1987,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_meringue">Безе</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_meringue">40 кр/100 гр.</span>
                     <button type="button" class="add-btn" data-id="meringue" data-title-key="d_meringue" data-unit-key="pr_meringue" data-price="40" data-i18n="addBtn">У кошик</button>
@@ -1911,6 +2006,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_strawberry_choco">Полуниця в шоколаді</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_strawberry_choco">160 кр/300 гр.</span>
                     <button type="button" class="add-btn" data-id="strawberry-choco" data-title-key="d_strawberry_choco" data-unit-key="pr_strawberry_choco" data-price="160" data-i18n="addBtn">У кошик</button>
@@ -1924,6 +2020,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_korpus_malina">Корпусна малина</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_korpus_malina">50 кр/шт</span>
                     <button type="button" class="add-btn" data-id="korpus-malina" data-title-key="d_korpus_malina" data-unit-key="pr_korpus_malina" data-price="50" data-i18n="addBtn">У кошик</button>
@@ -1937,6 +2034,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_korpus_ozhyna">Корпусна ожина</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_korpus_ozhyna">50 кр/шт</span>
                     <button type="button" class="add-btn" data-id="korpus-ozhyna" data-title-key="d_korpus_ozhyna" data-unit-key="pr_korpus_ozhyna" data-price="50" data-i18n="addBtn">У кошик</button>
@@ -1950,6 +2048,7 @@
                 </div>
                 <div class="card-body">
                   <h4 data-i18n="d_korpus_lymon">Корпусний лимончик</h4>
+                  <div class="card-drawer-panel" data-i18n="cardDetailDessert">Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.</div>
                   <div class="card-footer">
                     <span class="price" data-i18n="pr_korpus_lymon">15 кр/шт</span>
                     <button type="button" class="add-btn" data-id="korpus-lymon" data-title-key="d_korpus_lymon" data-unit-key="pr_korpus_lymon" data-price="15" data-i18n="addBtn">У кошик</button>
@@ -1986,6 +2085,7 @@
                       <li data-i18n="dishProfiteroles">Міні профітролі (порожні)</li>
                     </ul>
                   </div>
+                  <div class="card-drawer-panel" data-i18n="cardDetailXmas">Святковий набір на компанію. Оберіть розмір у списку нижче.</div>
                   <div class="card-footer">
                     <select class="variant-select" id="menuSSelect" aria-label="Варіант Меню-S">
                       <option value="s-4|1000|varS4">S-4 (4 персони) — 1000 кр</option>
@@ -2014,6 +2114,7 @@
                       <li data-i18n="dishKholodets">Холодець</li>
                     </ul>
                   </div>
+                  <div class="card-drawer-panel" data-i18n="cardDetailXmas">Святковий набір на компанію. Оберіть розмір у списку нижче.</div>
                   <div class="card-footer">
                     <select class="variant-select" id="menuMSelect" aria-label="Варіант Меню-M">
                       <option value="m-4|1200|varM4">M-4 (4 персони) — 1200 кр</option>
@@ -2045,6 +2146,7 @@
                       <li data-i18n="dishProfiteroles">Міні профітролі (порожні)</li>
                     </ul>
                   </div>
+                  <div class="card-drawer-panel" data-i18n="cardDetailXmas">Святковий набір на компанію. Оберіть розмір у списку нижче.</div>
                   <div class="card-footer">
                     <select class="variant-select" id="menuLSelect" aria-label="Варіант Меню-L">
                       <option value="l-6|2400|varL6">L-6 (6 персон) — 2400 кр</option>
@@ -2188,6 +2290,10 @@
         catSemi: "Напівфабрикати",
         catDesserts: "Десерти",
         catXmas: "Різдвяне меню",
+
+        cardDetailSemi: "Домашнє ручне ліплення невеликими партіями. Локація: 7100 Вайле.",
+        cardDetailDessert: "Домашня випічка та солодощі ручної роботи. Локація: 7100 Вайле.",
+        cardDetailXmas: "Святковий набір на компанію. Оберіть розмір у списку нижче.",
 
         semiPelmeni: "Пельмені",
         semiVarenyky: "Вареники",
@@ -2351,6 +2457,7 @@
         notePlaceholder: "Коментар до замовлення (дата, побажання)",
         needItemsMsg: "Спочатку додайте страви у кошик.",
         needPhoneMsg: "Вкажіть номер телефону для зв'язку.",
+        invalidPhoneMsg: "Вкажіть коректний номер телефону (від 6 цифр).",
         orderSentTelegramMsg: "Замовлення успішно надіслано! Ми зв’яжемося з вами найближчим часом.",
         orderSentMsg: "Замовлення скопійовано! Відкрийте Instagram або Facebook нижче та вставте повідомлення.",
         orderHeader: "Замовлення (7100, Вайле):",
@@ -2377,6 +2484,10 @@
         catSemi: "Halvfabrikata",
         catDesserts: "Desserter",
         catXmas: "Julemenu",
+
+        cardDetailSemi: "Håndlavet i små portioner efter hjemmelavede opskrifter. Lokation: 7100 Vejle.",
+        cardDetailDessert: "Hjemmebag og søde sager lavet i hånden. Lokation: 7100 Vejle.",
+        cardDetailXmas: "Festlig menu til selskabet. Vælg størrelse i listen nedenfor.",
 
         semiPelmeni: "Pelmeni",
         semiVarenyky: "Varenyky",
@@ -2540,6 +2651,7 @@
         notePlaceholder: "Kommentar til bestillingen (dato, ønsker)",
         needItemsMsg: "Læg først retter i kurven.",
         needPhoneMsg: "Angiv telefonnummer for kontakt.",
+        invalidPhoneMsg: "Angiv et gyldigt telefonnummer (mindst 6 cifre).",
         orderSentTelegramMsg: "Bestillingen er sendt! Vi kontakter dig snarest.",
         orderSentMsg: "Bestillingen er kopieret! Åbn Instagram eller Facebook nedenfor og indsæt beskeden.",
         orderHeader: "Bestilling (7100 Vejle):",
@@ -2611,6 +2723,24 @@
         const fb = FALLBACKS[img.dataset.fallback];
         if (fb && img.src !== fb) {
           img.src = fb;
+        }
+      });
+    });
+
+    /* Выдвижение карточки товара при клике по карточке */
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("button, select, a")) return;
+
+        const alreadyExpanded = card.classList.contains("is-expanded");
+        document.querySelectorAll(".card.is-expanded").forEach((other) => {
+          if (other !== card) other.classList.remove("is-expanded");
+        });
+
+        card.classList.toggle("is-expanded", !alreadyExpanded);
+
+        if (!alreadyExpanded) {
+          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
       });
     });
@@ -2889,8 +3019,17 @@
         if (socialSendActions) socialSendActions.style.display = "none";
         return;
       }
+
       if (!phoneVal) {
         orderStatus.textContent = dict.needPhoneMsg;
+        orderSummaryBox.classList.remove("visible");
+        if (socialSendActions) socialSendActions.style.display = "none";
+        return;
+      }
+
+      const digitsOnly = phoneVal.replace(/\D/g, "");
+      if (digitsOnly.length < 6 || digitsOnly.length > 15) {
+        orderStatus.textContent = dict.invalidPhoneMsg;
         orderSummaryBox.classList.remove("visible");
         if (socialSendActions) socialSendActions.style.display = "none";
         return;
