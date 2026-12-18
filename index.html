@@ -1175,9 +1175,83 @@
         text-align: left;
       }
     }
+    /* Мерцающая гирлянда под шапкой */
+.garland {
+  position: relative;
+  width: 100%;
+  height: 18px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 60;
+  overflow: hidden;
+  border-top: 1.5px solid rgba(63, 19, 28, 0.35);
+}
+
+.garland-bulb {
+  width: 8px;
+  height: 11px;
+  border-radius: 50% 50% 60% 60%;
+  margin-top: -2px;
+  animation: twinkle 2.2s infinite ease-in-out alternate;
+}
+
+.garland-bulb:nth-child(3n+1) {
+  background: #ffd166;
+  box-shadow: 0 0 8px 2px rgba(255, 209, 102, 0.85);
+  animation-delay: 0s;
+}
+.garland-bulb:nth-child(3n+2) {
+  background: #ff6b6b;
+  box-shadow: 0 0 8px 2px rgba(255, 107, 107, 0.8);
+  animation-delay: 0.7s;
+}
+.garland-bulb:nth-child(3n) {
+  background: #fff3d6;
+  box-shadow: 0 0 8px 2px rgba(255, 243, 214, 0.9);
+  animation-delay: 1.4s;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.35; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Лёгкий падающий снег */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 4px rgba(90, 31, 43, 0.25);
+  user-select: none;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10px) translateX(0);
+    opacity: 0;
+  }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.9; }
+  100% {
+    transform: translateY(105vh) translateX(24px);
+    opacity: 0;
+  }
+}
   </style>
 </head>
 <body id="top">
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="navDrawer" aria-label="Меню розділів">
     <div class="drawer-head">
@@ -1276,6 +1350,7 @@
         </button>
       </div>
     </div>
+    <div class="garland" id="garland" aria-hidden="true"></div>
   </header>
 
   <main class="container main-wrap">
@@ -3127,6 +3202,32 @@
     updateTimer();
     setInterval(updateTimer, 1000);
     applyLanguage("ua");
+    // Гирлянда
+const garland = document.getElementById("garland");
+if (garland) {
+  const bulbCount = window.innerWidth < 600 ? 16 : 30;
+  for (let i = 0; i < bulbCount; i++) {
+    const bulb = document.createElement("span");
+    bulb.className = "garland-bulb";
+    garland.appendChild(bulb);
+  }
+}
+
+// Снег
+const snowLayer = document.getElementById("snowLayer");
+if (snowLayer) {
+  const flakeCount = window.innerWidth < 600 ? 18 : 30;
+  for (let i = 0; i < flakeCount; i++) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.textContent = "❄";
+    flake.style.left = Math.random() * 100 + "vw";
+    flake.style.fontSize = (8 + Math.random() * 10) + "px";
+    flake.style.animationDuration = (7 + Math.random() * 8) + "s";
+    flake.style.animationDelay = (-Math.random() * 12) + "s";
+    snowLayer.appendChild(flake);
+  }
+}
   </script>
 </body>
 </html>
